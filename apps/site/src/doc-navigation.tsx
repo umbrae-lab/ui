@@ -1,0 +1,144 @@
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { Link, useLocation } from 'react-router'
+import { Brand, HeaderActions } from '@/header'
+import { PageOutline, type Section } from '@/page-outline'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+  useSidebar,
+} from '@umbrae/ui/components/sidebar'
+import { catalog, categories } from '@/catalog'
+import { designPages } from '@/design'
+import { pages } from '@/navigation'
+
+type DirectoryItem = (typeof pages)[number] | (typeof designPages)[number] | (typeof catalog)[number]
+
+function DocumentLinks({ items }: { items: readonly DirectoryItem[] }) {
+  const { pathname } = useLocation()
+  const { setOpenMobile } = useSidebar()
+  return (
+    <SidebarMenu>
+      {items.map((item) => (
+        <SidebarMenuItem key={item.url}>
+          <SidebarMenuButton asChild isActive={pathname === item.url} className="gap-2.5 text-foreground/80">
+            <Link
+              to={item.url}
+              aria-current={pathname === item.url ? 'page' : undefined}
+              onClick={() => setOpenMobile(false)}
+            >
+              {'group' in item ? (
+                <span>
+                  {item.name} <span className="font-normal text-muted-foreground">{item.title}</span>
+                </span>
+              ) : (
+                <>
+                  <item.Icon />
+                  <span>{item.name}</span>
+                </>
+              )}
+            </Link>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      ))}
+    </SidebarMenu>
+  )
+}
+
+function DocumentDirectory() {
+  const { pathname } = useLocation()
+  const { open } = useSidebar()
+  const content = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const list = content.current
+    if (!list) return
+    const active = list.querySelector('[aria-current="page"]')
+    if (!active) {
+      list.scrollTop = 0
+      return
+    }
+    const bounds = list.getBoundingClientRect()
+    const item = active.getBoundingClientRect()
+    if (item.top < bounds.top || item.bottom > bounds.bottom) {
+      list.scrollTop += item.top - bounds.top - bounds.height / 2
+    }
+  }, [pathname, open])
+
+  return (
+    <SidebarContent ref={content} className="doc-directory gap-2 overscroll-y-none pb-6">
+      <SidebarGroup>
+        <SidebarGroupLabel>开始使用</SidebarGroupLabel>
+        <DocumentLinks items={pages} />
+      </SidebarGroup>
+      <SidebarGroup>
+        <SidebarGroupLabel>设计规范</SidebarGroupLabel>
+        <DocumentLinks items={designPages} />
+      </SidebarGroup>
+      {categories.map((group) => (
+        <SidebarGroup key={group}>
+          <SidebarGroupLabel>{group}</SidebarGroupLabel>
+          <DocumentLinks items={catalog.filter((item) => item.group === group)} />
+        </SidebarGroup>
+      ))}
+    </SidebarContent>
+  )
+}
+
+function DocumentHeader() {
+  const { open } = useSidebar()
+  return (
+    <header className="fixed inset-x-0 top-0 z-20 flex h-(--doc-header-height) items-center gap-1 bg-background/95 px-3 backdrop-blur sm:gap-2 sm:px-4 md:pr-8 md:pl-0">
+      <div
+        className={`flex h-full shrink-0 items-center gap-2 bg-background sm:gap-3 md:w-(--sidebar-width) md:border-r md:pl-3 motion-safe:transition-colors ${open ? 'border-border/60' : 'border-transparent'}`}
+      >
+        <SidebarTrigger
+          className="text-muted-foreground md:size-8"
+          aria-label="切换文档目录"
+          title={navigator.platform.includes('Mac') ? '切换文档目录 ⌘ B' : '切换文档目录 Ctrl + B'}
+        />
+        <Brand />
+      </div>
+      <HeaderActions compact />
+    </header>
+  )
+}
+
+export function DocNavigation({ children, sections }: { children: ReactNode; sections?: Section[] }) {
+  return (
+    <SidebarProvider className="flex-col pt-(--doc-header-height) [--doc-header-height:4rem] md:[--doc-header-height:4.5rem]">
+      <DocumentHeader />
+      <div className="flex min-w-0 flex-1">
+        <Sidebar collapsible="offcanvas" className="top-(--doc-header-height) h-auto border-border/60">
+          <nav aria-label="文档目录" className="flex min-h-0 flex-1 flex-col">
+            <SidebarHeader className="h-16 shrink-0 justify-center px-5 md:hidden">
+              <Brand />
+            </SidebarHeader>
+            <DocumentDirectory />
+          </nav>
+        </Sidebar>
+        <SidebarInset className="min-w-0">
+          <div className="px-5 pt-5 pb-16 sm:px-8 lg:px-12">
+            <div
+              className={
+                sections
+                  ? 'mx-auto grid max-w-[52rem] grid-cols-[minmax(0,1fr)] xl:max-w-[68rem] xl:grid-cols-[minmax(0,1fr)_12rem] xl:gap-16'
+                  : 'mx-auto max-w-6xl'
+              }
+            >
+              {children}
+              {sections && <PageOutline sections={sections} />}
+            </div>
+          </div>
+        </SidebarInset>
+      </div>
+    </SidebarProvider>
+  )
+}

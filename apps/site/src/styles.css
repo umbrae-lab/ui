@@ -1,0 +1,34 @@
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  button:enabled,
+  [role='menuitem'],
+  [role='option'] {
+    cursor: pointer;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+/* 后台示例由 DashboardLayout 的主内容区负责滚动。 */
+html:has(.admin-preview) {
+  scrollbar-gutter: auto;
+}
+
+.showcase [data-slot='card'] {
+  border-color: color-mix(in srgb, var(--border) 75%, transparent);
+  box-shadow:
+    0 2px 4px #18365306,
+    0 8px 32px #113f5b0a;
+}
+
+.doc-directory [data-slot='sidebar-group'] {
+  padding-inline: 0.75rem;
+}
+[data-slot='sidebar-inset'] [id] {
+  scroll-margin-top: 6rem;
+}

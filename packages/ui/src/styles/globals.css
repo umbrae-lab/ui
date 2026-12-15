@@ -1,0 +1,418 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* 组件库源码不在应用目录里，需要显式加入 Tailwind 的扫描范围。 */
+@source "../";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * 设计令牌（两层架构：颜色原语 → 语义令牌）。
+ * - 中性骨架保持无色偏（C = 0），突出青蓝色的交互元素。
+ * - 品牌强调色采用「冰月青蓝 / Glacier Cerulean」（Hue 220°–228°），原语不随明暗切换变化。
+ * - 应用在根元素上切换 .dark 类即可进入深色模式。
+ */
+:root {
+  --radius: 1rem;
+
+  /* ── 1. 颜色原语（Primitives · 冰月青蓝 50–950，与主题明暗无关） ── */
+  --brand-50: oklch(0.976 0.012 220);
+  --brand-100: oklch(0.942 0.028 220);
+  --brand-200: oklch(0.882 0.056 220);
+  --brand-300: oklch(0.802 0.092 221);
+  --brand-400: oklch(0.715 0.122 222);
+  --brand-500: oklch(0.625 0.128 224);
+  --brand-600: oklch(0.542 0.118 226);
+  --brand-700: oklch(0.462 0.100 227);
+  --brand-800: oklch(0.388 0.082 228);
+  --brand-900: oklch(0.315 0.062 228);
+  --brand-950: oklch(0.225 0.042 228);
+
+  /* ── 2. 语义令牌（Light 模式） ── */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.983 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.983 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  /* shadcn 语义中 --accent 表示菜单项 / ghost 按钮的悬停表面，保持中性避免大面积染色 */
+  --accent: oklch(0.983 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --border: oklch(0.922 0 0);
+  --separator: oklch(0.945 0 0);
+  --scrollbar-thumb: oklch(0.64 0 0);
+  --footer-foreground: #42515e;
+  --input: oklch(0.922 0 0);
+
+  /* 品牌强调色（shadcn 映射到 --primary，柔和底与边框由 color-mix 自动派生） */
+  --primary: var(--brand-600);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-soft: color-mix(in oklab, var(--primary) 12%, var(--background));
+  --primary-soft-foreground: var(--brand-700);
+  --primary-border: color-mix(in oklab, var(--primary) 28%, transparent);
+  --ring: var(--brand-500);
+
+  /* 状态色（实心 / 底上文字 / 柔和底 / 柔和底文字 / 边框） */
+  --destructive: oklch(0.577 0.215 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --destructive-soft: color-mix(in oklab, var(--destructive) 12%, var(--background));
+  --destructive-soft-foreground: oklch(0.48 0.195 25);
+  --destructive-border: color-mix(in oklab, var(--destructive) 28%, transparent);
+
+  --success: oklch(0.545 0.145 155);
+  --success-foreground: oklch(0.99 0 0);
+  --success-soft: color-mix(in oklab, var(--success) 12%, var(--background));
+  --success-soft-foreground: oklch(0.44 0.125 155);
+  --success-border: color-mix(in oklab, var(--success) 28%, transparent);
+
+  --warning: oklch(0.765 0.162 74);
+  --warning-foreground: oklch(0.18 0.03 65);
+  --warning-soft: color-mix(in oklab, var(--warning) 14%, var(--background));
+  --warning-soft-foreground: oklch(0.50 0.132 60);
+  --warning-border: color-mix(in oklab, var(--warning) 32%, transparent);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.18 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.18 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.215 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.215 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.215 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --separator: oklch(1 0 0 / 7%);
+  --scrollbar-thumb: oklch(0.56 0 0);
+  --footer-foreground: #b5c2cf;
+  --input: oklch(1 0 0 / 15%);
+
+  /* Dark 下实心强调色锚定 400 并配深墨文字（brand-950），通透清晰不刺眼 */
+  --primary: var(--brand-400);
+  --primary-foreground: var(--brand-950);
+  --primary-soft: color-mix(in oklab, var(--primary) 18%, var(--card));
+  --primary-soft-foreground: var(--brand-300);
+  --primary-border: color-mix(in oklab, var(--primary) 32%, transparent);
+  --ring: var(--brand-400);
+
+  --destructive: oklch(0.68 0.195 25);
+  --destructive-foreground: oklch(0.15 0.02 25);
+  --destructive-soft: color-mix(in oklab, var(--destructive) 18%, var(--card));
+  --destructive-soft-foreground: oklch(0.77 0.165 25);
+  --destructive-border: color-mix(in oklab, var(--destructive) 32%, transparent);
+
+  --success: oklch(0.73 0.155 155);
+  --success-foreground: oklch(0.14 0.025 155);
+  --success-soft: color-mix(in oklab, var(--success) 18%, var(--card));
+  --success-soft-foreground: oklch(0.80 0.14 155);
+  --success-border: color-mix(in oklab, var(--success) 32%, transparent);
+
+  --warning: oklch(0.825 0.155 78);
+  --warning-foreground: oklch(0.18 0.03 65);
+  --warning-soft: color-mix(in oklab, var(--warning) 18%, var(--card));
+  --warning-soft-foreground: oklch(0.87 0.14 80);
+  --warning-border: color-mix(in oklab, var(--warning) 32%, transparent);
+}
+
+:root, .dark {
+  /* 实心按钮向正文色偏移，柔和背景在悬停时采用较淡的品牌色。 */
+  --primary-hover: color-mix(in oklab, var(--primary) 92%, var(--foreground));
+  --primary-soft-hover: color-mix(in oklab, var(--primary-soft) 60%, var(--card));
+  --destructive-hover: color-mix(in oklab, var(--destructive) 92%, var(--foreground));
+
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--primary-soft);
+  --sidebar-accent-foreground: var(--primary-soft-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@theme inline {
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* 品牌原语色阶：bg-brand-500 / text-brand-700 / border-brand-200 等 */
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+
+  /* 语义色 */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-hover: var(--primary-soft-hover);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-primary-border: var(--primary-border);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-soft-foreground: var(--destructive-soft-foreground);
+  --color-destructive-border: var(--destructive-border);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-foreground: var(--success-soft-foreground);
+  --color-success-border: var(--success-border);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
+  --color-warning-border: var(--warning-border);
+  --color-border: var(--border);
+  --color-separator: var(--separator);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* 以 lg 为基准，表单控件使用 md，按钮与卡片使用 2xl。 */
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 1.75);
+  --radius-4xl: calc(var(--radius) * 2);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+  @supports (scrollbar-gutter: stable) {
+    /* 根元素预留滚动条宽度后，抵消 Radix 锁定滚动时追加的右边距。 */
+    html.scrollbar-gutter-stable body[data-scroll-locked] {
+      margin-right: 0 !important;
+    }
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* 加载提示延迟出现：请求很快完成时不闪一下转圈。 */
+@keyframes umi-delayed-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.umi-delayed-appear {
+  opacity: 0;
+  animation: umi-delayed-appear 150ms ease-out 300ms forwards;
+}
+
+@keyframes umi-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="skeleton"][data-animation="shimmer"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 15%, color-mix(in oklab, var(--foreground) 7%, transparent), transparent 85%);
+    animation: umi-shimmer 1.6s ease-in-out 150ms infinite backwards;
+  }
+
+  [data-slot="skeleton"]:dir(rtl)::after {
+    animation-direction: reverse;
+  }
+}
+
+/* Accordion 和 Disclosure 共用网格过渡，只根据本层面板的状态调整高度。 */
+.umi-disclosure-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  align-items: start;
+  overflow: clip;
+  opacity: 0;
+
+  &:has(> [data-state="open"]) {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  > [data-state] {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  > [data-state="closed"] {
+    visibility: hidden;
+    interactivity: inert;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    --panel-duration: 200ms;
+    transition-property: grid-template-rows, opacity;
+    transition-duration: var(--panel-duration);
+    transition-timing-function: var(--ease-out);
+
+    /* Radix 等待退出动画结束后卸载内容，过渡期间可以随时反向展开。 */
+    > [data-state="closed"] {
+      animation: umi-disclosure-exit var(--panel-duration);
+    }
+  }
+}
+
+@keyframes umi-disclosure-exit {
+  from { visibility: visible; }
+  to { visibility: hidden; }
+}
+
+/* 图标模式保留菜单项的可访问名称，折叠时仅淡出文字。 */
+[data-collapsible="icon"] [data-sidebar="menu-button"] > svg + span {
+  opacity: 0;
+}
+
+@keyframes umi-sidebar-exit {
+  to { opacity: 0; }
+}
+
+.umi-sidebar-sheet[data-state] {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 收起时先淡出再隐藏，展开时等待栏宽过渡到一半再淡入。 */
+  [data-slot="sidebar"] .umi-sidebar-fade,
+  [data-slot="sidebar"] [data-sidebar="menu-button"] > svg + span {
+    transition: opacity 150ms ease-out 150ms, display 150ms allow-discrete;
+  }
+
+  [data-slot="sidebar"][data-state="collapsed"] .umi-sidebar-fade,
+  [data-slot="sidebar"][data-state="collapsed"] [data-sidebar="menu-button"] > svg + span {
+    transition-delay: 0ms;
+  }
+
+  @starting-style {
+    [data-slot="sidebar"] .umi-sidebar-fade { opacity: 0; }
+  }
+
+  .umi-sidebar-sheet[data-state="open"] {
+    animation: umi-delayed-appear 150ms ease-out;
+  }
+
+  .umi-sidebar-sheet[data-state="closed"] {
+    animation: umi-sidebar-exit 150ms ease-in;
+  }
+}
+
+@keyframes umi-toast-countdown {
+  to { stroke-dashoffset: 100; }
+}
+
+@keyframes umi-toast-exit {
+  to {
+    opacity: 0;
+    translate: var(--radix-toast-swipe-end-x, 0) var(--toast-enter);
+  }
+}
+
+[data-slot="toast-viewport"] {
+  --toast-enter: 1rem;
+
+  &[data-placement^="top"] {
+    --toast-enter: -1rem;
+
+    > [data-slot="toast"]::before {
+      top: auto;
+      bottom: 0;
+    }
+  }
+
+  > [data-slot="toast"] {
+    grid-template-rows: 1fr;
+    translate: var(--radix-toast-swipe-move-x, 0) 0;
+
+    /* 背景独立于内容，折叠后只露出卡片边缘。 */
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      height: 100%;
+      min-height: 4rem;
+      border: 1px solid var(--border);
+      border-radius: inherit;
+      background: var(--popover);
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  &[data-expanded="false"]:not(:hover, :focus-within) > [data-frontmost="false"] {
+    grid-template-rows: 0fr;
+    scale: var(--toast-scale);
+
+    > div { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    > [data-slot="toast"] {
+      transition:
+        grid-template-rows 220ms var(--ease-out),
+        scale 220ms var(--ease-out),
+        opacity 150ms,
+        translate 200ms var(--ease-out);
+
+      &[data-state="closed"] {
+        pointer-events: none;
+        animation: umi-toast-exit 150ms ease-in forwards;
+      }
+
+      &[data-swipe="move"] { transition: none; }
+      > div { transition: opacity 150ms; }
+    }
+
+    @starting-style {
+      > [data-slot="toast"] {
+        opacity: 0;
+        translate: 0 var(--toast-enter);
+      }
+    }
+  }
+}

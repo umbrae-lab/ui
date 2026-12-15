@@ -1,0 +1,17 @@
+{
+  "name": "umi-ui",
+  "private": true,
+  "packageManager": "pnpm@11.29.0",
+  "scripts": {
+    "dev": "pnpm --filter @umbrae/ui-site dev",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "biome lint --diagnostic-level=error . && sherif",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build",
+    "preview": "pnpm --filter @umbrae/ui-site preview"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "sherif": "1.13.0"
+  }
+}
