@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { cn } from '@umbrae/ui/lib/utils'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 import { Progress as ProgressPrimitive } from 'radix-ui'
 
 function Progress({ className, value, max = 100, ...props }: React.ComponentProps<typeof ProgressPrimitive.Root>) {

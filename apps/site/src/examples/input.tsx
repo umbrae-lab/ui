@@ -1,4 +1,4 @@
-import { Input } from '@umbrae/ui/components/input'
+import { Input } from '@umbrae-lab/ui/components/input'
 
 export default function Demo() {
   return (

@@ -1,5 +1,5 @@
 import { useId, useState, type ReactElement, type ReactNode } from 'react'
-import { Button } from '@umbrae/ui/components/button'
+import { Button } from '@umbrae-lab/ui/components/button'
 import {
   Popover,
   PopoverContent,
@@ -7,8 +7,8 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from '@umbrae/ui/components/popover'
-import { useMessage } from '@umbrae/ui/hooks/use-message'
+} from '@umbrae-lab/ui/components/popover'
+import { useMessage } from '@umbrae-lab/ui/hooks/use-message'
 
 interface PopconfirmProps {
   children: ReactElement

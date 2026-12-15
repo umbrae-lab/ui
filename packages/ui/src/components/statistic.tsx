@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { cn } from '@umbrae/ui/lib/utils'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 interface StatisticProps {
   label: ReactNode

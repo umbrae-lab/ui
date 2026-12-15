@@ -3,14 +3,14 @@
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { WrapText } from 'lucide-react'
-import { cn } from '@umbrae/ui/lib/utils'
-import { formatJson } from '@umbrae/ui/lib/format-json'
-import { useHighlightedCode } from '@umbrae/ui/hooks/use-highlighted-code'
-import { CopyButton as CodeBlockCopyButton } from '@umbrae/ui/components/copy-button'
-import { ScrollShadow } from '@umbrae/ui/components/scroll-shadow'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@umbrae/ui/components/tooltip'
+import { cn } from '@umbrae-lab/ui/lib/utils'
+import { formatJson } from '@umbrae-lab/ui/lib/format-json'
+import { useHighlightedCode } from '@umbrae-lab/ui/hooks/use-highlighted-code'
+import { CopyButton as CodeBlockCopyButton } from '@umbrae-lab/ui/components/copy-button'
+import { ScrollShadow } from '@umbrae-lab/ui/components/scroll-shadow'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@umbrae-lab/ui/components/tooltip'
 
-import { Button } from '@umbrae/ui/components/button'
+import { Button } from '@umbrae-lab/ui/components/button'
 
 const codeBlockVariants = cva(
   'group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-muted p-1 text-sm has-[>[data-slot=code-block-header]]:pt-0 has-[[data-slot=code-block-content]:focus-visible]:ring-3 has-[[data-slot=code-block-content]:focus-visible]:ring-ring/50 data-[size=sm]:text-xs',

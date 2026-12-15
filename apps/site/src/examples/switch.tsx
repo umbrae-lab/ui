@@ -1,5 +1,5 @@
-import { Label } from '@umbrae/ui/components/label'
-import { Switch } from '@umbrae/ui/components/switch'
+import { Label } from '@umbrae-lab/ui/components/label'
+import { Switch } from '@umbrae-lab/ui/components/switch'
 
 export default function Demo() {
   return (

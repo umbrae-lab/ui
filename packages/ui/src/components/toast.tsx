@@ -3,8 +3,8 @@ import { createPortal } from 'react-dom'
 import { Toast } from 'radix-ui'
 import { Check, CircleAlert, Info, LoaderCircle, TriangleAlert, X } from 'lucide-react'
 
-import { Button } from '@umbrae/ui/components/button'
-import { cn } from '@umbrae/ui/lib/utils'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 const placements = {
   'top start': 'top-0 start-0',

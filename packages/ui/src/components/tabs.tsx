@@ -2,7 +2,7 @@ import * as React from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Direction, Slot, Tabs as TabsPrimitive } from 'radix-ui'
 
-import { cn } from '@umbrae/ui/lib/utils'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 type TabsAppearance = {
   variant: 'primary' | 'secondary'

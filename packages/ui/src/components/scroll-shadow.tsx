@@ -1,8 +1,8 @@
 import { useId, useLayoutEffect, useRef, useState, type ComponentProps } from 'react'
 import { ChevronDown } from 'lucide-react'
-import { Button } from '@umbrae/ui/components/button'
-import { ScrollArea } from '@umbrae/ui/components/scroll-area'
-import { cn } from '@umbrae/ui/lib/utils'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { ScrollArea } from '@umbrae-lab/ui/components/scroll-area'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 type ScrollShadowProps = ComponentProps<'div'> & {
   maxHeight?: number

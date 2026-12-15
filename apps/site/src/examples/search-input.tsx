@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { SearchInput } from '@umbrae/ui/components/search-input'
+import { SearchInput } from '@umbrae-lab/ui/components/search-input'
 
 export default function Demo() {
   const [value, setValue] = useState('Umi')

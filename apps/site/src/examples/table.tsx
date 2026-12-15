@@ -1,4 +1,4 @@
-import { Table, TableHeader, TableHead, TableBody, TableRow, TableCell } from '@umbrae/ui/components/table'
+import { Table, TableHeader, TableHead, TableBody, TableRow, TableCell } from '@umbrae-lab/ui/components/table'
 
 export default function Demo() {
   return (

@@ -7,9 +7,9 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
-} from '@umbrae/ui/components/sidebar'
-import { ScrollArea } from '@umbrae/ui/components/scroll-area'
-import { cn } from '@umbrae/ui/lib/utils'
+} from '@umbrae-lab/ui/components/sidebar'
+import { ScrollArea } from '@umbrae-lab/ui/components/scroll-area'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 export interface DashboardLayoutProps {
   brand: ReactNode

@@ -5,7 +5,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '@umbrae/ui/components/breadcrumb'
+} from '@umbrae-lab/ui/components/breadcrumb'
 
 export default function Demo() {
   return (

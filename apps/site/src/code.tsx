@@ -1,4 +1,4 @@
-import { CodeBlock } from '@umbrae/ui/components/code-block'
+import { CodeBlock } from '@umbrae-lab/ui/components/code-block'
 
 export function Code({ text, file }: { text: string; file: string }) {
   const language = file === '终端' ? 'bash' : file.split('.').at(-1)

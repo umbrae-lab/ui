@@ -4,7 +4,7 @@ import {
   CodeBlockTitle,
   CodeBlockContent,
   CodeBlockLine,
-} from '@umbrae/ui/components/code-block'
+} from '@umbrae-lab/ui/components/code-block'
 
 export default function Demo() {
   return (

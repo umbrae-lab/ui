@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Popconfirm } from '@umbrae/ui/components/popconfirm'
-import { Button } from '@umbrae/ui/components/button'
-import { ToastProvider } from '@umbrae/ui/components/toast'
+import { Popconfirm } from '@umbrae-lab/ui/components/popconfirm'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { ToastProvider } from '@umbrae-lab/ui/components/toast'
 
 export default function Demo() {
   const [enabled, setEnabled] = useState(true)

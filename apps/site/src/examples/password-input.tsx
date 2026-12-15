@@ -1,4 +1,4 @@
-import { PasswordInput } from '@umbrae/ui/components/password-input'
+import { PasswordInput } from '@umbrae-lab/ui/components/password-input'
 
 export default function Demo() {
   return (

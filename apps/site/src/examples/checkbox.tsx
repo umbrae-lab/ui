@@ -1,5 +1,5 @@
-import { Checkbox } from '@umbrae/ui/components/checkbox'
-import { Label } from '@umbrae/ui/components/label'
+import { Checkbox } from '@umbrae-lab/ui/components/checkbox'
+import { Label } from '@umbrae-lab/ui/components/label'
 
 export default function Demo() {
   return (

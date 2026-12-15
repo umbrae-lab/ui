@@ -1,5 +1,5 @@
 import { type ReactNode, useMemo } from 'react'
-import { useToast } from '@umbrae/ui/components/toast'
+import { useToast } from '@umbrae-lab/ui/components/toast'
 
 export function useMessage() {
   const notify = useToast()

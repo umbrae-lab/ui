@@ -1,7 +1,7 @@
 import { useId, useState, type ComponentProps } from 'react'
 import { X } from 'lucide-react'
-import { Badge } from '@umbrae/ui/components/badge'
-import { cn } from '@umbrae/ui/lib/utils'
+import { Badge } from '@umbrae-lab/ui/components/badge'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 type TagInputProps = Omit<ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'type' | 'list'> & {
   value: readonly string[]

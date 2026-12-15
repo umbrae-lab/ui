@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Skeleton } from '@umbrae/ui/components/skeleton'
-import { Button } from '@umbrae/ui/components/button'
-import { UserAvatar } from '@umbrae/ui/components/avatar'
+import { Skeleton } from '@umbrae-lab/ui/components/skeleton'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { UserAvatar } from '@umbrae-lab/ui/components/avatar'
 
 export default function Demo() {
   const [loading, setLoading] = useState(true)

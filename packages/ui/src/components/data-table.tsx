@@ -1,11 +1,11 @@
 import { useState, type Key, type ReactNode } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronRight } from 'lucide-react'
-import { Button } from '@umbrae/ui/components/button'
-import { Pagination, type PaginationProps } from '@umbrae/ui/components/pagination'
-import { Skeleton } from '@umbrae/ui/components/skeleton'
-import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '@umbrae/ui/components/table'
-import { nextSort, tableRows, type TableSort } from '@umbrae/ui/lib/table'
-import { cn } from '@umbrae/ui/lib/utils'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { Pagination, type PaginationProps } from '@umbrae-lab/ui/components/pagination'
+import { Skeleton } from '@umbrae-lab/ui/components/skeleton'
+import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '@umbrae-lab/ui/components/table'
+import { nextSort, tableRows, type TableSort } from '@umbrae-lab/ui/lib/table'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 export interface DataColumn<T> {
   key: string

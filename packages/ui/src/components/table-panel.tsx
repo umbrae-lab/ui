@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
-import { SearchInput } from '@umbrae/ui/components/search-input'
-import { Skeleton } from '@umbrae/ui/components/skeleton'
-import { Badge } from '@umbrae/ui/components/badge'
-import { cn } from '@umbrae/ui/lib/utils'
+import { SearchInput } from '@umbrae-lab/ui/components/search-input'
+import { Skeleton } from '@umbrae-lab/ui/components/skeleton'
+import { Badge } from '@umbrae-lab/ui/components/badge'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 interface TablePanelProps {
   title: ReactNode

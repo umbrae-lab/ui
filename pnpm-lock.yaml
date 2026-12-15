@@ -41,7 +41,7 @@ importers:
 
   apps/site:
     dependencies:
-      '@umbrae/ui':
+      '@umbrae-lab/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       lucide-react:

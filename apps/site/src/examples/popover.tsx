@@ -1,7 +1,7 @@
-import { Popover, PopoverTrigger, PopoverContent, PopoverTitle } from '@umbrae/ui/components/popover'
-import { Button } from '@umbrae/ui/components/button'
-import { Label } from '@umbrae/ui/components/label'
-import { Switch } from '@umbrae/ui/components/switch'
+import { Popover, PopoverTrigger, PopoverContent, PopoverTitle } from '@umbrae-lab/ui/components/popover'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { Label } from '@umbrae-lab/ui/components/label'
+import { Switch } from '@umbrae-lab/ui/components/switch'
 
 export default function Demo() {
   return (

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Button } from '@umbrae/ui/components/button'
-import { Progress } from '@umbrae/ui/components/progress'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { Progress } from '@umbrae-lab/ui/components/progress'
 
 export default function Demo() {
   const [value, setValue] = useState(60)

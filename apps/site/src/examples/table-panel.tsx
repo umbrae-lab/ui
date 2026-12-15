@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { TablePanel } from '@umbrae/ui/components/table-panel'
-import { DataTable } from '@umbrae/ui/components/data-table'
+import { TablePanel } from '@umbrae-lab/ui/components/table-panel'
+import { DataTable } from '@umbrae-lab/ui/components/data-table'
 
 export default function Demo() {
   const [query, setQuery] = useState('')

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button } from '@umbrae/ui/components/button'
+import { Button } from '@umbrae-lab/ui/components/button'
 
 export default function Demo() {
   const [loading, setLoading] = useState(false)

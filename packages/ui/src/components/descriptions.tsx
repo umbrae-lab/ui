@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { Skeleton } from '@umbrae/ui/components/skeleton'
-import { cn } from '@umbrae/ui/lib/utils'
+import { Skeleton } from '@umbrae-lab/ui/components/skeleton'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 interface DescriptionsProps {
   items: readonly { label: string; value: ReactNode; fullWidth?: boolean }[]

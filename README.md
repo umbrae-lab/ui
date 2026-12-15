@@ -38,10 +38,10 @@ pnpm preview
 在仓库根目录生成本地组件包。
 
 ```sh
-pnpm --filter @umbrae/ui pack --pack-destination "$PWD"
+pnpm --filter @umbrae-lab/ui pack --pack-destination "$PWD"
 ```
 
-在使用 React 19 的项目中执行 `pnpm add /path/to/umbrae-ui-0.1.0.tgz`，将文件名替换为实际生成的压缩包。详见[组件库使用指南](packages/ui/README.md)。
+在使用 React 19 的项目中执行 `pnpm add /path/to/umbrae-lab-ui-0.1.0.tgz`，将文件名替换为实际生成的压缩包。详见[组件库使用指南](packages/ui/README.md)。
 
 ## 许可
 

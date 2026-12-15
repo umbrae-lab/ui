@@ -1,4 +1,4 @@
-import { Separator } from '@umbrae/ui/components/separator'
+import { Separator } from '@umbrae-lab/ui/components/separator'
 
 export default function Demo() {
   return (

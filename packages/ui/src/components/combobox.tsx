@@ -1,11 +1,11 @@
 import { useEffect, useId, useState } from 'react'
 import { Check, ChevronsUpDown, X } from 'lucide-react'
-import { Button } from '@umbrae/ui/components/button'
-import { Input } from '@umbrae/ui/components/input'
-import { Popover, PopoverContent, PopoverTrigger } from '@umbrae/ui/components/popover'
-import { ScrollArea } from '@umbrae/ui/components/scroll-area'
-import { Spinner } from '@umbrae/ui/components/skeleton'
-import { cn } from '@umbrae/ui/lib/utils'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { Input } from '@umbrae-lab/ui/components/input'
+import { Popover, PopoverContent, PopoverTrigger } from '@umbrae-lab/ui/components/popover'
+import { ScrollArea } from '@umbrae-lab/ui/components/scroll-area'
+import { Spinner } from '@umbrae-lab/ui/components/skeleton'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 export interface ComboboxProps<T extends string | number> {
   options: readonly { value: T; label: string; disabled?: boolean }[]

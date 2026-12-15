@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
-import { Button } from '@umbrae/ui/components/button'
+import { Button } from '@umbrae-lab/ui/components/button'
 import { designPages, type DesignPage } from '@/design'
 import { chapters } from './chapters'
 

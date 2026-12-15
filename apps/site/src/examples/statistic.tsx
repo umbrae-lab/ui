@@ -1,5 +1,5 @@
 import { Users } from 'lucide-react'
-import { Statistic } from '@umbrae/ui/components/statistic'
+import { Statistic } from '@umbrae-lab/ui/components/statistic'
 
 export default function Demo() {
   return (

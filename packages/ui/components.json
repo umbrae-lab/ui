@@ -11,10 +11,10 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@umbrae/ui/components",
-    "utils": "@umbrae/ui/lib/utils",
-    "hooks": "@umbrae/ui/hooks",
-    "lib": "@umbrae/ui/lib",
-    "ui": "@umbrae/ui/components"
+    "components": "@umbrae-lab/ui/components",
+    "utils": "@umbrae-lab/ui/lib/utils",
+    "hooks": "@umbrae-lab/ui/hooks",
+    "lib": "@umbrae-lab/ui/lib",
+    "ui": "@umbrae-lab/ui/components"
   }
 }

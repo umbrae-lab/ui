@@ -1,8 +1,8 @@
 import { useState, type ComponentProps } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
-import { Button } from '@umbrae/ui/components/button'
-import { Input } from '@umbrae/ui/components/input'
-import { cn } from '@umbrae/ui/lib/utils'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { Input } from '@umbrae-lab/ui/components/input'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 export function PasswordInput({ className, ...props }: Omit<ComponentProps<'input'>, 'type'>) {
   const [visible, setVisible] = useState(false)

@@ -1,5 +1,5 @@
-import { RadioGroup, RadioGroupItem } from '@umbrae/ui/components/radio-group'
-import { Label } from '@umbrae/ui/components/label'
+import { RadioGroup, RadioGroupItem } from '@umbrae-lab/ui/components/radio-group'
+import { Label } from '@umbrae-lab/ui/components/label'
 
 export default function Demo() {
   return (

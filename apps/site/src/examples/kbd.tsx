@@ -1,4 +1,4 @@
-import { Kbd, KbdGroup } from '@umbrae/ui/components/kbd'
+import { Kbd, KbdGroup } from '@umbrae-lab/ui/components/kbd'
 
 export default function Demo() {
   return (

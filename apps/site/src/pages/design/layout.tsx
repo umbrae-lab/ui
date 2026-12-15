@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { Button } from '@umbrae/ui/components/button'
-import { CopyButton } from '@umbrae/ui/components/copy-button'
-import { Input } from '@umbrae/ui/components/input'
-import { Label } from '@umbrae/ui/components/label'
-import { Tabs, TabsList, TabsTrigger } from '@umbrae/ui/components/tabs'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { CopyButton } from '@umbrae-lab/ui/components/copy-button'
+import { Input } from '@umbrae-lab/ui/components/input'
+import { Label } from '@umbrae-lab/ui/components/label'
+import { Tabs, TabsList, TabsTrigger } from '@umbrae-lab/ui/components/tabs'
 
 const controls = [
   { size: 'sm', height: 32, usage: '列表操作' },

@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 import { Loader2Icon } from 'lucide-react'
-import { cn } from '@umbrae/ui/lib/utils'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 type SkeletonProps = ComponentProps<'div'> & {
   animation?: 'shimmer' | 'pulse' | 'none'

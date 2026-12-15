@@ -1,12 +1,12 @@
 import { Link } from 'react-router'
 import { Check, RotateCcw } from 'lucide-react'
-import { Badge } from '@umbrae/ui/components/badge'
-import { Button } from '@umbrae/ui/components/button'
-import { Card } from '@umbrae/ui/components/card'
-import { CopyButton } from '@umbrae/ui/components/copy-button'
-import { Input } from '@umbrae/ui/components/input'
-import { Label } from '@umbrae/ui/components/label'
-import { Switch } from '@umbrae/ui/components/switch'
+import { Badge } from '@umbrae-lab/ui/components/badge'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { Card } from '@umbrae-lab/ui/components/card'
+import { CopyButton } from '@umbrae-lab/ui/components/copy-button'
+import { Input } from '@umbrae-lab/ui/components/input'
+import { Label } from '@umbrae-lab/ui/components/label'
+import { Switch } from '@umbrae-lab/ui/components/switch'
 import { BrandScale } from './design/colors'
 import { Code } from '@/code'
 import { defaults, hues, themeCss, type ThemeProps } from '@/theme'
@@ -92,7 +92,7 @@ export function Theme({ theme, update }: ThemeProps) {
           </Button>
         </Card>
       </div>
-      {css && <Code file="在 @umbrae/ui 样式之后引入 · theme.css" text={css} />}
+      {css && <Code file="在 @umbrae-lab/ui 样式之后引入 · theme.css" text={css} />}
       <h2 id="brand" className="mt-4 text-xl font-semibold">
         品牌色阶
       </h2>

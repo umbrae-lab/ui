@@ -1,5 +1,5 @@
 import { Waves } from 'lucide-react'
-import { BrandLogo } from '@umbrae/ui/components/brand-logo'
+import { BrandLogo } from '@umbrae-lab/ui/components/brand-logo'
 
 export default function Demo() {
   return (

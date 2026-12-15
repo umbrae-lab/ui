@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { Check, Copy } from 'lucide-react'
-import { Button } from '@umbrae/ui/components/button'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@umbrae/ui/components/tooltip'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@umbrae-lab/ui/components/tooltip'
 
 export function CopyButton({
   value,

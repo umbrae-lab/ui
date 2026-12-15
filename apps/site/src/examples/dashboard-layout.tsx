@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Cloud, House } from 'lucide-react'
-import { DashboardLayout } from '@umbrae/ui/components/dashboard-layout'
-import { SidebarGroup, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@umbrae/ui/components/sidebar'
+import { DashboardLayout } from '@umbrae-lab/ui/components/dashboard-layout'
+import { SidebarGroup, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@umbrae-lab/ui/components/sidebar'
 
 export default function Demo() {
   const [view, setView] = useState('概览')

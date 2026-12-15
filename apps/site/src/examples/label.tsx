@@ -1,5 +1,5 @@
-import { Input } from '@umbrae/ui/components/input'
-import { Label } from '@umbrae/ui/components/label'
+import { Input } from '@umbrae-lab/ui/components/input'
+import { Label } from '@umbrae-lab/ui/components/label'
 
 export default function Demo() {
   return (

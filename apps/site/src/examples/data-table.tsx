@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Button } from '@umbrae/ui/components/button'
-import { DataTable } from '@umbrae/ui/components/data-table'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { DataTable } from '@umbrae-lab/ui/components/data-table'
 
 const nodes = [
   { name: '上海', used: 128, files: 720 },

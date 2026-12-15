@@ -1,6 +1,6 @@
 import * as React from 'react'
 
-import { cn } from '@umbrae/ui/lib/utils'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 function Card({ className, ...props }: React.ComponentProps<'div'>) {
   return (

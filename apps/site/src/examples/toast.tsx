@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Button } from '@umbrae/ui/components/button'
-import { Label } from '@umbrae/ui/components/label'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@umbrae/ui/components/select'
-import { Switch } from '@umbrae/ui/components/switch'
-import { ToastProvider, useToast, type ToastPlacement } from '@umbrae/ui/components/toast'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { Label } from '@umbrae-lab/ui/components/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@umbrae-lab/ui/components/select'
+import { Switch } from '@umbrae-lab/ui/components/switch'
+import { ToastProvider, useToast, type ToastPlacement } from '@umbrae-lab/ui/components/toast'
 
 const positions: Record<ToastPlacement, string> = {
   'top start': '左上角',

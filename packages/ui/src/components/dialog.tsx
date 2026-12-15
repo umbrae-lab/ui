@@ -2,8 +2,8 @@ import * as React from 'react'
 import { XIcon } from 'lucide-react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 
-import { ScrollArea } from '@umbrae/ui/components/scroll-area'
-import { cn } from '@umbrae/ui/lib/utils'
+import { ScrollArea } from '@umbrae-lab/ui/components/scroll-area'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />

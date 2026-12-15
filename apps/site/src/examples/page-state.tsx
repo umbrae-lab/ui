@@ -1,5 +1,5 @@
-import { EmptyState, LoadingState, StatusBlock } from '@umbrae/ui/components/page-state'
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@umbrae/ui/components/tabs'
+import { EmptyState, LoadingState, StatusBlock } from '@umbrae-lab/ui/components/page-state'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@umbrae-lab/ui/components/tabs'
 
 export default function Demo() {
   return (

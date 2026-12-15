@@ -1,7 +1,7 @@
 import { useState, type ComponentProps, type ReactNode } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
-import { clampNumber, numericAttribute, stepNumber } from '@umbrae/ui/lib/number-input'
-import { cn } from '@umbrae/ui/lib/utils'
+import { clampNumber, numericAttribute, stepNumber } from '@umbrae-lab/ui/lib/number-input'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 type NumberInputProps = Omit<ComponentProps<'input'>, 'value' | 'type' | 'defaultValue' | 'onChange' | 'size'> & {
   value?: number

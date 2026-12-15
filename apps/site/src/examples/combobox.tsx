@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Combobox } from '@umbrae/ui/components/combobox'
+import { Combobox } from '@umbrae-lab/ui/components/combobox'
 
 export default function Demo() {
   const [value, setValue] = useState<number>()

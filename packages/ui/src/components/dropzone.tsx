@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { UploadCloud, X } from 'lucide-react'
-import { Button } from '@umbrae/ui/components/button'
-import { FilePicker } from '@umbrae/ui/components/file-picker'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { FilePicker } from '@umbrae-lab/ui/components/file-picker'
 
 interface DropzoneProps {
   file?: File

@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { cn } from '@umbrae/ui/lib/utils'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 interface ChartProps {
   label: string

@@ -1,4 +1,4 @@
-import { Button } from '@umbrae/ui/components/button'
+import { Button } from '@umbrae-lab/ui/components/button'
 import {
   Dialog,
   DialogTrigger,
@@ -6,7 +6,7 @@ import {
   DialogTitle,
   DialogDescription,
   DialogClose,
-} from '@umbrae/ui/components/dialog'
+} from '@umbrae-lab/ui/components/dialog'
 
 export default function Demo() {
   return (

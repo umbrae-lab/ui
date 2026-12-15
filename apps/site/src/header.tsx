@@ -13,17 +13,17 @@ import {
 } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router'
-import { Button } from '@umbrae/ui/components/button'
-import { Dialog, DialogClose, DialogContent, DialogTitle } from '@umbrae/ui/components/dialog'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { Dialog, DialogClose, DialogContent, DialogTitle } from '@umbrae-lab/ui/components/dialog'
 import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
-} from '@umbrae/ui/components/dropdown-menu'
-import { Kbd, KbdGroup } from '@umbrae/ui/components/kbd'
-import { SearchInput } from '@umbrae/ui/components/search-input'
-import { GitHubIcon } from '@umbrae/ui/components/site-footer'
+} from '@umbrae-lab/ui/components/dropdown-menu'
+import { Kbd, KbdGroup } from '@umbrae-lab/ui/components/kbd'
+import { SearchInput } from '@umbrae-lab/ui/components/search-input'
+import { GitHubIcon } from '@umbrae-lab/ui/components/site-footer'
 import { UmiLogo } from '@/brand'
 import { catalog, matches } from './catalog'
 import { searchDesign } from './design'

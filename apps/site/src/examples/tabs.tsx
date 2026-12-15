@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Archive, Cloud, Folder, HardDrive, History, Star, Trash2 } from 'lucide-react'
-import { Label } from '@umbrae/ui/components/label'
-import { Switch } from '@umbrae/ui/components/switch'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@umbrae/ui/components/tabs'
+import { Label } from '@umbrae-lab/ui/components/label'
+import { Switch } from '@umbrae-lab/ui/components/switch'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@umbrae-lab/ui/components/tabs'
 
 const folders = [
   { name: '全部', icon: Folder, count: 36, size: '8.6 GB' },

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Turnstile } from '@umbrae/ui/components/turnstile'
-import { Button } from '@umbrae/ui/components/button'
+import { Turnstile } from '@umbrae-lab/ui/components/turnstile'
+import { Button } from '@umbrae-lab/ui/components/button'
 
 export default function Demo() {
   const [status, setStatus] = useState('')

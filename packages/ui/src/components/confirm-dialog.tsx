@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { Button } from '@umbrae/ui/components/button'
+import { Button } from '@umbrae-lab/ui/components/button'
 import {
   Dialog,
   DialogContent,
@@ -7,8 +7,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@umbrae/ui/components/dialog'
-import { useMessage } from '@umbrae/ui/hooks/use-message'
+} from '@umbrae-lab/ui/components/dialog'
+import { useMessage } from '@umbrae-lab/ui/hooks/use-message'
 
 interface ConfirmDialogProps {
   open: boolean

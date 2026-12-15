@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
-import { Label } from '@umbrae/ui/components/label'
-import { NumberInput } from '@umbrae/ui/components/number-input'
+import { Label } from '@umbrae-lab/ui/components/label'
+import { NumberInput } from '@umbrae-lab/ui/components/number-input'
 
 export default function Demo() {
   const id = useId()

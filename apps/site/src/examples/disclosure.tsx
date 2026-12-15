@@ -1,4 +1,4 @@
-import { Disclosure } from '@umbrae/ui/components/disclosure'
+import { Disclosure } from '@umbrae-lab/ui/components/disclosure'
 
 export default function Demo() {
   return (

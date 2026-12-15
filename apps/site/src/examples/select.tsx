@@ -1,6 +1,6 @@
 import { useId } from 'react'
-import { Label } from '@umbrae/ui/components/label'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@umbrae/ui/components/select'
+import { Label } from '@umbrae-lab/ui/components/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@umbrae-lab/ui/components/select'
 
 export default function Demo() {
   const id = useId()

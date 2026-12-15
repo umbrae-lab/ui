@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
-import { Button } from '@umbrae/ui/components/button'
+import { Button } from '@umbrae-lab/ui/components/button'
 import { Code } from '@/code'
 import { catalog } from '@/catalog'
 
@@ -38,7 +38,7 @@ export function Guide() {
       </p>
       <Code
         file="终端"
-        text={`pnpm add '@umbrae/ui@workspace:*'
+        text={`pnpm add '@umbrae-lab/ui@workspace:*'
 pnpm add -D tailwindcss@catalog: @tailwindcss/vite@catalog:`}
       />
       <h2 id="styles" className="mt-6 text-xl font-semibold text-foreground">
@@ -57,8 +57,8 @@ export default defineConfig({
       />
       <Code
         file="src/main.tsx"
-        text={`import '@umbrae/ui/styles.css'
-import { followSystemColorScheme } from '@umbrae/ui/lib/color-scheme'
+        text={`import '@umbrae-lab/ui/styles.css'
+import { followSystemColorScheme } from '@umbrae-lab/ui/lib/color-scheme'
 
 followSystemColorScheme()`}
       />
@@ -67,7 +67,7 @@ followSystemColorScheme()`}
       </h2>
       <Code
         file="src/App.tsx"
-        text={`import { Button } from '@umbrae/ui/components/button'
+        text={`import { Button } from '@umbrae-lab/ui/components/button'
 
 export default function App() {
   return <Button variant="outline">保存设置</Button>

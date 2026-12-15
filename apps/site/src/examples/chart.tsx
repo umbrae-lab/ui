@@ -1,5 +1,5 @@
-import { LineChart, DonutChart } from '@umbrae/ui/components/chart'
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@umbrae/ui/components/tabs'
+import { LineChart, DonutChart } from '@umbrae-lab/ui/components/chart'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@umbrae-lab/ui/components/tabs'
 
 export default function Demo() {
   return (

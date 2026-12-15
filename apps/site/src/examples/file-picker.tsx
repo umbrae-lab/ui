@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Upload } from 'lucide-react'
-import { FilePicker } from '@umbrae/ui/components/file-picker'
+import { FilePicker } from '@umbrae-lab/ui/components/file-picker'
 
 export default function Demo() {
   const [file, setFile] = useState<File>()

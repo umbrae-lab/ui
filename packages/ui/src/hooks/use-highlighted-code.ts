@@ -1,7 +1,7 @@
 // Adapted from shadcn/ui Radix Nova · hooks/use-highlighted-code.ts (MIT)
 import * as React from 'react'
 
-import type { loadHighlighter } from '@umbrae/ui/lib/highlighter'
+import type { loadHighlighter } from '@umbrae-lab/ui/lib/highlighter'
 
 export function useHighlightedCode(value: string, language: string) {
   const code = value.endsWith('\n') ? value.slice(0, -1) : value
@@ -15,7 +15,7 @@ export function useHighlightedCode(value: string, language: string) {
     let cancelled = false
 
     if (!language || language === 'text') return
-    import('@umbrae/ui/lib/highlighter')
+    import('@umbrae-lab/ui/lib/highlighter')
       .then(({ loadHighlighter }) => loadHighlighter(language))
       .then((next) => {
         if (!cancelled) {

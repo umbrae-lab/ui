@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Button } from '@umbrae/ui/components/button'
-import { ConfirmDialog } from '@umbrae/ui/components/confirm-dialog'
-import { ToastProvider } from '@umbrae/ui/components/toast'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { ConfirmDialog } from '@umbrae-lab/ui/components/confirm-dialog'
+import { ToastProvider } from '@umbrae-lab/ui/components/toast'
 
 export default function Demo() {
   const [open, setOpen] = useState(false)

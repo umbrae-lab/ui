@@ -1,5 +1,5 @@
 import { Info } from 'lucide-react'
-import { Alert, AlertTitle, AlertDescription } from '@umbrae/ui/components/alert'
+import { Alert, AlertTitle, AlertDescription } from '@umbrae-lab/ui/components/alert'
 
 export default function Demo() {
   return (

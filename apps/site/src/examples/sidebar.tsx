@@ -10,7 +10,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
-} from '@umbrae/ui/components/sidebar'
+} from '@umbrae-lab/ui/components/sidebar'
 
 const folders = [
   { title: '文件', Icon: Folder, count: 12 },

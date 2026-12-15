@@ -5,8 +5,8 @@ import {
   InputOTPSeparator,
   InputOTPSlot,
   REGEXP_ONLY_DIGITS,
-} from '@umbrae/ui/components/input-otp'
-import { Label } from '@umbrae/ui/components/label'
+} from '@umbrae-lab/ui/components/input-otp'
+import { Label } from '@umbrae-lab/ui/components/label'
 
 export default function Demo() {
   const id = useId()

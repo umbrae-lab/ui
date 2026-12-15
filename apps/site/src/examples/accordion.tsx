@@ -1,4 +1,4 @@
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@umbrae/ui/components/accordion'
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@umbrae-lab/ui/components/accordion'
 
 export default function Demo() {
   return (

@@ -1,8 +1,8 @@
 import { useImperativeHandle, useRef, type ComponentProps } from 'react'
 import { Search, X } from 'lucide-react'
-import { Button } from '@umbrae/ui/components/button'
-import { Input } from '@umbrae/ui/components/input'
-import { cn } from '@umbrae/ui/lib/utils'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { Input } from '@umbrae-lab/ui/components/input'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 type SearchInputProps = Omit<ComponentProps<typeof Input>, 'type' | 'value' | 'defaultValue'> & {
   value: string

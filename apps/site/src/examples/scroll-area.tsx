@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Button } from '@umbrae/ui/components/button'
-import { ScrollArea } from '@umbrae/ui/components/scroll-area'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { ScrollArea } from '@umbrae-lab/ui/components/scroll-area'
 
 const folders = ['照片图库', '项目文档', '旅行视频', '个人笔记', '电子书', '音乐收藏', '录音与访谈', '设计稿']
 

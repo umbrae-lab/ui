@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HashRouter } from 'react-router'
-import '@umbrae/ui/styles.css'
+import '@umbrae-lab/ui/styles.css'
 import './styles.css'
 import App from './App'
 

@@ -10,28 +10,28 @@ import {
   ChevronRight,
 } from 'lucide-react'
 import { Link } from 'react-router'
-import { UserAvatar } from '@umbrae/ui/components/avatar'
-import { Badge } from '@umbrae/ui/components/badge'
-import { Button } from '@umbrae/ui/components/button'
-import { LineChart, DonutChart } from '@umbrae/ui/components/chart'
-import { Combobox } from '@umbrae/ui/components/combobox'
-import { DashboardLayout } from '@umbrae/ui/components/dashboard-layout'
-import { DataTable } from '@umbrae/ui/components/data-table'
-import { Descriptions } from '@umbrae/ui/components/descriptions'
-import { Popconfirm } from '@umbrae/ui/components/popconfirm'
-import { Progress } from '@umbrae/ui/components/progress'
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@umbrae/ui/components/sheet'
+import { UserAvatar } from '@umbrae-lab/ui/components/avatar'
+import { Badge } from '@umbrae-lab/ui/components/badge'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { LineChart, DonutChart } from '@umbrae-lab/ui/components/chart'
+import { Combobox } from '@umbrae-lab/ui/components/combobox'
+import { DashboardLayout } from '@umbrae-lab/ui/components/dashboard-layout'
+import { DataTable } from '@umbrae-lab/ui/components/data-table'
+import { Descriptions } from '@umbrae-lab/ui/components/descriptions'
+import { Popconfirm } from '@umbrae-lab/ui/components/popconfirm'
+import { Progress } from '@umbrae-lab/ui/components/progress'
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@umbrae-lab/ui/components/sheet'
 import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from '@umbrae/ui/components/sidebar'
-import { Statistic } from '@umbrae/ui/components/statistic'
-import { TablePanel } from '@umbrae/ui/components/table-panel'
-import { Tabs, TabsList, TabsTrigger } from '@umbrae/ui/components/tabs'
-import { ToastProvider, useToast } from '@umbrae/ui/components/toast'
+} from '@umbrae-lab/ui/components/sidebar'
+import { Statistic } from '@umbrae-lab/ui/components/statistic'
+import { TablePanel } from '@umbrae-lab/ui/components/table-panel'
+import { Tabs, TabsList, TabsTrigger } from '@umbrae-lab/ui/components/tabs'
+import { ToastProvider, useToast } from '@umbrae-lab/ui/components/toast'
 import { UmiLogo } from '@/brand'
 import { Appearance } from '@/header'
 

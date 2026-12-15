@@ -1,5 +1,5 @@
-import { Descriptions } from '@umbrae/ui/components/descriptions'
-import { Badge } from '@umbrae/ui/components/badge'
+import { Descriptions } from '@umbrae-lab/ui/components/descriptions'
+import { Badge } from '@umbrae-lab/ui/components/badge'
 
 export default function Demo() {
   return (

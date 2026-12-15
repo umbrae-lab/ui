@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 import { ScrollArea as Primitive } from 'radix-ui'
-import { cn } from '@umbrae/ui/lib/utils'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 type ScrollAreaProps = Omit<ComponentProps<typeof Primitive.Root>, 'asChild'> & {
   orientation?: 'vertical' | 'horizontal' | 'both'

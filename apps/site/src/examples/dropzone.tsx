@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Dropzone } from '@umbrae/ui/components/dropzone'
+import { Dropzone } from '@umbrae-lab/ui/components/dropzone'
 
 export default function Demo() {
   const [file, setFile] = useState<File>()

@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Label as LabelPrimitive } from 'radix-ui'
 
-import { cn } from '@umbrae/ui/lib/utils'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 function Label({ className, ...props }: React.ComponentProps<typeof LabelPrimitive.Root>) {
   return (

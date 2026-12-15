@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Collapsible } from 'radix-ui'
-import { cn } from '@umbrae/ui/lib/utils'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 type DisclosureProps = Omit<ComponentProps<typeof Collapsible.Root>, 'asChild'> & {
   summary: ReactNode

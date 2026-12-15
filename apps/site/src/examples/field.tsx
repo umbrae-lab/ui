@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Field } from '@umbrae/ui/components/field'
-import { Input } from '@umbrae/ui/components/input'
+import { Field } from '@umbrae-lab/ui/components/field'
+import { Input } from '@umbrae-lab/ui/components/input'
 
 export default function Demo() {
   const [value, setValue] = useState('Lu')

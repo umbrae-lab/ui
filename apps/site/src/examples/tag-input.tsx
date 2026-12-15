@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { TagInput } from '@umbrae/ui/components/tag-input'
+import { TagInput } from '@umbrae-lab/ui/components/tag-input'
 
 export default function Demo() {
   const [tags, setTags] = useState(['openid'])

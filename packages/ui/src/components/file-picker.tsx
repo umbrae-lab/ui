@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react'
-import { cn } from '@umbrae/ui/lib/utils'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 type FilePickerProps = Omit<ComponentProps<'input'>, 'type' | 'defaultValue' | 'value' | 'multiple' | 'onChange'> & {
   file?: File

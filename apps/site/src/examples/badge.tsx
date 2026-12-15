@@ -1,4 +1,4 @@
-import { Badge } from '@umbrae/ui/components/badge'
+import { Badge } from '@umbrae-lab/ui/components/badge'
 
 export default function Demo() {
   return (

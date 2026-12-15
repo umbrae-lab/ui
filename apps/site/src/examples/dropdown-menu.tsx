@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { Button } from '@umbrae/ui/components/button'
+import { Button } from '@umbrae-lab/ui/components/button'
 import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
-} from '@umbrae/ui/components/dropdown-menu'
+} from '@umbrae-lab/ui/components/dropdown-menu'
 
 export default function Demo() {
   const [order, setOrder] = useState('按名称排序')

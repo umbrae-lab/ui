@@ -1,7 +1,7 @@
 import { useState, type ComponentType } from 'react'
 import { Monitor, RotateCcw, Smartphone } from 'lucide-react'
-import { Button } from '@umbrae/ui/components/button'
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@umbrae/ui/components/tabs'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@umbrae-lab/ui/components/tabs'
 import { Code } from '@/code'
 
 const demos = import.meta.glob<ComponentType>('../examples/*.tsx', { eager: true, import: 'default' })
@@ -80,7 +80,7 @@ export function ComponentExample({ id }: { id: string }) {
       </TabsContent>
       <TabsContent value="source">
         <Code
-          file={'@umbrae/ui/components/' + id + '.tsx'}
+          file={'@umbrae-lab/ui/components/' + id + '.tsx'}
           text={sources['../../../../packages/ui/src/components/' + id + '.tsx']}
         />
       </TabsContent>

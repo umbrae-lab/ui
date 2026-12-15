@@ -1,4 +1,4 @@
-import { FormAlert } from '@umbrae/ui/components/form-alert'
+import { FormAlert } from '@umbrae-lab/ui/components/form-alert'
 
 export default function Demo() {
   return (

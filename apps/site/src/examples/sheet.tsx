@@ -1,6 +1,6 @@
-import { Button } from '@umbrae/ui/components/button'
-import { Label } from '@umbrae/ui/components/label'
-import { Switch } from '@umbrae/ui/components/switch'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { Label } from '@umbrae-lab/ui/components/label'
+import { Switch } from '@umbrae-lab/ui/components/switch'
 import {
   Sheet,
   SheetTrigger,
@@ -10,7 +10,7 @@ import {
   SheetDescription,
   SheetFooter,
   SheetClose,
-} from '@umbrae/ui/components/sheet'
+} from '@umbrae-lab/ui/components/sheet'
 
 export default function Demo() {
   return (

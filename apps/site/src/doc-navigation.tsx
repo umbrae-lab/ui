@@ -15,7 +15,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
-} from '@umbrae/ui/components/sidebar'
+} from '@umbrae-lab/ui/components/sidebar'
 import { catalog, categories } from '@/catalog'
 import { designPages } from '@/design'
 import { pages } from '@/navigation'

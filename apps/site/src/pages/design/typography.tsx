@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { RotateCcw } from 'lucide-react'
-import { Button } from '@umbrae/ui/components/button'
-import { CopyButton } from '@umbrae/ui/components/copy-button'
-import { Input } from '@umbrae/ui/components/input'
-import { Label } from '@umbrae/ui/components/label'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { CopyButton } from '@umbrae-lab/ui/components/copy-button'
+import { Input } from '@umbrae-lab/ui/components/input'
+import { Label } from '@umbrae-lab/ui/components/label'
 
 const sizes = [
   ['text-4xl', 36, 40, '宽屏插件标题'],

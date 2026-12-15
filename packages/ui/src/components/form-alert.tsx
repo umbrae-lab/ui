@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { CircleAlert, CircleCheck, Info, TriangleAlert, type LucideIcon } from 'lucide-react'
-import { Alert, AlertDescription, AlertTitle } from '@umbrae/ui/components/alert'
+import { Alert, AlertDescription, AlertTitle } from '@umbrae-lab/ui/components/alert'
 
 type FormAlertVariant = 'default' | 'destructive' | 'success' | 'warning'
 

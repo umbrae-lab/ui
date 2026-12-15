@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { CircleAlert, CircleCheck, Info } from 'lucide-react'
-import { Spinner } from '@umbrae/ui/components/skeleton'
-import { cn } from '@umbrae/ui/lib/utils'
+import { Spinner } from '@umbrae-lab/ui/components/skeleton'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 type StatusKind = 'loading' | 'success' | 'error' | 'info'
 

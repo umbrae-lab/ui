@@ -1,5 +1,5 @@
 {
-  "name": "@umbrae/ui-site",
+  "name": "@umbrae-lab/ui-site",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -11,7 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@umbrae/ui": "workspace:*",
+    "@umbrae-lab/ui": "workspace:*",
     "lucide-react": "^1.85.0",
     "react": "catalog:",
     "react-dom": "catalog:",

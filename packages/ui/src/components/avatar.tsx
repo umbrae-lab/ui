@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { Avatar as AvatarPrimitive } from 'radix-ui'
 
-import { Skeleton } from '@umbrae/ui/components/skeleton'
-import { cn } from '@umbrae/ui/lib/utils'
+import { Skeleton } from '@umbrae-lab/ui/components/skeleton'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 function AvatarSkeleton({ className }: { className?: string }) {
   return (

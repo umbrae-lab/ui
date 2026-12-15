@@ -1,4 +1,4 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@umbrae/ui/components/card'
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@umbrae-lab/ui/components/card'
 
 export default function Demo() {
   return (

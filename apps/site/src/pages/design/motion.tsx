@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowRightLeft } from 'lucide-react'
-import { Button } from '@umbrae/ui/components/button'
+import { Button } from '@umbrae-lab/ui/components/button'
 import {
   Dialog,
   DialogClose,
@@ -8,12 +8,12 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from '@umbrae/ui/components/dialog'
-import { Disclosure } from '@umbrae/ui/components/disclosure'
-import { Input } from '@umbrae/ui/components/input'
-import { Kbd } from '@umbrae/ui/components/kbd'
-import { Label } from '@umbrae/ui/components/label'
-import { Switch } from '@umbrae/ui/components/switch'
+} from '@umbrae-lab/ui/components/dialog'
+import { Disclosure } from '@umbrae-lab/ui/components/disclosure'
+import { Input } from '@umbrae-lab/ui/components/input'
+import { Kbd } from '@umbrae-lab/ui/components/kbd'
+import { Label } from '@umbrae-lab/ui/components/label'
+import { Switch } from '@umbrae-lab/ui/components/switch'
 
 export function States() {
   const [status, setStatus] = useState<'idle' | 'busy' | 'done'>('idle')

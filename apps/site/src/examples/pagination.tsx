@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Label } from '@umbrae/ui/components/label'
-import { Pagination, type PaginationProps } from '@umbrae/ui/components/pagination'
-import { RadioGroup, RadioGroupItem } from '@umbrae/ui/components/radio-group'
-import { Switch } from '@umbrae/ui/components/switch'
+import { Label } from '@umbrae-lab/ui/components/label'
+import { Pagination, type PaginationProps } from '@umbrae-lab/ui/components/pagination'
+import { RadioGroup, RadioGroupItem } from '@umbrae-lab/ui/components/radio-group'
+import { Switch } from '@umbrae-lab/ui/components/switch'
 
 export default function Demo() {
   const [current, setCurrent] = useState({ page: 7, pageSize: 10 })

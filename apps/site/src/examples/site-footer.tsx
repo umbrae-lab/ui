@@ -1,4 +1,4 @@
-import { SiteFooter } from '@umbrae/ui/components/site-footer'
+import { SiteFooter } from '@umbrae-lab/ui/components/site-footer'
 
 export default function Demo() {
   return (

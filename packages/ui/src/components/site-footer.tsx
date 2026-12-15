@@ -1,8 +1,8 @@
 import { Mail } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Button } from '@umbrae/ui/components/button'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@umbrae/ui/components/tooltip'
-import { cn } from '@umbrae/ui/lib/utils'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@umbrae-lab/ui/components/tooltip'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 export function GitHubIcon() {
   return (

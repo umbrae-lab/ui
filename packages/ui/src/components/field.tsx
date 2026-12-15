@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Label } from '@umbrae/ui/components/label'
+import { Label } from '@umbrae-lab/ui/components/label'
 
 interface FieldProps {
   id: string

@@ -1,8 +1,8 @@
 import { ChevronLeft, ChevronRight, Ellipsis } from 'lucide-react'
-import { Button } from '@umbrae/ui/components/button'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@umbrae/ui/components/select'
-import { pageItems, pageRange } from '@umbrae/ui/lib/table'
-import { cn } from '@umbrae/ui/lib/utils'
+import { Button } from '@umbrae-lab/ui/components/button'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@umbrae-lab/ui/components/select'
+import { pageItems, pageRange } from '@umbrae-lab/ui/lib/table'
+import { cn } from '@umbrae-lab/ui/lib/utils'
 
 export interface PaginationProps {
   page: number

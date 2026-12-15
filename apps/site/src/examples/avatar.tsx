@@ -1,4 +1,4 @@
-import { AvatarSkeleton, UserAvatar } from '@umbrae/ui/components/avatar'
+import { AvatarSkeleton, UserAvatar } from '@umbrae-lab/ui/components/avatar'
 
 export default function Demo() {
   return (

@@ -1,4 +1,4 @@
-import { ScrollShadow } from '@umbrae/ui/components/scroll-shadow'
+import { ScrollShadow } from '@umbrae-lab/ui/components/scroll-shadow'
 
 const backups = ['照片图库', '项目文档', '录音与访谈', '设计稿', '旅行视频', '个人笔记', '电子书', '桌面文件']
 
