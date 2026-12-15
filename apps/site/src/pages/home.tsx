@@ -28,7 +28,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@umbrae-lab/ui/components/switch'
 import { TagInput } from '@umbrae-lab/ui/components/tag-input'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@umbrae-lab/ui/components/tooltip'
-import { UmiLogo } from '@/brand'
+import { UmbraLogo } from '@/brand'
 
 const games = [
   {
@@ -369,7 +369,9 @@ export default function Home() {
       <section className="flex flex-col items-center px-4 py-20 text-center sm:py-28 lg:py-[clamp(5rem,15svh,9rem)]">
         <h1 className="flex flex-col items-center gap-[0.08em] text-[min(11vw,4.75rem)] leading-[1.12] font-bold tracking-tight whitespace-nowrap">
           <span className="flex items-center gap-[0.16em]">
-            用 <UmiLogo className="text-[0.88em]" /> 构建
+            构建
+            <UmbraLogo className="h-[1em]" />
+            的
           </span>
           <span className="flex items-center gap-[0.1em] text-muted-foreground">
             <svg

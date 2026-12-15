@@ -5,7 +5,7 @@ export default function Demo() {
     <SiteFooter
       owner="Umbrae Lab"
       email="contact@umbrae.cc"
-      githubUrl="https://github.com/Umbrae-Labs"
+      githubUrl="https://github.com/umbrae-lab/ui"
       className="max-w-xl border-t"
     />
   )

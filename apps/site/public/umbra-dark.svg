@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 84" color="#e1e6e5">
+  <style>
+    @media (max-width: 43px) {
+      .large { display: none }
+      .small { display: inline }
+    }
+    @media (max-width: 20px) {
+      .small { display: none }
+      .tiny { display: inline }
+    }
+  </style>
+  <clipPath id="disc"><circle cx="42" cy="42" r="42"/></clipPath>
+  <g clip-path="url(#disc)" fill="none" stroke="currentColor">
+    <g class="large" transform="translate(120 -74)">
+      <circle r="103.79" fill="currentColor" stroke="none"/>
+      <circle r="106.26" stroke-width="4.22"/>
+      <circle r="110.93" stroke-width="4.06"/>
+      <circle r="115.6" stroke-width="3.89"/>
+      <circle r="120.27" stroke-width="3.73"/>
+      <circle r="124.94" stroke-width="3.57"/>
+      <circle r="129.61" stroke-width="3.4"/>
+      <circle r="134.28" stroke-width="3.24"/>
+      <circle r="138.95" stroke-width="3.08"/>
+      <circle r="143.62" stroke-width="2.91"/>
+      <circle r="148.29" stroke-width="2.75"/>
+      <circle r="152.96" stroke-width="2.59"/>
+      <circle r="157.63" stroke-width="2.42"/>
+      <circle r="162.3" stroke-width="2.26"/>
+      <circle r="166.97" stroke-width="2.1"/>
+      <circle r="171.64" stroke-width="1.93"/>
+      <circle r="176.31" stroke-width="1.77"/>
+      <circle r="180.98" stroke-width="1.61"/>
+    </g>
+    <g class="small" display="none" transform="translate(120 -74)">
+      <circle r="107.79" fill="currentColor" stroke="none"/>
+      <circle r="112.55" stroke-width="6.91"/>
+      <circle r="121.03" stroke-width="6.4"/>
+      <circle r="129.51" stroke-width="5.89"/>
+      <circle r="137.98" stroke-width="5.38"/>
+      <circle r="146.46" stroke-width="4.87"/>
+      <circle r="154.94" stroke-width="4.36"/>
+      <circle r="163.41" stroke-width="3.85"/>
+      <circle r="171.89" stroke-width="3.35"/>
+      <circle r="180.37" stroke-width="2.84"/>
+    </g>
+    <g class="tiny" display="none" transform="translate(120 -74)">
+      <circle r="109.79" fill="currentColor" stroke="none"/>
+      <circle r="117.05" stroke-width="9.48"/>
+      <circle r="129.56" stroke-width="8.45"/>
+      <circle r="142.08" stroke-width="7.42"/>
+      <circle r="154.59" stroke-width="6.38"/>
+      <circle r="167.11" stroke-width="5.35"/>
+      <circle r="179.63" stroke-width="4.32"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-395 -1568 1456 1960" fill="#00789b">
+  <title>ui</title>
+  <style>@media (prefers-color-scheme: dark) { :root { fill: #42c7ed } }</style>
+  <g transform="translate(-80 0) scale(0.625)">
+    <rect x="1156.5" y="-1859" width="264" height="264" rx="40" />
+    <rect x="1556.5" y="-1917" width="264" height="264" rx="40" />
+    <rect x="1156.5" y="-1459" width="264" height="264" rx="40" />
+    <rect x="1556.5" y="-1459" width="264" height="264" rx="40" />
+    <path d="M129 -1075H377V-426C377 -269 443 -190 574 -190C714 -190 814 -296 814 -471V-1075H1062V0H841L826 -150C752 -37 640 24 490 24C257 24 129 -120 129 -384Z" />
+    <path d="M1612 -1075L1612 0L1365 0L1365 -1075Z" />
+  </g>
+</svg>

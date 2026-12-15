@@ -32,7 +32,7 @@ import { Statistic } from '@umbrae-lab/ui/components/statistic'
 import { TablePanel } from '@umbrae-lab/ui/components/table-panel'
 import { Tabs, TabsList, TabsTrigger } from '@umbrae-lab/ui/components/tabs'
 import { ToastProvider, useToast } from '@umbrae-lab/ui/components/toast'
-import { UmiLogo } from '@/brand'
+import { UmbraLogo } from '@/brand'
 import { Appearance } from '@/header'
 
 const sections = [
@@ -284,7 +284,7 @@ function Workspace() {
       className="admin-preview"
       brand={
         <Link to="/" aria-label="Umi UI" className="flex items-center">
-          <UmiLogo />
+          <UmbraLogo product="admin" className="h-7 group-data-[collapsible=icon]:h-6" />
         </Link>
       }
       heading="管理面板"

@@ -4,7 +4,6 @@ import type { DesignPage } from '@/design'
 import { Brand, Surfaces, Boundaries, Roles, HoverColors, Feedback } from './colors'
 import { Scale, Weights, Reading } from './typography'
 import { Density, Spacing, Shape, Containers } from './layout'
-import { BrandExample, BrandProps } from './brand'
 import { States, Timing, Keyboard } from './motion'
 
 function chapter(...sections: [id: string, title: string, content: ComponentType][]) {
@@ -34,5 +33,4 @@ export const chapters = {
     ['containers', '容器与响应式布局', Containers],
   ),
   motion: chapter(['states', '操作反馈', States], ['timing', '过渡时长', Timing], ['keyboard', '键盘与焦点', Keyboard]),
-  brand: chapter(['example', '品牌标识与产品字标', BrandExample], ['props', '常用属性', BrandProps]),
 } satisfies Record<DesignPage['id'], ReturnType<typeof chapter>>

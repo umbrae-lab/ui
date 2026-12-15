@@ -24,9 +24,10 @@ import {
 import { Kbd, KbdGroup } from '@umbrae-lab/ui/components/kbd'
 import { SearchInput } from '@umbrae-lab/ui/components/search-input'
 import { GitHubIcon } from '@umbrae-lab/ui/components/site-footer'
-import { UmiLogo } from '@/brand'
+import { UmbraLogo } from '@/brand'
 import { catalog, matches } from './catalog'
 import { searchDesign } from './design'
+import { repositoryUrl } from './navigation'
 
 const pages = [
   ['/', '首页'],
@@ -188,7 +189,7 @@ export function Appearance() {
 export function Brand() {
   return (
     <Link to="/" className="flex shrink-0 items-center">
-      <UmiLogo className="lg:text-2xl" />
+      <UmbraLogo product="ui" className="h-6 lg:h-7" />
     </Link>
   )
 }
@@ -243,8 +244,8 @@ export function HeaderActions({ compact = false }: { compact?: boolean }) {
         </DialogContent>
       </Dialog>
       <Button size="icon" variant="ghost" asChild>
-        <a href="https://github.com/Umbrae-Labs" target="_blank" rel="noreferrer">
-          <span className="sr-only">Umbrae Lab · GitHub</span>
+        <a href={repositoryUrl} target="_blank" rel="noreferrer">
+          <span className="sr-only">Umi UI · GitHub</span>
           <GitHubIcon />
         </a>
       </Button>

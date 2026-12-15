@@ -1,14 +1,4 @@
-import { Waves, Palette, PanelsTopLeft, Pointer, Type } from 'lucide-react'
-
-export const brandPage = {
-  id: 'brand',
-  url: '/design/brand',
-  name: '品牌',
-  title: '品牌标识与产品字标',
-  Icon: Waves,
-  component: 'brand-logo',
-  description: 'BrandLogo 将图标和名称组合成品牌标识。导航栏展示完整名称，侧栏折叠时只显示图标。',
-} as const
+import { Palette, PanelsTopLeft, Pointer, Type } from 'lucide-react'
 
 export const designPages = [
   {
@@ -43,7 +33,6 @@ export const designPages = [
     Icon: Pointer,
     description: '用即时反馈回应点击，用动效解释界面变化。操作完成后，让用户看清结果和下一步。',
   },
-  brandPage,
 ] as const
 
 export type DesignPage = (typeof designPages)[number]
@@ -51,7 +40,6 @@ export type DesignPage = (typeof designPages)[number]
 export function searchDesign(query: string) {
   const term = query.trim().toLowerCase()
   const matches = designPages.filter((page) =>
-    ('component' in page && page.component.includes(term)) ||
     ['设计规范', page.name, page.title, page.id, page.description, page.url].some((value) =>
       value.toLowerCase().includes(term),
     ),

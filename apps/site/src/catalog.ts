@@ -323,6 +323,18 @@ const groups: Record<string, Entry[]> = {
   ],
   数据与布局: [
     [
+      'brand-logo',
+      '站点标识',
+      AppWindow,
+      '将图标和站点名称组合在一起。侧栏折叠时只显示图标。',
+      {
+        name: '站点名称，同时用作图标的无障碍名称。',
+        mark: '图标，支持图片或 SVG 元素。',
+        compact: '只显示图标，保留无障碍名称。',
+        className: '通过字号设置整体尺寸，图标随文字缩放。',
+      },
+    ],
+    [
       'site-footer',
       '站点页脚',
       PanelBottom,

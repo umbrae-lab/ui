@@ -3,9 +3,9 @@ import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { LoadingState } from '@umbrae-lab/ui/components/page-state'
 import { SiteFooter } from '@umbrae-lab/ui/components/site-footer'
 import { usePageTitle } from '@umbrae-lab/ui/hooks/use-page-title'
-import { pages } from './navigation'
+import { pages, repositoryUrl } from './navigation'
 import { catalog } from './catalog'
-import { brandPage, designPages } from './design'
+import { designPages } from './design'
 import { Header } from './header'
 import Home from './pages/home'
 import { defaults, themeCss } from './theme'
@@ -39,17 +39,14 @@ export default function App() {
                 <SiteFooter
                   owner="Umbrae Lab"
                   email="contact@umbrae.cc"
-                  githubUrl="https://github.com/Umbrae-Labs"
+                  githubUrl={repositoryUrl}
                   className="mx-auto max-w-6xl border-t px-6"
                 />
               </>
             }
           />
           <Route path="/admin-preview" element={<AdminPreview />} />
-          <Route
-            path={`/components/${brandPage.component}`}
-            element={<Navigate to={{ pathname: brandPage.url, search, hash }} replace />}
-          />
+          <Route path="/design/brand" element={<Navigate to={designPages[0].url} replace />} />
           <Route
             path="/components/verification-code-input"
             element={<Navigate to={{ pathname: '/components/input-otp', search, hash }} replace />}
