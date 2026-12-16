@@ -4,6 +4,11 @@
   "description": "Umi UI · 基于 React、Radix UI 和 Tailwind CSS v4 的组件库。",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/umbrae-lab/ui.git",
+    "directory": "packages/ui"
+  },
   "files": [
     "dist",
     "LICENSE.shadcn.md"

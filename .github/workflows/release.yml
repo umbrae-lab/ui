@@ -1,0 +1,92 @@
+name: Release Umi UI
+run-name: Release ${{ inputs.tag }} from ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag matching packages/ui/package.json (e.g. v0.1.0)
+        required: true
+        type: string
+
+env:
+  RELEASE_TAG: ${{ inputs.tag }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ^24.15.0
+          package-manager-cache: false
+      - name: Check release tag
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_TYPE" != branch ]]; then
+            echo "::error::Select a branch to release."
+            exit 1
+          fi
+          version=$(node -p "require('./packages/ui/package.json').version")
+          number='(0|[1-9][0-9]*)'
+          if [[ ! "$version" =~ ^$number\.$number\.$number$ || "$RELEASE_TAG" != "v$version" ]]; then
+            echo "::error::Expected a vMAJOR.MINOR.PATCH tag matching packages/ui/package.json (v$version)."
+            exit 1
+          fi
+      - uses: pnpm/action-setup@v6
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm --filter @umbrae-lab/ui-site build
+      # prepack builds the library. pnpm resolves catalog versions and dist exports.
+      - run: pnpm --filter @umbrae-lab/ui pack --out "$RUNNER_TEMP/ui.tgz"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/ui.tgz
+          if-no-files-found: error
+
+  tag:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+      - name: Tag the tested commit
+        # Retrying the same commit is safe. Git rejects a conflicting tag.
+        run: git push origin "${GITHUB_SHA}:refs/tags/${RELEASE_TAG}"
+
+  publish:
+    needs: tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ^24.15.0
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: npm-package
+      - run: npm publish ./ui.tgz --access public --ignore-scripts --registry=https://registry.npmjs.org
