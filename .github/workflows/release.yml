@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag matching packages/ui/package.json (e.g. v0.1.0)
+        description: Release tag matching packages/ui/package.json (e.g. v0.1.1)
         required: true
         type: string
 
@@ -32,7 +32,7 @@ jobs:
         with:
           node-version: ^24.15.0
           package-manager-cache: false
-      - name: Check release tag
+      - name: Check release tag and changelogs
         shell: bash
         run: |
           if [[ "$GITHUB_REF_TYPE" != branch ]]; then
@@ -45,6 +45,7 @@ jobs:
             echo "::error::Expected a vMAJOR.MINOR.PATCH tag matching packages/ui/package.json (v$version)."
             exit 1
           fi
+          node .github/scripts/release-notes.mjs "$RELEASE_TAG" > "$RUNNER_TEMP/release.md"
       - uses: pnpm/action-setup@v6
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
@@ -55,8 +56,10 @@ jobs:
       - run: pnpm --filter @umbrae-lab/ui pack --out "$RUNNER_TEMP/ui.tgz"
       - uses: actions/upload-artifact@v7
         with:
-          name: npm-package
-          path: ${{ runner.temp }}/ui.tgz
+          name: release-files
+          path: |
+            ${{ runner.temp }}/ui.tgz
+            ${{ runner.temp }}/release.md
           if-no-files-found: error
 
   tag:
@@ -88,5 +91,24 @@ jobs:
           package-manager-cache: false
       - uses: actions/download-artifact@v8
         with:
-          name: npm-package
+          name: release-files
       - run: npm publish ./ui.tgz --access public --ignore-scripts --registry=https://registry.npmjs.org
+
+  release:
+    name: Create GitHub Release
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-files
+      - name: Publish bilingual release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$RELEASE_TAG" --verify-tag \
+            --title "Umi UI $RELEASE_TAG" --notes-file release.md

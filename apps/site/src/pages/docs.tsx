@@ -99,14 +99,6 @@ function Detail({ item }: { item: Item }) {
         <span className="text-lg font-medium text-muted-foreground">{item.title}</span>
       </h1>
       <p className="mt-3 text-muted-foreground">{item.description}</p>
-      {item.group === '数据与布局' && (
-        <Button asChild variant="outline" size="sm" className="mt-4">
-          <Link to="/admin-preview">
-            打开后台示例
-            <ArrowUpRight />
-          </Link>
-        </Button>
-      )}
       <div id="example" className="mt-8">
         <ComponentExample id={item.id} />
       </div>

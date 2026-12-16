@@ -92,12 +92,6 @@ export default function App() {
       <p>
         示例使用本地数据，展示如何组合 DashboardLayout、Sidebar 和 DataTable。应用负责请求数据和管理分页状态。
       </p>
-      <Button asChild className="w-fit" variant="outline">
-        <Link to="/admin-preview">
-          打开后台示例
-          <ArrowRight />
-        </Link>
-      </Button>
       <dl className="divide-y divide-separator overflow-hidden rounded-xl border px-4 text-sm">
         {adminPatterns.map(([source, ids, note]) => (
           <div key={source} className="grid gap-2 py-4 lg:grid-cols-[11rem_1fr]">
