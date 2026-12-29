@@ -25,3 +25,4 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm --filter @umbrae-lab/ui pack --pack-destination "${{ runner.temp }}"
+      - run: pnpm --filter @umbrae-lab/ui-native pack --pack-destination "${{ runner.temp }}"
