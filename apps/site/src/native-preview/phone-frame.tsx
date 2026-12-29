@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { UmiNativeProvider } from '@umbrae-lab/ui-native/provider'
 import { NativeViewportContext } from './viewport-context'
 
@@ -22,10 +22,9 @@ export function NativePreviewCanvas({
     const el = viewportRef.current
     if (!el) return
     const update = () => {
-      setSize({
-        width: el.clientWidth || 360,
-        height: el.clientHeight || 460,
-      })
+      const width = el.clientWidth || 360
+      const height = el.clientHeight || 460
+      setSize((prev) => (prev.width === width && prev.height === height ? prev : { width, height }))
     }
     update()
     if (typeof ResizeObserver === 'undefined') return
@@ -38,10 +37,13 @@ export function NativePreviewCanvas({
     return viewportRef.current?.getBoundingClientRect() ?? null
   }, [])
 
+  const viewportValue = useMemo(
+    () => ({ width: size.width, height: size.height, getContainerRect }),
+    [size.width, size.height, getContainerRect],
+  )
+
   const viewportContent = (
-    <NativeViewportContext.Provider
-      value={{ width: size.width, height: size.height, getContainerRect }}
-    >
+    <NativeViewportContext.Provider value={viewportValue}>
       <div
         ref={viewportRef}
         data-umi-native-viewport=""

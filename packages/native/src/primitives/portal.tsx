@@ -1,12 +1,11 @@
 import {
   createContext,
   Fragment,
-  useCallback,
   useContext,
   useEffect,
   useId,
-  useMemo,
-  useState,
+  useRef,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react'
 import { StyleSheet, View } from 'react-native'
@@ -18,51 +17,88 @@ interface PortalEntry {
   node: ReactNode
 }
 
-interface PortalContextValue {
-  mount: (hostName: string, key: string, node: ReactNode) => void
-  unmount: (hostName: string, key: string) => void
-  getEntries: (hostName: string) => PortalEntry[]
+type Listener = () => void
+
+class PortalStore {
+  private hosts = new Map<string, PortalEntry[]>()
+  private listeners = new Map<string, Set<Listener>>()
+
+  subscribe(hostName: string, listener: Listener): () => void {
+    let set = this.listeners.get(hostName)
+    if (!set) {
+      set = new Set()
+      this.listeners.set(hostName, set)
+    }
+    set.add(listener)
+    return () => {
+      set.delete(listener)
+      if (set.size === 0) {
+        this.listeners.delete(hostName)
+      }
+    }
+  }
+
+  private emit(hostName: string) {
+    const set = this.listeners.get(hostName)
+    if (!set) return
+    for (const listener of set) {
+      listener()
+    }
+  }
+
+  getEntries(hostName: string): readonly PortalEntry[] {
+    return this.hosts.get(hostName) ?? EMPTY_ENTRIES
+  }
+
+  mount(hostName: string, key: string, node: ReactNode) {
+    const list = this.hosts.get(hostName) ?? []
+    const index = list.findIndex((item) => item.key === key)
+    if (index === -1) {
+      this.hosts.set(hostName, [...list, { key, node }])
+      this.emit(hostName)
+      return
+    }
+    if (Object.is(list[index].node, node)) return
+    const next = [...list]
+    next[index] = { key, node }
+    this.hosts.set(hostName, next)
+    this.emit(hostName)
+  }
+
+  unmount(hostName: string, key: string) {
+    const list = this.hosts.get(hostName)
+    if (!list) return
+    const next = list.filter((item) => item.key !== key)
+    if (next.length === list.length) return
+    if (next.length === 0) {
+      this.hosts.delete(hostName)
+    } else {
+      this.hosts.set(hostName, next)
+    }
+    this.emit(hostName)
+  }
 }
 
-const PortalContext = createContext<PortalContextValue | null>(null)
+const EMPTY_ENTRIES: readonly PortalEntry[] = []
+
+const PortalContext = createContext<PortalStore | null>(null)
 
 export function PortalProvider({ children }: { children: ReactNode }) {
-  const [hosts, setHosts] = useState<Record<string, PortalEntry[]>>({})
-
-  const mount = useCallback((hostName: string, key: string, node: ReactNode) => {
-    setHosts((prev) => {
-      const list = prev[hostName] ?? []
-      const index = list.findIndex((item) => item.key === key)
-      if (index === -1) {
-        return { ...prev, [hostName]: [...list, { key, node }] }
-      }
-      const next = [...list]
-      next[index] = { key, node }
-      return { ...prev, [hostName]: next }
-    })
-  }, [])
-
-  const unmount = useCallback((hostName: string, key: string) => {
-    setHosts((prev) => {
-      const list = prev[hostName]
-      if (!list) return prev
-      const next = list.filter((item) => item.key !== key)
-      if (next.length === list.length) return prev
-      return { ...prev, [hostName]: next }
-    })
-  }, [])
-
-  const getEntries = useCallback((hostName: string) => hosts[hostName] ?? [], [hosts])
-
-  const value = useMemo(() => ({ mount, unmount, getEntries }), [mount, unmount, getEntries])
-
-  return <PortalContext.Provider value={value}>{children}</PortalContext.Provider>
+  const storeRef = useRef<PortalStore | null>(null)
+  if (!storeRef.current) {
+    storeRef.current = new PortalStore()
+  }
+  return <PortalContext.Provider value={storeRef.current}>{children}</PortalContext.Provider>
 }
 
 export function PortalHost({ name = DEFAULT_HOST }: { name?: string }) {
-  const context = useContext(PortalContext)
-  if (!context) return null
-  const entries = context.getEntries(name)
+  const store = useContext(PortalContext)
+  const entries = useSyncExternalStore(
+    (onStoreChange) => (store ? store.subscribe(name, onStoreChange) : () => {}),
+    () => (store ? store.getEntries(name) : EMPTY_ENTRIES),
+    () => EMPTY_ENTRIES,
+  )
+
   if (entries.length === 0) return null
 
   return (
@@ -81,23 +117,23 @@ export interface PortalProps {
 }
 
 export function Portal({ name, hostName = DEFAULT_HOST, children }: PortalProps) {
-  const context = useContext(PortalContext)
+  const store = useContext(PortalContext)
   const generatedId = useId()
   const key = name ?? generatedId
 
   useEffect(() => {
-    if (!context) return
-    context.mount(hostName, key, children)
-  }, [context, hostName, key, children])
+    if (!store) return
+    store.mount(hostName, key, children)
+  }, [store, hostName, key, children])
 
   useEffect(() => {
-    if (!context) return
+    if (!store) return
     return () => {
-      context.unmount(hostName, key)
+      store.unmount(hostName, key)
     }
-  }, [context, hostName, key])
+  }, [store, hostName, key])
 
-  if (!context) {
+  if (!store) {
     return <>{children}</>
   }
   return null

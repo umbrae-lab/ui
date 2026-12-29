@@ -248,6 +248,10 @@ export function View({
 }: ViewProps) {
   const elRef = useRef<HTMLDivElement>(null)
   const viewport = useContext(NativeViewportContext)
+  const onLayoutRef = useRef(onLayout)
+  onLayoutRef.current = onLayout
+  const lastLayoutRef = useRef<LayoutRectangle | null>(null)
+  const hasOnLayout = Boolean(onLayout)
 
   useImperativeHandle(ref, () => ({
     measureInWindow(callback) {
@@ -272,30 +276,41 @@ export function View({
 
   useLayoutEffect(() => {
     const el = elRef.current
-    if (!el || !onLayout) return
+    if (!el || !hasOnLayout) return
     const notify = () => {
-      onLayout({
-        nativeEvent: {
-          layout: {
-            x: el.offsetLeft,
-            y: el.offsetTop,
-            width: el.offsetWidth,
-            height: el.offsetHeight,
-          },
-        },
-      })
+      const next: LayoutRectangle = {
+        x: el.offsetLeft,
+        y: el.offsetTop,
+        width: el.offsetWidth,
+        height: el.offsetHeight,
+      }
+      const prev = lastLayoutRef.current
+      if (
+        prev &&
+        prev.x === next.x &&
+        prev.y === next.y &&
+        prev.width === next.width &&
+        prev.height === next.height
+      ) {
+        return
+      }
+      lastLayoutRef.current = next
+      onLayoutRef.current?.({ nativeEvent: { layout: next } })
     }
     notify()
     if (typeof ResizeObserver === 'undefined') return
     const observer = new ResizeObserver(notify)
     observer.observe(el)
     return () => observer.disconnect()
-  }, [onLayout])
+  }, [hasOnLayout])
 
   const css = toCssStyle(style)
   if (pointerEvents === 'none' || pointerEvents === 'box-none') {
     css.pointerEvents = 'none'
   }
+
+  const basePosition = className && /\b(absolute|fixed|sticky)\b/.test(className) ? '' : 'relative '
+  const baseDir = className && /\bflex-(row|col)(-reverse)?\b/.test(className) ? '' : 'flex-col '
 
   return (
     <div
@@ -310,7 +325,9 @@ export function View({
       aria-expanded={accessibilityState?.expanded}
       aria-live={accessibilityLiveRegion === 'none' ? undefined : accessibilityLiveRegion}
       role={accessibilityRole === 'none' ? undefined : accessibilityRole}
-      className={className ? `flex flex-col ${className}` : 'flex flex-col'}
+      className={
+        className ? `${basePosition}flex ${baseDir}${className}` : 'relative flex flex-col'
+      }
       style={css}
     >
       {children}
@@ -397,6 +414,10 @@ export function Pressable({
   const elRef = useRef<HTMLDivElement>(null)
   const viewport = useContext(NativeViewportContext)
   const [pressed, setPressed] = useState(false)
+  const onLayoutRef = useRef(onLayout)
+  onLayoutRef.current = onLayout
+  const lastLayoutRef = useRef<LayoutRectangle | null>(null)
+  const hasOnLayout = Boolean(onLayout)
 
   useImperativeHandle(ref, () => ({
     measureInWindow(callback) {
@@ -412,30 +433,41 @@ export function Pressable({
 
   useLayoutEffect(() => {
     const el = elRef.current
-    if (!el || !onLayout) return
+    if (!el || !hasOnLayout) return
     const notify = () => {
-      onLayout({
-        nativeEvent: {
-          layout: {
-            x: el.offsetLeft,
-            y: el.offsetTop,
-            width: el.offsetWidth,
-            height: el.offsetHeight,
-          },
-        },
-      })
+      const next: LayoutRectangle = {
+        x: el.offsetLeft,
+        y: el.offsetTop,
+        width: el.offsetWidth,
+        height: el.offsetHeight,
+      }
+      const prev = lastLayoutRef.current
+      if (
+        prev &&
+        prev.x === next.x &&
+        prev.y === next.y &&
+        prev.width === next.width &&
+        prev.height === next.height
+      ) {
+        return
+      }
+      lastLayoutRef.current = next
+      onLayoutRef.current?.({ nativeEvent: { layout: next } })
     }
     notify()
     if (typeof ResizeObserver === 'undefined') return
     const observer = new ResizeObserver(notify)
     observer.observe(el)
     return () => observer.disconnect()
-  }, [onLayout])
+  }, [hasOnLayout])
 
   const resolvedStyle = typeof style === 'function' ? style({ pressed }) : style
   const css = toCssStyle(resolvedStyle)
   if (pointerEvents === 'none') css.pointerEvents = 'none'
   const isDisabled = Boolean(disabled || accessibilityState?.disabled)
+
+  const basePosition = className && /\b(absolute|fixed|sticky)\b/.test(className) ? '' : 'relative '
+  const baseDir = className && /\bflex-(row|col)(-reverse)?\b/.test(className) ? '' : 'flex-col '
 
   return (
     <div
@@ -451,8 +483,8 @@ export function Pressable({
       aria-busy={accessibilityState?.busy}
       className={
         className
-          ? `flex select-none ${isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'} ${className}`
-          : `flex select-none ${isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'}`
+          ? `${basePosition}flex ${baseDir}select-none ${isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'} ${className}`
+          : `relative flex flex-col select-none ${isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'}`
       }
       style={css}
       onPointerDown={(e) => {
@@ -722,24 +754,44 @@ export function ScrollView({
 }: ScrollViewProps) {
   const scrollRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
+  const onLayoutRef = useRef(onLayout)
+  onLayoutRef.current = onLayout
+  const onContentSizeChangeRef = useRef(onContentSizeChange)
+  onContentSizeChangeRef.current = onContentSizeChange
+  const lastLayoutRef = useRef<LayoutRectangle | null>(null)
+  const lastContentRef = useRef<{ w: number; h: number } | null>(null)
+  const hasObservers = Boolean(onLayout || onContentSizeChange)
 
   useLayoutEffect(() => {
     const el = scrollRef.current
     const contentEl = contentRef.current
-    if (!el) return
+    if (!el || !hasObservers) return
     const notify = () => {
-      onLayout?.({
-        nativeEvent: {
-          layout: {
-            x: el.offsetLeft,
-            y: el.offsetTop,
-            width: el.clientWidth,
-            height: el.clientHeight,
-          },
-        },
-      })
+      const nextLayout: LayoutRectangle = {
+        x: el.offsetLeft,
+        y: el.offsetTop,
+        width: el.clientWidth,
+        height: el.clientHeight,
+      }
+      const prevLayout = lastLayoutRef.current
+      if (
+        !prevLayout ||
+        prevLayout.x !== nextLayout.x ||
+        prevLayout.y !== nextLayout.y ||
+        prevLayout.width !== nextLayout.width ||
+        prevLayout.height !== nextLayout.height
+      ) {
+        lastLayoutRef.current = nextLayout
+        onLayoutRef.current?.({ nativeEvent: { layout: nextLayout } })
+      }
       if (contentEl) {
-        onContentSizeChange?.(contentEl.scrollWidth, contentEl.scrollHeight)
+        const w = contentEl.scrollWidth
+        const h = contentEl.scrollHeight
+        const prevContent = lastContentRef.current
+        if (!prevContent || prevContent.w !== w || prevContent.h !== h) {
+          lastContentRef.current = { w, h }
+          onContentSizeChangeRef.current?.(w, h)
+        }
       }
     }
     notify()
@@ -748,7 +800,7 @@ export function ScrollView({
     observer.observe(el)
     if (contentEl) observer.observe(contentEl)
     return () => observer.disconnect()
-  }, [onLayout, onContentSizeChange])
+  }, [hasObservers])
 
   const hideBar = horizontal ? !showsHorizontalScrollIndicator : !showsVerticalScrollIndicator
 

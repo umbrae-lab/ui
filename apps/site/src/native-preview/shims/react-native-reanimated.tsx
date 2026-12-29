@@ -45,13 +45,17 @@ export function useSharedValue<T>(initialValue: T): SharedValue<T> {
         return internalValue
       },
       set value(next: T) {
+        let nextLoop: 'spin' | 'pulse' | null = null
+        let nextValue: T = next
         if (isLoopMarker<T>(next)) {
-          box._loop = next.__umiLoop
-          internalValue = next.target
-        } else {
-          box._loop = null
-          internalValue = next
+          nextLoop = next.__umiLoop
+          nextValue = next.target
         }
+        if (Object.is(internalValue, nextValue) && box._loop === nextLoop) {
+          return
+        }
+        box._loop = nextLoop
+        internalValue = nextValue
         for (const listener of listeners) {
           listener()
         }
