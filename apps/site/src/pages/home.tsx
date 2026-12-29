@@ -400,21 +400,15 @@ export default function Home() {
           </span>
         </h1>
         <p className="mt-6 text-base leading-relaxed text-balance text-foreground/70 sm:text-xl">
-          覆盖 Web（Radix UI）与 React Native（Reanimated）的 Tailwind CSS v4 组件库
+          由 Tailwind CSS v4 驱动的 Web 与 React Native 组件库
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10">
+        <div className="mt-8 flex gap-4 sm:mt-10">
           <Button asChild size="lg" className="h-11 text-base">
             <Link to="/guide">开始使用</Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="h-11 text-base has-[>svg]:px-5">
             <Link to="/components">
-              Web 组件
-              <ArrowRight />
-            </Link>
-          </Button>
-          <Button asChild size="lg" variant="secondary" className="h-11 text-base has-[>svg]:px-5">
-            <Link to="/native/guide">
-              React Native
+              浏览组件
               <ArrowRight />
             </Link>
           </Button>

@@ -36,7 +36,6 @@ const pages = [
   ['/guide', '使用指南'],
   ['/design/colors', '设计规范'],
   ['/components', '组件'],
-  ['/native/guide', 'Native'],
   ['/theme', '主题'],
 ]
 
