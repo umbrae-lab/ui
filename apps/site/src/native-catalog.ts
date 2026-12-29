@@ -449,10 +449,11 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'toast',
       '消息通知',
       BellRing,
-      '基于 Portal、安全区与拖拽手势的移动端消息提示，支持 promise 异步状态流转。',
+      '对齐 Web 端的堆叠卡片与图标环形倒计时通知，支持点击展开暂停、左右滑动关闭与 promise 异步状态流转。',
       {
         placement: 'top 或 bottom，默认 bottom。',
-        maxVisible: '同时展示的最大通知数，默认 3。',
+        isExpanded: '是否始终展开堆叠，默认 false；折叠态点击卡片可展开并暂停倒计时。',
+        maxVisibleToasts: '同时保留的最大通知数，默认 3（兼容 maxVisible）。',
         duration: '自动关闭毫秒数，默认 3500；0 表示手动关闭。',
         'toast.promise': '自动在 loading、success 与 error 状态间更新通知。',
       },

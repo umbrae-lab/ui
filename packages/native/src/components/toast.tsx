@@ -8,7 +8,15 @@ import {
   useRef,
   useState,
 } from 'react'
-import { type StyleProp, StyleSheet, Text, View, type ViewStyle } from 'react-native'
+import {
+  type LayoutChangeEvent,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 import { Gesture, GestureDetector } from 'react-native-gesture-handler'
 import Animated, {
   Easing,
@@ -19,18 +27,19 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import Svg, { Circle } from 'react-native-svg'
 import { cn } from '../lib/cn'
 import {
   AlertCircleIcon,
   AlertTriangleIcon,
-  CheckCircleIcon,
+  CheckIcon,
   CloseIcon,
   InfoIcon,
 } from '../primitives/icons'
 import { Portal } from '../primitives/portal'
 import { PressableFeedback } from '../primitives/pressable-feedback'
 import { useAnimationEnabled, useUmiTheme } from '../provider/umi-native-provider'
-import { springConfigs } from '../theme/tokens'
+import { radiusTokens, springConfigs } from '../theme/tokens'
 import { Spinner } from './spinner'
 
 export type ToastPlacement = 'top' | 'bottom'
@@ -78,7 +87,11 @@ export interface ToastProviderProps {
   children: ReactNode
   /** 提示框弹出位置，默认 `'bottom'`。 */
   placement?: ToastPlacement
-  /** 同时可见的最大通知数量，默认 `3`。 */
+  /** 是否始终展开堆叠，默认 `false`；折叠态点击卡片可展开并暂停倒计时。 */
+  isExpanded?: boolean
+  /** 同时保留的最大通知数量，默认 `3`（与 Web 端 `maxVisibleToasts` 对齐）。 */
+  maxVisibleToasts?: number
+  /** `maxVisibleToasts` 的兼容别名，默认 `3`。 */
   maxVisible?: number
   /** 默认自动关闭时长（毫秒），`0` 表示手动关闭，默认 `3500`。 */
   duration?: number
@@ -94,6 +107,12 @@ export interface ToastProps {
   variant?: ToastVariant
   /** 展示加载态图标（用于 `toast.promise` 的加载阶段）。 */
   loading?: boolean
+  /** 倒计时总时长（毫秒），大于 `0` 且非加载态时显示图标外圈环形倒计时。 */
+  duration?: number
+  /** 是否暂停倒计时环。 */
+  paused?: boolean
+  /** 倒计时重置标识（用于同 ID 更新或 Promise 状态切换时重置环形进度）。 */
+  countdownKey?: string | number
   action?: ToastAction
   dismissible?: boolean
   onDismiss?: () => void
@@ -101,6 +120,22 @@ export interface ToastProps {
   disableAnimation?: boolean
   /** 内部驱动退场动画的标志位。 */
   exiting?: boolean
+  /** 堆叠深度，`0` 表示最前方的最新通知。 */
+  depth?: number
+  /** 当前堆叠是否处于展开态。 */
+  expanded?: boolean
+  /** 折叠态参考高度（最前方卡片高度），用于裁切后方卡片避免溢出。 */
+  collapsedHeight?: number
+  /** 堆叠垂直位移目标值（px）。 */
+  stackOffsetY?: number
+  /** 是否允许点击卡片主体切换展开/折叠。 */
+  canToggleExpand?: boolean
+  /** 点击卡片主体时的回调。 */
+  onPressCard?: () => void
+  /** 测量卡片自然高度回调。 */
+  onMeasureHeight?: (height: number) => void
+  /** 拖拽状态变更回调，用于在拖动期间暂停倒计时。 */
+  onDragStateChange?: (dragging: boolean) => void
   className?: string
   style?: StyleProp<ViewStyle>
 }
@@ -135,11 +170,18 @@ function normalizeToastInput(input: ToastInput): ToastOptions {
 const EXIT_DURATION = 165
 const SWIPE_X_THRESHOLD = 72
 const SWIPE_Y_THRESHOLD = 46
+const DEFAULT_TOAST_HEIGHT = 68
+const STACK_GAP = 12
+const PEEK_GAP = 12
+const RING_RADIUS = 20
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS
 
 export function ToastProvider({
   children,
   placement = 'bottom',
-  maxVisible = 3,
+  isExpanded = false,
+  maxVisibleToasts,
+  maxVisible,
   duration = 3500,
   offset = 12,
   disableAnimation = false,
@@ -147,8 +189,29 @@ export function ToastProvider({
   const insets = useSafeAreaInsets()
   const animationsEnabled = useAnimationEnabled(disableAnimation)
   const [items, setItems] = useState<ToastRecord[]>([])
+  const [heights, setHeights] = useState<Record<string, number>>({})
+  const [userExpanded, setUserExpanded] = useState(false)
+  const [draggingCount, setDraggingCount] = useState(0)
   const sequenceRef = useRef(0)
   const removalTimersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map())
+
+  const visibleLimit = Math.max(1, maxVisibleToasts ?? maxVisible ?? 3)
+
+  useEffect(() => {
+    if (items.length <= 1 && userExpanded) {
+      setUserExpanded(false)
+    }
+  }, [items.length, userExpanded])
+
+  const handleMeasureHeight = useCallback((id: string, height: number) => {
+    const rounded = Math.ceil(height)
+    if (rounded <= 0) return
+    setHeights((prev) => (prev[id] === rounded ? prev : { ...prev, [id]: rounded }))
+  }, [])
+
+  const handleDragStateChange = useCallback((dragging: boolean) => {
+    setDraggingCount((count) => Math.max(0, count + (dragging ? 1 : -1)))
+  }, [])
 
   const removeImmediately = useCallback((id: string) => {
     const existingTimer = removalTimersRef.current.get(id)
@@ -162,6 +225,12 @@ export function ToastProvider({
       target.onDismiss?.()
       return prev.filter((item) => item.id !== id)
     })
+    setHeights((prev) => {
+      if (!(id in prev)) return prev
+      const next = { ...prev }
+      delete next[id]
+      return next
+    })
   }, [])
 
   const dismiss = useCallback(
@@ -174,6 +243,7 @@ export function ToastProvider({
             }
             return []
           })
+          setHeights({})
           return
         }
         setItems((prev) => {
@@ -239,19 +309,19 @@ export function ToastProvider({
 
     const show = (input: ToastInput): string => {
       const record = createRecord(input)
-      const limit = Math.max(1, maxVisible)
       setItems((prev) => {
         const filtered = prev.filter((item) => item.id !== record.id)
-        return [...filtered, record].slice(-limit)
+        return [...filtered, record].slice(-visibleLimit)
       })
       return record.id
     }
 
     const promise = <T,>(task: Promise<T>, messages: ToastPromiseMessages<T>): Promise<T> => {
       const loadingRecord = createRecord(messages.loading, { variant: 'info', loading: true })
-      const limit = Math.max(1, maxVisible)
       setItems((prev) =>
-        [...prev.filter((item) => item.id !== loadingRecord.id), loadingRecord].slice(-limit),
+        [...prev.filter((item) => item.id !== loadingRecord.id), loadingRecord].slice(
+          -visibleLimit,
+        ),
       )
 
       const settle = (input: ToastInput, variant: 'success' | 'error') => {
@@ -291,7 +361,32 @@ export function ToastProvider({
     }
 
     return Object.assign(show, { dismiss, promise })
-  }, [maxVisible, dismiss])
+  }, [visibleLimit, dismiss])
+
+  const effectiveExpanded = isExpanded || userExpanded
+  const paused = (userExpanded && !isExpanded) || draggingCount > 0
+  const canToggleExpand = !isExpanded && items.length > 1
+  const frontItem = items[items.length - 1]
+  const frontHeight = frontItem ? (heights[frontItem.id] ?? DEFAULT_TOAST_HEIGHT) : DEFAULT_TOAST_HEIGHT
+  const collapsedHeight = Math.max(64, frontHeight)
+  const sign = placement === 'top' ? 1 : -1
+
+  const stackContainerHeight = useMemo(() => {
+    if (items.length === 0) return 0
+    if (!effectiveExpanded) {
+      return collapsedHeight + Math.max(0, items.length - 1) * PEEK_GAP
+    }
+    const totalHeights = items.reduce(
+      (sum, item) => sum + (heights[item.id] ?? DEFAULT_TOAST_HEIGHT),
+      0,
+    )
+    return totalHeights + Math.max(0, items.length - 1) * STACK_GAP
+  }, [items, effectiveExpanded, collapsedHeight, heights])
+
+  const handleToggleExpand = useCallback(() => {
+    if (!canToggleExpand) return
+    setUserExpanded((prev) => !prev)
+  }, [canToggleExpand])
 
   return (
     <ToastContext.Provider value={handle}>
@@ -313,21 +408,47 @@ export function ToastProvider({
           >
             <View
               pointerEvents="box-none"
-              className={cn(
-                'w-full max-w-md self-center gap-2.5',
-                placement === 'top' ? 'flex-col-reverse' : 'flex-col',
-              )}
+              className="w-full max-w-[416px] self-center"
+              style={{ height: stackContainerHeight }}
             >
-              {items.map((item) => (
-                <ToastEntry
-                  key={item.id}
-                  item={item}
-                  defaultDuration={duration}
-                  placement={placement}
-                  disableAnimation={disableAnimation}
-                  onRequestDismiss={() => dismiss(item.id)}
-                />
-              ))}
+              {items.map((item, index) => {
+                const depth = items.length - 1 - index
+                const targetScale =
+                  !effectiveExpanded && depth > 0 ? Math.max(0.75, 1 - depth * 0.05) : 1
+
+                let stackOffsetY = 0
+                if (effectiveExpanded) {
+                  let distance = 0
+                  for (let j = index + 1; j < items.length; j += 1) {
+                    const frontNeighbor = items[j]
+                    distance += (heights[frontNeighbor.id] ?? DEFAULT_TOAST_HEIGHT) + STACK_GAP
+                  }
+                  stackOffsetY = sign * distance
+                } else if (depth > 0) {
+                  const scaleCompensation = ((1 - targetScale) * collapsedHeight) / 2
+                  stackOffsetY = sign * (depth * PEEK_GAP + scaleCompensation)
+                }
+
+                return (
+                  <ToastEntry
+                    key={item.id}
+                    item={item}
+                    depth={depth}
+                    expanded={effectiveExpanded}
+                    collapsedHeight={collapsedHeight}
+                    stackOffsetY={stackOffsetY}
+                    paused={paused}
+                    canToggleExpand={canToggleExpand}
+                    defaultDuration={duration}
+                    placement={placement}
+                    disableAnimation={disableAnimation}
+                    onPressCard={handleToggleExpand}
+                    onMeasureHeight={handleMeasureHeight}
+                    onDragStateChange={handleDragStateChange}
+                    onRequestDismiss={() => dismiss(item.id)}
+                  />
+                )
+              })}
             </View>
           </View>
         </Portal>
@@ -338,30 +459,79 @@ export function ToastProvider({
 
 interface ToastEntryProps {
   item: ToastRecord
+  depth: number
+  expanded: boolean
+  collapsedHeight: number
+  stackOffsetY: number
+  paused: boolean
+  canToggleExpand: boolean
   defaultDuration: number
   placement: ToastPlacement
   disableAnimation: boolean
+  onPressCard: () => void
+  onMeasureHeight: (id: string, height: number) => void
+  onDragStateChange: (dragging: boolean) => void
   onRequestDismiss: () => void
 }
 
 function ToastEntry({
   item,
+  depth,
+  expanded,
+  collapsedHeight,
+  stackOffsetY,
+  paused,
+  canToggleExpand,
   defaultDuration,
   placement,
   disableAnimation,
+  onPressCard,
+  onMeasureHeight,
+  onDragStateChange,
   onRequestDismiss,
 }: ToastEntryProps) {
   const effectiveDuration = item.loading ? 0 : (item.duration ?? defaultDuration)
+  const countdownKey = `${item.id}|${item.variant}|${item.title}|${item.loading}|${effectiveDuration}`
+
+  const remainingRef = useRef(effectiveDuration)
+  const lastKeyRef = useRef(countdownKey)
+  const startedAtRef = useRef<number | null>(null)
+  const dismissRef = useRef(onRequestDismiss)
+  dismissRef.current = onRequestDismiss
 
   useEffect(() => {
-    if (item.exiting || effectiveDuration <= 0) return
+    if (lastKeyRef.current !== countdownKey) {
+      lastKeyRef.current = countdownKey
+      remainingRef.current = effectiveDuration
+    }
+    if (item.exiting || effectiveDuration <= 0 || paused) return
+
+    const delay = Math.max(0, remainingRef.current)
+    const start = Date.now()
+    startedAtRef.current = start
+
     const timer = setTimeout(() => {
-      onRequestDismiss()
-    }, effectiveDuration)
+      remainingRef.current = 0
+      startedAtRef.current = null
+      dismissRef.current()
+    }, delay)
+
     return () => {
       clearTimeout(timer)
+      if (startedAtRef.current !== null) {
+        const elapsed = Date.now() - startedAtRef.current
+        remainingRef.current = Math.max(0, remainingRef.current - elapsed)
+        startedAtRef.current = null
+      }
     }
-  }, [item.exiting, item.variant, item.title, item.loading, effectiveDuration, onRequestDismiss])
+  }, [item.exiting, effectiveDuration, paused, countdownKey])
+
+  const handleMeasure = useCallback(
+    (height: number) => {
+      onMeasureHeight(item.id, height)
+    },
+    [item.id, onMeasureHeight],
+  )
 
   return (
     <Toast
@@ -369,12 +539,28 @@ function ToastEntry({
       description={item.description}
       variant={item.variant}
       loading={item.loading}
+      duration={effectiveDuration}
+      paused={paused}
+      countdownKey={countdownKey}
       action={item.action}
       dismissible={item.dismissible}
       placement={placement}
       disableAnimation={disableAnimation}
       exiting={item.exiting}
+      depth={depth}
+      expanded={expanded}
+      collapsedHeight={collapsedHeight}
+      stackOffsetY={stackOffsetY}
+      canToggleExpand={canToggleExpand}
+      onPressCard={onPressCard}
+      onMeasureHeight={handleMeasure}
+      onDragStateChange={onDragStateChange}
       onDismiss={onRequestDismiss}
+      style={[
+        styles.stackedSlot,
+        placement === 'top' ? styles.anchorTop : styles.anchorBottom,
+        { zIndex: 30 - depth },
+      ]}
     />
   )
 }
@@ -384,44 +570,100 @@ export function Toast({
   description,
   variant = 'info',
   loading = false,
+  duration = 0,
+  paused = false,
+  countdownKey,
   action,
   dismissible = true,
   onDismiss,
   placement = 'bottom',
   disableAnimation = false,
   exiting = false,
+  depth = 0,
+  expanded = true,
+  collapsedHeight,
+  stackOffsetY = 0,
+  canToggleExpand = false,
+  onPressCard,
+  onMeasureHeight,
+  onDragStateChange,
   className,
   style,
 }: ToastProps) {
   const { colors, isDark } = useUmiTheme()
   const animationsEnabled = useAnimationEnabled(disableAnimation)
-  const enterOffset = placement === 'top' ? -18 : 18
+  const enterOffset = placement === 'top' ? -16 : 16
 
-  const progress = useSharedValue(animationsEnabled ? 0 : 1)
+  const isCollapsedBack = !expanded && depth > 0
+  const targetScale = isCollapsedBack ? Math.max(0.75, 1 - depth * 0.05) : 1
+
+  const enterProgress = useSharedValue(animationsEnabled ? 0 : 1)
+  const stackY = useSharedValue(stackOffsetY)
+  const stackScale = useSharedValue(targetScale)
+  const innerOpacity = useSharedValue(isCollapsedBack ? 0 : 1)
   const dragX = useSharedValue(0)
   const dragY = useSharedValue(0)
+
+  const isDraggingRef = useRef(false)
+  const onDragStateChangeRef = useRef(onDragStateChange)
+  onDragStateChangeRef.current = onDragStateChange
+
+  const notifyDragging = useCallback((next: boolean) => {
+    if (isDraggingRef.current === next) return
+    isDraggingRef.current = next
+    onDragStateChangeRef.current?.(next)
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (isDraggingRef.current) {
+        isDraggingRef.current = false
+        onDragStateChangeRef.current?.(false)
+      }
+    }
+  }, [])
 
   useEffect(() => {
     if (exiting) {
       if (animationsEnabled) {
-        progress.value = withTiming(0, {
+        enterProgress.value = withTiming(0, {
           duration: EXIT_DURATION,
           easing: Easing.out(Easing.cubic),
         })
       } else {
-        progress.value = 0
+        enterProgress.value = 0
       }
       return
     }
-    progress.value = animationsEnabled ? withSpring(1, springConfigs.snappy) : 1
-  }, [exiting, animationsEnabled, progress])
+    enterProgress.value = animationsEnabled ? withSpring(1, springConfigs.snappy) : 1
+  }, [exiting, animationsEnabled, enterProgress])
+
+  useEffect(() => {
+    stackY.value = animationsEnabled ? withSpring(stackOffsetY, springConfigs.snappy) : stackOffsetY
+  }, [stackOffsetY, animationsEnabled, stackY])
+
+  useEffect(() => {
+    stackScale.value = animationsEnabled
+      ? withSpring(targetScale, springConfigs.snappy)
+      : targetScale
+  }, [targetScale, animationsEnabled, stackScale])
+
+  useEffect(() => {
+    const nextOpacity = isCollapsedBack ? 0 : 1
+    innerOpacity.value = animationsEnabled
+      ? withTiming(nextOpacity, { duration: 150 })
+      : nextOpacity
+  }, [isCollapsedBack, animationsEnabled, innerOpacity])
 
   const panGesture = useMemo(
     () =>
       Gesture.Pan()
-        .enabled(dismissible && !exiting)
+        .enabled(dismissible && !exiting && !isCollapsedBack)
         .minDistance(6)
         .runOnJS(true)
+        .onStart(() => {
+          notifyDragging(true)
+        })
         .onUpdate((event) => {
           dragX.value = event.translationX
           const allowVertical =
@@ -454,59 +696,85 @@ export function Toast({
             dragX.value = 0
             dragY.value = 0
           }
+        })
+        .onFinalize(() => {
+          notifyDragging(false)
         }),
-    [dismissible, exiting, placement, animationsEnabled, onDismiss, dragX, dragY],
+    [
+      dismissible,
+      exiting,
+      isCollapsedBack,
+      placement,
+      animationsEnabled,
+      onDismiss,
+      notifyDragging,
+      dragX,
+      dragY,
+    ],
   )
 
-  const animatedStyle = useAnimatedStyle(() => {
+  const outerAnimatedStyle = useAnimatedStyle(() => {
     const dragFade = Math.max(0.25, 1 - Math.abs(dragX.value) / 220)
     return {
-      opacity: interpolate(progress.value, [0, 1], [0, 1]) * dragFade,
+      opacity: interpolate(enterProgress.value, [0, 1], [0, 1]) * dragFade,
       transform: [
         { translateX: dragX.value },
-        { translateY: interpolate(progress.value, [0, 1], [enterOffset, 0]) + dragY.value },
-        { scale: interpolate(progress.value, [0, 1], [0.95, 1]) },
+        {
+          translateY:
+            stackY.value + interpolate(enterProgress.value, [0, 1], [enterOffset, 0]) + dragY.value,
+        },
+        { scale: stackScale.value * interpolate(enterProgress.value, [0, 1], [0.96, 1]) },
       ],
     }
   }, [enterOffset])
 
-  const badgeStyle = getToastBadgeStyle(variant, loading, colors)
+  const contentAnimatedStyle = useAnimatedStyle(() => ({
+    opacity: innerOpacity.value,
+  }))
 
-  return (
-    <GestureDetector gesture={panGesture}>
+  const handleContentLayout = useCallback(
+    (event: LayoutChangeEvent) => {
+      const measured = Math.ceil(event.nativeEvent.layout.height)
+      if (measured <= 0) return
+      // Add 2px for the outer 1px top+bottom border so stack spacing matches the full card box
+      onMeasureHeight?.(measured + 2)
+    },
+    [onMeasureHeight],
+  )
+
+  const tone = getToastTone(variant, loading, colors)
+  const showCountdown = !loading && duration > 0 && animationsEnabled
+  const clampedCardHeight =
+    isCollapsedBack && collapsedHeight !== undefined ? collapsedHeight : undefined
+  const clampedClipHeight =
+    clampedCardHeight !== undefined ? Math.max(0, clampedCardHeight - 2) : undefined
+
+  const innerContent = (
+    <View style={[styles.cardClip, clampedClipHeight !== undefined ? { height: clampedClipHeight } : undefined]}>
       <Animated.View
-        accessible
-        accessibilityRole="alert"
-        accessibilityLiveRegion="polite"
-        className={cn(
-          'w-full flex-row items-center gap-3 rounded-2xl border border-border bg-popover px-3.5 py-3',
-          className,
-        )}
-        style={[
-          {
-            backgroundColor: colors.popover,
-            borderColor: colors.border,
-            shadowColor: '#000000',
-            shadowOffset: { width: 0, height: 8 },
-            shadowOpacity: isDark ? 0.44 : 0.14,
-            shadowRadius: 18,
-            elevation: 10,
-          },
-          animatedStyle,
-          style,
-        ]}
+        onLayout={handleContentLayout}
+        className="min-h-16 shrink-0 flex-row items-start gap-3.5 py-4 pl-5 pr-3"
+        style={contentAnimatedStyle}
       >
         <View
-          className="h-9 w-9 shrink-0 items-center justify-center rounded-full"
-          style={{ backgroundColor: badgeStyle.backgroundColor }}
+          className="relative h-9 w-9 shrink-0 items-center justify-center rounded-full"
+          style={{ backgroundColor: tone.backgroundColor }}
         >
-          {renderToastIcon(variant, loading, colors)}
+          {renderToastIcon(variant, loading, tone.iconColor)}
+          {showCountdown ? (
+            <ToastCountdownRing
+              duration={duration}
+              paused={paused || exiting}
+              color={tone.iconColor}
+              resetKey={countdownKey ?? `${variant}|${title}|${duration}`}
+            />
+          ) : null}
         </View>
 
-        <View className="min-w-0 flex-1">
+        <View className="min-h-9 min-w-0 flex-1 justify-center">
           <Text
             numberOfLines={2}
-            className="text-sm font-semibold leading-5 text-popover-foreground"
+            className="text-sm font-medium leading-5 text-popover-foreground"
             style={{ color: colors.popoverForeground }}
           >
             {title}
@@ -515,13 +783,13 @@ export function Toast({
             typeof description === 'string' || typeof description === 'number' ? (
               <Text
                 numberOfLines={3}
-                className="mt-0.5 text-xs leading-4 text-muted-foreground"
+                className="mt-1 text-sm leading-5 text-muted-foreground"
                 style={{ color: colors.mutedForeground }}
               >
                 {description}
               </Text>
             ) : (
-              <View className="mt-0.5">{description}</View>
+              <View className="mt-1">{description}</View>
             )
           ) : null}
         </View>
@@ -530,13 +798,16 @@ export function Toast({
           <PressableFeedback
             feedback="scale-highlight"
             highlightColor={colors.primary}
-            onPress={action.onPress}
+            onPress={(event) => {
+              event.stopPropagation()
+              action.onPress()
+            }}
             accessibilityRole="button"
-            className="shrink-0 rounded-full bg-primary-soft px-3 py-1.5"
+            className="mt-0.5 shrink-0 rounded-full bg-primary-soft px-3 py-1.5"
             style={{ backgroundColor: colors.primarySoft }}
           >
             <Text
-              className="text-xs font-semibold text-primary-soft-foreground"
+              className="text-xs font-medium text-primary-soft-foreground"
               style={{ color: colors.primarySoftForeground }}
             >
               {action.label}
@@ -548,56 +819,169 @@ export function Toast({
           <PressableFeedback
             feedback="scale-highlight"
             highlightColor={colors.foreground}
-            onPress={onDismiss}
+            onPress={(event) => {
+              event.stopPropagation()
+              onDismiss()
+            }}
             accessibilityRole="button"
             accessibilityLabel="关闭通知"
-            className="h-7 w-7 shrink-0 items-center justify-center rounded-full"
+            className="h-8 w-8 shrink-0 items-center justify-center rounded-full"
           >
-            <CloseIcon size={14} color={colors.mutedForeground} />
+            <CloseIcon size={16} color={colors.mutedForeground} />
           </PressableFeedback>
         ) : null}
       </Animated.View>
-    </GestureDetector>
+    </View>
+  )
+
+  const cardSurfaceStyle: ViewStyle = {
+    backgroundColor: colors.popover,
+    borderColor: colors.border,
+    borderWidth: 1,
+    borderRadius: radiusTokens.lg,
+    height: clampedCardHeight,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: isDark ? 0.36 : 0.1,
+    shadowRadius: 12,
+    elevation: 6,
+  }
+
+  return (
+    <Animated.View
+      accessible
+      accessibilityRole="alert"
+      accessibilityLiveRegion="polite"
+      className={cn('w-full', className)}
+      style={[outerAnimatedStyle, style]}
+    >
+      <GestureDetector gesture={panGesture}>
+        {canToggleExpand && onPressCard ? (
+          <Pressable
+            onPress={onPressCard}
+            accessibilityRole="button"
+            accessibilityLabel={expanded ? '收起通知堆叠' : '展开通知堆叠'}
+            accessibilityState={{ expanded }}
+            className="w-full rounded-lg border border-border bg-popover"
+            style={cardSurfaceStyle}
+          >
+            {innerContent}
+          </Pressable>
+        ) : (
+          <View className="w-full rounded-lg border border-border bg-popover" style={cardSurfaceStyle}>
+            {innerContent}
+          </View>
+        )}
+      </GestureDetector>
+    </Animated.View>
   )
 }
 
-function getToastBadgeStyle(
+interface ToastCountdownRingProps {
+  duration: number
+  paused: boolean
+  color: string
+  resetKey: string | number
+}
+
+function ToastCountdownRing({ duration, paused, color, resetKey }: ToastCountdownRingProps) {
+  const [fraction, setFraction] = useState(0)
+  const elapsedRef = useRef(0)
+  const lastKeyRef = useRef(resetKey)
+
+  useEffect(() => {
+    if (lastKeyRef.current !== resetKey) {
+      lastKeyRef.current = resetKey
+      elapsedRef.current = 0
+      setFraction(0)
+    }
+    if (duration <= 0 || paused || typeof requestAnimationFrame === 'undefined') return
+
+    let rafId = 0
+    let lastTime: number | null = null
+
+    const tick = (now: number) => {
+      if (lastTime !== null) {
+        const dt = Math.max(0, now - lastTime)
+        elapsedRef.current = Math.min(duration, elapsedRef.current + dt)
+        setFraction(elapsedRef.current / duration)
+      }
+      lastTime = now
+      if (elapsedRef.current < duration) {
+        rafId = requestAnimationFrame(tick)
+      }
+    }
+
+    rafId = requestAnimationFrame(tick)
+    return () => {
+      cancelAnimationFrame(rafId)
+    }
+  }, [duration, paused, resetKey])
+
+  return (
+    <View
+      pointerEvents="none"
+      style={styles.countdownRing}
+    >
+      <Svg width={44} height={44} viewBox="0 0 44 44" fill="none">
+        <Circle
+          cx={22}
+          cy={22}
+          r={RING_RADIUS}
+          fill="none"
+          stroke={color}
+          strokeWidth={1.75}
+          opacity={0.15}
+        />
+        <Circle
+          cx={22}
+          cy={22}
+          r={RING_RADIUS}
+          fill="none"
+          stroke={color}
+          strokeWidth={1.75}
+          strokeDasharray={`${RING_CIRCUMFERENCE} ${RING_CIRCUMFERENCE}`}
+          strokeDashoffset={RING_CIRCUMFERENCE * fraction}
+          strokeLinecap="round"
+        />
+      </Svg>
+    </View>
+  )
+}
+
+function getToastTone(
   variant: ToastVariant,
   loading: boolean,
   colors: ReturnType<typeof useUmiTheme>['colors'],
 ) {
   if (loading) {
-    return { backgroundColor: colors.primarySoft }
+    return { backgroundColor: colors.primarySoft, iconColor: colors.primary }
   }
   switch (variant) {
     case 'success':
-      return { backgroundColor: colors.successSoft }
+      return { backgroundColor: colors.successSoft, iconColor: colors.success }
     case 'warning':
-      return { backgroundColor: colors.warningSoft }
+      return { backgroundColor: colors.warningSoft, iconColor: colors.warning }
     case 'error':
-      return { backgroundColor: colors.destructiveSoft }
+      return { backgroundColor: colors.destructiveSoft, iconColor: colors.destructive }
     default:
-      return { backgroundColor: colors.primarySoft }
+      return { backgroundColor: colors.primarySoft, iconColor: colors.primary }
   }
 }
 
-function renderToastIcon(
-  variant: ToastVariant,
-  loading: boolean,
-  colors: ReturnType<typeof useUmiTheme>['colors'],
-) {
+function renderToastIcon(variant: ToastVariant, loading: boolean, iconColor: string) {
   if (loading) {
     return <Spinner size="sm" color="primary" />
   }
   switch (variant) {
     case 'success':
-      return <CheckCircleIcon size={18} color={colors.success} />
+      return <CheckIcon size={18} color={iconColor} strokeWidth={2.25} />
     case 'warning':
-      return <AlertTriangleIcon size={18} color={colors.warning} />
+      return <AlertTriangleIcon size={18} color={iconColor} strokeWidth={2.25} />
     case 'error':
-      return <AlertCircleIcon size={18} color={colors.destructive} />
+      return <AlertCircleIcon size={18} color={iconColor} strokeWidth={2.25} />
     default:
-      return <InfoIcon size={18} color={colors.primary} />
+      return <InfoIcon size={18} color={iconColor} strokeWidth={2.25} />
   }
 }
 
@@ -607,5 +991,29 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 80,
+  },
+  stackedSlot: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+  },
+  anchorBottom: {
+    bottom: 0,
+  },
+  anchorTop: {
+    top: 0,
+  },
+  cardClip: {
+    width: '100%',
+    overflow: 'hidden',
+    borderRadius: radiusTokens.lg - 1,
+  },
+  countdownRing: {
+    position: 'absolute',
+    top: -4,
+    left: -4,
+    width: 44,
+    height: 44,
+    transform: [{ rotate: '-90deg' }],
   },
 })

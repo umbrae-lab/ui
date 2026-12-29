@@ -1,4 +1,6 @@
 import { Button } from '@umbrae-lab/ui-native/components/button'
+import { Label } from '@umbrae-lab/ui-native/components/label'
+import { Switch } from '@umbrae-lab/ui-native/components/switch'
 import {
   type ToastPlacement,
   ToastProvider,
@@ -7,54 +9,49 @@ import {
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 
-function ToastControls({
-  placement,
-  onTogglePlacement,
-}: {
-  placement: ToastPlacement
-  onTogglePlacement: () => void
-}) {
+function ToastControls() {
   const toast = useToast()
 
-  const handlePromise = () => {
-    const task = new Promise<string>((resolve) => {
-      setTimeout(() => resolve('12.4 MB'), 1300)
-    })
-    void toast.promise(task, {
-      loading: { title: '正在上传存档...', description: '正在连接 WebDAV 服务器' },
-      success: (size) => ({ title: '存档上传成功', description: `本次已增量同步 ${size}` }),
-      error: '上传失败，请稍后重试',
+  const showStack = () => {
+    toast({ title: '发现 12 个新文件', variant: 'info' })
+    toast({ title: '存储空间剩余 10%', variant: 'warning' })
+    toast({
+      title: '备份完成',
+      description: '成功将 12 个文件同步至云端。',
+      variant: 'success',
     })
   }
 
+  const upload = (fail: boolean) => {
+    const task = new Promise<string>((resolve, reject) => {
+      setTimeout(() => {
+        if (fail) reject(new Error('连接超时，请稍后重试。'))
+        else resolve('存档.zip')
+      }, 1500)
+    })
+    void toast
+      .promise(task, {
+        loading: '正在上传备份…',
+        success: (file) => `${file} 上传成功`,
+        error: (reason) => ({
+          title: '上传失败',
+          description: reason instanceof Error ? reason.message : '请稍后重试。',
+        }),
+      })
+      .catch(() => {})
+  }
+
   return (
-    <View className="w-full max-w-xs gap-2.5">
+    <View className="w-full gap-2.5">
       <View className="flex-row flex-wrap items-center justify-center gap-2">
         <Button
           size="sm"
-          variant="soft"
-          onPress={() =>
-            toast({
-              title: '已加入下载队列',
-              description: '补丁将在 Wi-Fi 环境下自动完成。',
-              variant: 'info',
-            })
-          }
+          onPress={() => toast({ title: '设置保存成功', variant: 'success' })}
         >
-          信息
+          显示通知
         </Button>
-        <Button
-          size="sm"
-          variant="outline"
-          onPress={() =>
-            toast({
-              title: '元数据已更新',
-              description: '封面与标签已写入本地索引。',
-              variant: 'success',
-            })
-          }
-        >
-          成功
+        <Button size="sm" variant="outline" onPress={showStack}>
+          堆叠三条
         </Button>
         <Button
           size="sm"
@@ -73,32 +70,19 @@ function ToastControls({
         >
           警告 + 操作
         </Button>
-        <Button
-          size="sm"
-          variant="destructive-soft"
-          onPress={() =>
-            toast({
-              title: '启动失败',
-              description: '缺少所需字体包，请检查前缀配置。',
-              variant: 'error',
-            })
-          }
-        >
-          错误
-        </Button>
       </View>
 
-      <View className="flex-row items-center justify-center gap-2">
-        <Button size="sm" onPress={handlePromise}>
-          异步任务 Promise
+      <View className="flex-row flex-wrap items-center justify-center gap-2">
+        <Button size="sm" variant="outline" onPress={() => upload(false)}>
+          模拟上传成功
         </Button>
-        <Button size="sm" variant="ghost" onPress={onTogglePlacement}>
-          位置：{placement === 'bottom' ? '底部' : '顶部'}
+        <Button size="sm" variant="destructive-soft" onPress={() => upload(true)}>
+          模拟上传失败
         </Button>
       </View>
 
       <Text className="text-center text-xs text-muted-foreground">
-        支持左右或沿边缘滑动手势关闭通知
+        点击堆叠卡片可展开并暂停倒计时，左右滑动可关闭
       </Text>
     </View>
   )
@@ -106,13 +90,26 @@ function ToastControls({
 
 export default function Demo() {
   const [placement, setPlacement] = useState<ToastPlacement>('bottom')
+  const [expanded, setExpanded] = useState(false)
 
   return (
-    <ToastProvider placement={placement} maxVisible={3}>
-      <ToastControls
-        placement={placement}
-        onTogglePlacement={() => setPlacement((prev) => (prev === 'bottom' ? 'top' : 'bottom'))}
-      />
+    <ToastProvider placement={placement} isExpanded={expanded} maxVisibleToasts={3}>
+      <View className="w-full max-w-xs gap-4">
+        <View className="flex-row items-center justify-between gap-2">
+          <Button
+            size="sm"
+            variant="outline"
+            onPress={() => setPlacement((prev) => (prev === 'bottom' ? 'top' : 'bottom'))}
+          >
+            位置：{placement === 'bottom' ? '底部' : '顶部'}
+          </Button>
+          <View className="flex-row items-center gap-2">
+            <Switch size="sm" checked={expanded} onCheckedChange={setExpanded} />
+            <Label onPress={() => setExpanded((prev) => !prev)}>始终展开</Label>
+          </View>
+        </View>
+        <ToastControls />
+      </View>
     </ToastProvider>
   )
 }
