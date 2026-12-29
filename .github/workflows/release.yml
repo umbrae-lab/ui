@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag matching packages/ui/package.json (e.g. v0.1.1)
+        description: Release tag matching packages/ui and packages/native package.json (e.g. v0.2.0)
         required: true
         type: string
 
@@ -39,10 +39,15 @@ jobs:
             echo "::error::Select a branch to release."
             exit 1
           fi
-          version=$(node -p "require('./packages/ui/package.json').version")
+          ui_version=$(node -p "require('./packages/ui/package.json').version")
+          native_version=$(node -p "require('./packages/native/package.json').version")
+          if [[ "$ui_version" != "$native_version" ]]; then
+            echo "::error::Package versions must match: packages/ui ($ui_version) != packages/native ($native_version)."
+            exit 1
+          fi
           number='(0|[1-9][0-9]*)'
-          if [[ ! "$version" =~ ^$number\.$number\.$number$ || "$RELEASE_TAG" != "v$version" ]]; then
-            echo "::error::Expected a vMAJOR.MINOR.PATCH tag matching packages/ui/package.json (v$version)."
+          if [[ ! "$ui_version" =~ ^$number\.$number\.$number$ || "$RELEASE_TAG" != "v$ui_version" ]]; then
+            echo "::error::Expected a vMAJOR.MINOR.PATCH tag matching workspace packages (v$ui_version)."
             exit 1
           fi
           node .github/scripts/release-notes.mjs "$RELEASE_TAG" > "$RUNNER_TEMP/release.md"
@@ -52,13 +57,15 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm --filter @umbrae-lab/ui-site build
-      # prepack builds the library. pnpm resolves catalog versions and dist exports.
+      # prepack builds each library. pnpm resolves catalog versions and dist exports.
       - run: pnpm --filter @umbrae-lab/ui pack --out "$RUNNER_TEMP/ui.tgz"
+      - run: pnpm --filter @umbrae-lab/ui-native pack --out "$RUNNER_TEMP/ui-native.tgz"
       - uses: actions/upload-artifact@v7
         with:
           name: release-files
           path: |
             ${{ runner.temp }}/ui.tgz
+            ${{ runner.temp }}/ui-native.tgz
             ${{ runner.temp }}/release.md
           if-no-files-found: error
 
@@ -92,7 +99,17 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: release-files
-      - run: npm publish ./ui.tgz --access public --ignore-scripts --registry=https://registry.npmjs.org
+      - name: Publish packages to npm
+        shell: bash
+        run: |
+          for tgz in ./ui.tgz ./ui-native.tgz; do
+            pkg=$(tar -xzOf "$tgz" package/package.json | node -e "const p = JSON.parse(require('fs').readFileSync(0, 'utf8')); console.log(p.name + '@' + p.version)")
+            if npm view "$pkg" version --registry=https://registry.npmjs.org >/dev/null 2>&1; then
+              echo "Skipping $pkg (already published)"
+            else
+              npm publish "$tgz" --access public --ignore-scripts --registry=https://registry.npmjs.org
+            fi
+          done
 
   release:
     name: Create GitHub Release

@@ -1,6 +1,6 @@
 {
   "name": "@umbrae-lab/ui-native",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Umi UI Native · 基于 React Native、Reanimated、Gesture Handler 与 Tailwind CSS v4 (Uniwind) 的移动端组件库。",
   "type": "module",
   "license": "MIT",

@@ -1,27 +1,47 @@
-# @umbrae-lab/ui-native
+# Umi UI Native
 
-Umi UI React Native 组件库，设计语言与 `@umbrae-lab/ui`（冰月青蓝 / Glacier Cerulean 与中性骨架）保持一致，交互、动画与定位能力参考 HeroUI Native，基于 `react-native-reanimated`、`react-native-gesture-handler`、`react-native-safe-area-context`、`react-native-svg` 与 Tailwind CSS v4（Uniwind）构建。
+`@umbrae-lab/ui-native` 是基于 React Native、Reanimated、Gesture Handler 与 Tailwind CSS v4（Uniwind）的移动端组件库。组件支持按模块导入，包含 TypeScript 类型声明。
 
 ## 安装
 
-```bash
+在 React Native / Expo 项目中安装组件包与所需同伴依赖。
+
+```sh
 pnpm add @umbrae-lab/ui-native
-pnpm add react-native-reanimated react-native-gesture-handler react-native-safe-area-context react-native-svg react-native-worklets uniwind
+pnpm add react-native-reanimated react-native-gesture-handler react-native-safe-area-context react-native-svg react-native-worklets uniwind tailwindcss
 ```
 
-## 快速开始
+## 启用样式
 
-在应用入口包裹 `UmiNativeProvider`，并引入 `@umbrae-lab/ui-native/styles.css`：
+在全局样式入口引入组件库样式表。
+
+```css
+@import 'tailwindcss';
+@import 'uniwind';
+@import '@umbrae-lab/ui-native/styles.css';
+```
+
+## 挂载 Provider 并使用组件
+
+在应用根部挂载 `UmiNativeProvider`，按模块导入所需组件。
 
 ```tsx
+import './global.css'
 import { UmiNativeProvider } from '@umbrae-lab/ui-native/provider'
 import { Button } from '@umbrae-lab/ui-native/components/button'
+import { ToastProvider } from '@umbrae-lab/ui-native/components/toast'
 
-export function App() {
+export default function App() {
   return (
     <UmiNativeProvider>
-      <Button>开始游玩</Button>
+      <ToastProvider>
+        <Button variant="outline">保存设置</Button>
+      </ToastProvider>
     </UmiNativeProvider>
   )
 }
 ```
+
+## 许可
+
+MIT。
