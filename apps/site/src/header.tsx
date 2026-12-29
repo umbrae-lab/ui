@@ -8,6 +8,7 @@ import {
   Menu,
   Moon,
   Search,
+  Smartphone,
   Sun,
   SwatchBook,
 } from 'lucide-react'
@@ -27,6 +28,7 @@ import { GitHubIcon } from '@umbrae-lab/ui/components/site-footer'
 import { UmbraLogo } from '@/brand'
 import { catalog, matches } from './catalog'
 import { searchDesign } from './design'
+import { matchesNative, nativeCatalog } from './native-catalog'
 import { repositoryUrl } from './navigation'
 
 const pages = [
@@ -34,6 +36,7 @@ const pages = [
   ['/guide', '使用指南'],
   ['/design/colors', '设计规范'],
   ['/components', '组件'],
+  ['/native/guide', 'Native'],
   ['/theme', '主题'],
 ]
 
@@ -44,10 +47,18 @@ function SearchBox({ close }: { close: () => void }) {
   const navigate = useNavigate()
   const results = [
     { url: '/guide', name: '使用指南', title: '快速开始', Icon: BookOpen },
+    { url: '/native/guide', name: 'Native 使用指南', title: 'React Native 快速开始', Icon: Smartphone },
     { url: '/theme', name: '主题', title: '颜色与圆角', Icon: SwatchBook },
     { url: '/admin-preview', name: '后台示例', title: '工作区布局与数据表格', Icon: LayoutDashboard },
-  ].filter((page) => (page.name + page.title).includes(query.trim()))
-  const items = [...results, ...searchDesign(query), ...catalog.filter((item) => matches(item, query))]
+  ].filter((page) => (page.name + page.title).toLowerCase().includes(query.trim().toLowerCase()))
+  const items = [
+    ...results,
+    ...searchDesign(query),
+    ...catalog.filter((item) => matches(item, query)),
+    ...nativeCatalog
+      .filter((item) => matchesNative(item, query))
+      .map((item) => ({ ...item, title: `${item.title} · Native` })),
+  ]
   const optionId = (index: number) => `${listId}-${index}`
 
   function updateQuery(value: string) {

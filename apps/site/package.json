@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@umbrae-lab/ui": "workspace:*",
+    "@umbrae-lab/ui-native": "workspace:*",
     "lucide-react": "^1.85.0",
     "react": "catalog:",
     "react-dom": "catalog:",

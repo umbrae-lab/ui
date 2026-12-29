@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
-import { Link, useLocation } from 'react-router'
+import { Globe, Smartphone } from 'lucide-react'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { Brand, HeaderActions } from '@/header'
 import { PageOutline, type Section } from '@/page-outline'
 import {
@@ -18,9 +19,70 @@ import {
 } from '@umbrae-lab/ui/components/sidebar'
 import { catalog, categories } from '@/catalog'
 import { designPages } from '@/design'
-import { pages } from '@/navigation'
+import { nativeCatalog, nativeCategories } from '@/native-catalog'
+import { nativePages, pages } from '@/navigation'
 
-type DirectoryItem = (typeof pages)[number] | (typeof designPages)[number] | (typeof catalog)[number]
+type DirectoryItem =
+  | (typeof pages)[number]
+  | (typeof nativePages)[number]
+  | (typeof designPages)[number]
+  | (typeof catalog)[number]
+  | (typeof nativeCatalog)[number]
+
+function PlatformSwitcher({ isNative }: { isNative: boolean }) {
+  const navigate = useNavigate()
+  const { setOpenMobile } = useSidebar()
+
+  const switchPlatform = (target: 'web' | 'native') => {
+    setOpenMobile(false)
+    if (target === 'native' && !isNative) {
+      navigate('/native/guide')
+    } else if (target === 'web' && isNative) {
+      navigate('/guide')
+    }
+  }
+
+  return (
+    <div className="px-3 pt-2 pb-1">
+      <div
+        role="tablist"
+        aria-label="选择平台"
+        className="grid grid-cols-2 gap-1 rounded-xl border border-border/60 bg-muted/70 p-1"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={!isNative}
+          onClick={() => switchPlatform('web')}
+          className={
+            'flex h-8 items-center justify-center gap-1.5 rounded-lg text-xs font-medium transition-all ' +
+            (!isNative
+              ? 'bg-background text-foreground shadow-xs'
+              : 'text-muted-foreground hover:text-foreground')
+          }
+        >
+          <Globe className="size-3.5" />
+          Web
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={isNative}
+          onClick={() => switchPlatform('native')}
+          className={
+            'flex h-8 items-center justify-center gap-1.5 rounded-lg text-xs font-medium transition-all ' +
+            (isNative
+              ? 'bg-background text-foreground shadow-xs'
+              : 'text-muted-foreground hover:text-foreground')
+          }
+        >
+          <Smartphone className="size-3.5" />
+          Native
+        </button>
+      </div>
+    </div>
+  )
+}
 
 function DocumentLinks({ items }: { items: readonly DirectoryItem[] }) {
   const { pathname } = useLocation()
@@ -29,7 +91,11 @@ function DocumentLinks({ items }: { items: readonly DirectoryItem[] }) {
     <SidebarMenu>
       {items.map((item) => (
         <SidebarMenuItem key={item.url}>
-          <SidebarMenuButton asChild isActive={pathname === item.url} className="gap-2.5 text-foreground/80">
+          <SidebarMenuButton
+            asChild
+            isActive={pathname === item.url}
+            className="gap-2.5 text-foreground/80"
+          >
             <Link
               to={item.url}
               aria-current={pathname === item.url ? 'page' : undefined}
@@ -56,6 +122,7 @@ function DocumentLinks({ items }: { items: readonly DirectoryItem[] }) {
 function DocumentDirectory() {
   const { pathname } = useLocation()
   const { open } = useSidebar()
+  const isNative = pathname.startsWith('/native')
   const content = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const list = content.current
@@ -72,20 +139,24 @@ function DocumentDirectory() {
     }
   }, [pathname, open])
 
+  const activeCategories = isNative ? nativeCategories : categories
+  const activeCatalog = isNative ? nativeCatalog : catalog
+
   return (
     <SidebarContent ref={content} className="doc-directory gap-2 overscroll-y-none pb-6">
+      <PlatformSwitcher isNative={isNative} />
       <SidebarGroup>
         <SidebarGroupLabel>开始使用</SidebarGroupLabel>
-        <DocumentLinks items={pages} />
+        <DocumentLinks items={isNative ? nativePages : pages} />
       </SidebarGroup>
       <SidebarGroup>
         <SidebarGroupLabel>设计规范</SidebarGroupLabel>
         <DocumentLinks items={designPages} />
       </SidebarGroup>
-      {categories.map((group) => (
+      {activeCategories.map((group) => (
         <SidebarGroup key={group}>
           <SidebarGroupLabel>{group}</SidebarGroupLabel>
-          <DocumentLinks items={catalog.filter((item) => item.group === group)} />
+          <DocumentLinks items={activeCatalog.filter((item) => item.group === group)} />
         </SidebarGroup>
       ))}
     </SidebarContent>

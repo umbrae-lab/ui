@@ -6,7 +6,12 @@
     "module": "esnext",
     "types": ["vite/client"],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "react-native": ["./src/native-preview/shims/react-native.tsx"],
+      "react-native-reanimated": ["./src/native-preview/shims/react-native-reanimated.tsx"],
+      "react-native-gesture-handler": ["./src/native-preview/shims/react-native-gesture-handler.tsx"],
+      "react-native-safe-area-context": ["./src/native-preview/shims/react-native-safe-area-context.tsx"],
+      "react-native-svg": ["./src/native-preview/shims/react-native-svg.tsx"]
     },
     "skipLibCheck": true,
 

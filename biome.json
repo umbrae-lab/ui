@@ -61,7 +61,7 @@
   },
   "overrides": [
     {
-      "includes": ["apps/**/src/**/*.tsx", "!**/*.test.tsx"],
+      "includes": ["apps/**/src/**/*.tsx", "!**/*.test.tsx", "!apps/site/src/native-preview/shims/**/*.tsx"],
       "linter": {
         "rules": {
           "style": {
@@ -71,6 +71,18 @@
                 "allowConstantExport": true
               }
             }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/site/src/native-preview/shims/**/*.tsx"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noStaticElementInteractions": "off",
+            "useAriaPropsSupportedByRole": "off",
+            "useKeyWithClickEvents": "off"
           }
         }
       }

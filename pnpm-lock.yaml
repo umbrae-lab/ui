@@ -44,6 +44,9 @@ importers:
       '@umbrae-lab/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@umbrae-lab/ui-native':
+        specifier: workspace:*
+        version: link:../../packages/native
       lucide-react:
         specifier: ^1.85.0
         version: 1.85.0(@types/react@19.3.0)(react@19.3.0)

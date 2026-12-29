@@ -3,9 +3,10 @@ import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { LoadingState } from '@umbrae-lab/ui/components/page-state'
 import { SiteFooter } from '@umbrae-lab/ui/components/site-footer'
 import { usePageTitle } from '@umbrae-lab/ui/hooks/use-page-title'
-import { pages, repositoryUrl } from './navigation'
+import { nativePages, pages, repositoryUrl } from './navigation'
 import { catalog } from './catalog'
 import { designPages } from './design'
+import { nativeCatalog } from './native-catalog'
 import { Header } from './header'
 import Home from './pages/home'
 import { defaults, themeCss } from './theme'
@@ -14,7 +15,10 @@ const AdminPreview = lazy(() => import('./pages/admin-preview'))
 const Docs = lazy(() => import('./pages/docs'))
 
 const pageNames = new Map(
-  [...pages, ...designPages, ...catalog].map(({ url, name }) => [url, name]),
+  [...pages, ...nativePages, ...designPages, ...catalog, ...nativeCatalog].map(({ url, name }) => [
+    url,
+    name,
+  ]),
 )
 
 export default function App() {
@@ -52,6 +56,7 @@ export default function App() {
             element={<Navigate to={{ pathname: '/components/input-otp', search, hash }} replace />}
           />
           <Route path="/design" element={<Navigate to={designPages[0].url} replace />} />
+          <Route path="/native" element={<Navigate to="/native/guide" replace />} />
           <Route path="*" element={<Docs theme={theme} update={setTheme} />} />
         </Routes>
       </Suspense>
