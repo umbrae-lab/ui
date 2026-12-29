@@ -1,0 +1,76 @@
+{
+  "name": "@umbrae-lab/ui-native",
+  "version": "0.1.0",
+  "description": "Umi UI Native · 基于 React Native、Reanimated、Gesture Handler 与 Tailwind CSS v4 (Uniwind) 的移动端组件库。",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/umbrae-lab/ui.git",
+    "directory": "packages/native"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles/native.css",
+    "./provider": "./src/provider/umi-native-provider.tsx",
+    "./theme": "./src/theme/tokens.ts",
+    "./primitives/*": "./src/primitives/*.tsx",
+    "./lib/*": "./src/lib/*.ts",
+    "./components/*": "./src/components/*.tsx"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/index.js",
+      "./styles.css": "./dist/styles/native.css",
+      "./provider": "./dist/provider/umi-native-provider.js",
+      "./theme": "./dist/theme/tokens.js",
+      "./primitives/*": "./dist/primitives/*.js",
+      "./lib/*": "./dist/lib/*.js",
+      "./components/*": "./dist/components/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test tests/*.test.mjs",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.2"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-native": ">=0.76.0",
+    "react-native-gesture-handler": "^2.20.0 || ^3.0.0",
+    "react-native-reanimated": "^3.16.0 || ^4.0.0",
+    "react-native-safe-area-context": "^5.0.0",
+    "react-native-screens": ">=4.0.0",
+    "react-native-svg": "^15.0.0",
+    "react-native-worklets": ">=0.5.0",
+    "tailwindcss": "catalog:",
+    "uniwind": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react-native-screens": {
+      "optional": true
+    },
+    "react-native-worklets": {
+      "optional": true
+    },
+    "uniwind": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}
