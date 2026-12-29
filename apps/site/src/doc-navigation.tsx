@@ -18,7 +18,7 @@ import {
   useSidebar,
 } from '@umbrae-lab/ui/components/sidebar'
 import { catalog, categories } from '@/catalog'
-import { designPages } from '@/design'
+import { designPages, nativeDesignPages } from '@/design'
 import { nativeCatalog, nativeCategories } from '@/native-catalog'
 import { nativePages, pages } from '@/navigation'
 
@@ -26,19 +26,40 @@ type DirectoryItem =
   | (typeof pages)[number]
   | (typeof nativePages)[number]
   | (typeof designPages)[number]
+  | (typeof nativeDesignPages)[number]
   | (typeof catalog)[number]
   | (typeof nativeCatalog)[number]
 
 function PlatformSwitcher({ isNative }: { isNative: boolean }) {
+  const { pathname } = useLocation()
   const navigate = useNavigate()
   const { setOpenMobile } = useSidebar()
 
   const switchPlatform = (target: 'web' | 'native') => {
     setOpenMobile(false)
     if (target === 'native' && !isNative) {
-      navigate('/native/guide')
+      if (pathname === '/theme' || pathname.startsWith('/design/')) {
+        navigate('/native' + pathname)
+      } else if (pathname === '/components') {
+        navigate('/native/components')
+      } else if (pathname.startsWith('/components/')) {
+        const id = pathname.slice('/components/'.length)
+        const match = nativeCatalog.find((item) => item.id === id)
+        navigate(match ? match.url : '/native/components')
+      } else {
+        navigate('/native/guide')
+      }
     } else if (target === 'web' && isNative) {
-      navigate('/guide')
+      const stripped = pathname.slice('/native'.length) || '/guide'
+      if (stripped === '/theme' || stripped.startsWith('/design/') || stripped === '/components') {
+        navigate(stripped)
+      } else if (stripped.startsWith('/components/')) {
+        const id = stripped.slice('/components/'.length)
+        const match = catalog.find((item) => item.id === id)
+        navigate(match ? match.url : '/components')
+      } else {
+        navigate('/guide')
+      }
     }
   }
 
@@ -151,7 +172,7 @@ function DocumentDirectory() {
       </SidebarGroup>
       <SidebarGroup>
         <SidebarGroupLabel>设计规范</SidebarGroupLabel>
-        <DocumentLinks items={designPages} />
+        <DocumentLinks items={isNative ? nativeDesignPages : designPages} />
       </SidebarGroup>
       {activeCategories.map((group) => (
         <SidebarGroup key={group}>

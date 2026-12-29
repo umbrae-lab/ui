@@ -291,6 +291,7 @@ const pageSections: Partial<Record<string, Section[]>> = {
   '/guide': guideSections,
   '/native/guide': nativeGuideSections,
   '/theme': themeSections,
+  '/native/theme': themeSections,
 }
 
 export default function Docs(props: ThemeProps) {
@@ -300,9 +301,11 @@ export default function Docs(props: ThemeProps) {
     if (target) target.scrollIntoView()
     else window.scrollTo(0, 0)
   }, [hash, key])
-  const design = designPages.find((page) => page.url === pathname)
-  const item = catalog.find((entry) => entry.url === pathname)
-  const nativeItem = nativeCatalog.find((entry) => entry.url === pathname)
+  const isNative = pathname.startsWith('/native')
+  const normalizedPathname = isNative ? pathname.slice('/native'.length) || '/' : pathname
+  const design = designPages.find((page) => page.url === normalizedPathname)
+  const item = isNative ? undefined : catalog.find((entry) => entry.url === pathname)
+  const nativeItem = isNative ? nativeCatalog.find((entry) => entry.url === pathname) : undefined
   const sections = design
     ? chapters[design.id].outline
     : item || nativeItem
@@ -311,7 +314,7 @@ export default function Docs(props: ThemeProps) {
   return (
     <DocNavigation sections={sections}>
       {design ? (
-        <DesignArticle key={design.id} page={design} />
+        <DesignArticle key={pathname} page={design} prefix={isNative ? '/native' : ''} />
       ) : pathname === '/components' ? (
         <Overview />
       ) : pathname === '/native/components' ? (
@@ -320,14 +323,17 @@ export default function Docs(props: ThemeProps) {
         <Guide />
       ) : pathname === '/native/guide' ? (
         <NativeGuide />
-      ) : pathname === '/theme' ? (
+      ) : pathname === '/theme' || pathname === '/native/theme' ? (
         <Theme {...props} />
       ) : item ? (
         <Detail key={item.id} item={item} />
       ) : nativeItem ? (
         <NativeDetail key={nativeItem.id} item={nativeItem} />
       ) : (
-        <EmptyState title="找不到该文档" action={<Link to="/components">返回组件总览</Link>} />
+        <EmptyState
+          title="找不到该文档"
+          action={<Link to={isNative ? '/native/components' : '/components'}>返回组件总览</Link>}
+        />
       )}
     </DocNavigation>
   )

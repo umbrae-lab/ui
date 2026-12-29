@@ -43,7 +43,7 @@ export function NativeGuide() {
         <code>@umbrae-lab/ui-native</code> 参考 HeroUI Native 的移动端组件形态与动画/定位体系，基于{' '}
         <code>react-native-reanimated</code>、<code>react-native-gesture-handler</code>、
         <code>react-native-safe-area-context</code> 与 Tailwind CSS v4（Uniwind）构建。
-        <Link to="/design/colors" className="ml-1 text-primary underline">
+        <Link to="/native/design/colors" className="ml-1 text-primary underline">
           查看设计规范
         </Link>
       </p>

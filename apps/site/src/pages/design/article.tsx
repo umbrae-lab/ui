@@ -4,10 +4,16 @@ import { Button } from '@umbrae-lab/ui/components/button'
 import { designPages, type DesignPage } from '@/design'
 import { chapters } from './chapters'
 
-export function DesignArticle({ page }: { page: DesignPage }) {
+export function DesignArticle({ page, prefix = '' }: { page: DesignPage; prefix?: '' | '/native' }) {
   const index = designPages.indexOf(page)
-  const prev = designPages[index - 1] ?? { name: '使用指南', url: '/guide' }
-  const next = designPages[index + 1] ?? { name: '组件总览', url: '/components' }
+  const prevPage = designPages[index - 1]
+  const nextPage = designPages[index + 1]
+  const prev = prevPage
+    ? { name: prevPage.name, url: prefix + prevPage.url }
+    : { name: prefix ? '快速开始' : '使用指南', url: prefix + '/guide' }
+  const next = nextPage
+    ? { name: nextPage.name, url: prefix + nextPage.url }
+    : { name: prefix ? 'Native 组件' : '组件总览', url: prefix + '/components' }
   const { sections } = chapters[page.id]
   return (
     <article className="@container min-w-0 wrap-anywhere">

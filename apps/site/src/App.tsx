@@ -5,7 +5,7 @@ import { SiteFooter } from '@umbrae-lab/ui/components/site-footer'
 import { usePageTitle } from '@umbrae-lab/ui/hooks/use-page-title'
 import { nativePages, pages, repositoryUrl } from './navigation'
 import { catalog } from './catalog'
-import { designPages } from './design'
+import { designPages, nativeDesignPages } from './design'
 import { nativeCatalog } from './native-catalog'
 import { Header } from './header'
 import Home from './pages/home'
@@ -15,10 +15,9 @@ const AdminPreview = lazy(() => import('./pages/admin-preview'))
 const Docs = lazy(() => import('./pages/docs'))
 
 const pageNames = new Map(
-  [...pages, ...nativePages, ...designPages, ...catalog, ...nativeCatalog].map(({ url, name }) => [
-    url,
-    name,
-  ]),
+  [...pages, ...nativePages, ...designPages, ...nativeDesignPages, ...catalog, ...nativeCatalog].map(
+    ({ url, name }) => [url, name],
+  ),
 )
 
 export default function App() {
@@ -57,6 +56,7 @@ export default function App() {
           />
           <Route path="/design" element={<Navigate to={designPages[0].url} replace />} />
           <Route path="/native" element={<Navigate to="/native/guide" replace />} />
+          <Route path="/native/design" element={<Navigate to="/native/design/colors" replace />} />
           <Route path="*" element={<Docs theme={theme} update={setTheme} />} />
         </Routes>
       </Suspense>

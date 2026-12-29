@@ -37,6 +37,11 @@ export const designPages = [
 
 export type DesignPage = (typeof designPages)[number]
 
+export const nativeDesignPages = designPages.map((page) => ({
+  ...page,
+  url: '/native' + page.url,
+}))
+
 export function searchDesign(query: string) {
   const term = query.trim().toLowerCase()
   const matches = designPages.filter((page) =>

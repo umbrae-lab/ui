@@ -12,5 +12,5 @@ export const pages = [
 export const nativePages = [
   { name: '快速开始', url: '/native/guide', Icon: Smartphone },
   { name: 'Native 组件', url: '/native/components', Icon: LayoutGrid },
-  { name: '主题', url: '/theme', Icon: SwatchBook },
+  { name: '主题', url: '/native/theme', Icon: SwatchBook },
 ]
