@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { Button } from '@umbrae-lab/ui/components/button'
 import { Code } from '@/code'
 import { catalog } from '@/catalog'
+import { CopyPageLinkButton } from '@/copy-page-link'
 
 const adminPatterns = [
   ['布局与导航', ['dashboard-layout', 'sidebar'], '页面提供导航、用户菜单和路由。'],
@@ -19,9 +20,12 @@ const adminPatterns = [
 export function Guide() {
   return (
     <article className="grid min-w-0 gap-5 leading-7 text-foreground/85">
-      <h1 id="intro" className="text-3xl font-bold tracking-tight text-foreground">
-        使用指南
-      </h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 id="intro" className="text-3xl font-bold tracking-tight text-foreground">
+          使用指南
+        </h1>
+        <CopyPageLinkButton />
+      </div>
       <p className="text-muted-foreground">在 React 19 项目中引入 Umi UI，配置主题并使用共享组件。</p>
       <p className="mt-3">
         Umi UI 的基础组件采用 shadcn/ui 的 New York 风格，Radix UI

@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { Button } from '@umbrae-lab/ui/components/button'
+import { CopyPageLinkButton } from '@/copy-page-link'
 import { designPages, type DesignPage } from '@/design'
 import { chapters } from './chapters'
 
@@ -17,9 +18,12 @@ export function DesignArticle({ page, prefix = '' }: { page: DesignPage; prefix?
   const { sections } = chapters[page.id]
   return (
     <article className="@container min-w-0 wrap-anywhere">
-      <h1 id="intro" className="text-3xl font-bold tracking-tight">
-        {page.name}
-      </h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 id="intro" className="text-3xl font-bold tracking-tight">
+          {page.name}
+        </h1>
+        <CopyPageLinkButton />
+      </div>
       <p className="mt-4 leading-7 text-muted-foreground">{page.description}</p>
       {sections.map(([id, title, Content]) => (
         <section key={id} className="mt-11 grid min-w-0 grid-cols-1 gap-4 leading-7">

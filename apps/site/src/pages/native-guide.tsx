@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { Button } from '@umbrae-lab/ui/components/button'
 import { Code } from '@/code'
+import { CopyPageLinkButton } from '@/copy-page-link'
 
 const dependencyNotes = [
   [
@@ -33,9 +34,12 @@ const dependencyNotes = [
 export function NativeGuide() {
   return (
     <article className="grid min-w-0 gap-5 leading-7 text-foreground/85">
-      <h1 id="intro" className="text-3xl font-bold tracking-tight text-foreground">
-        React Native 使用指南
-      </h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 id="intro" className="text-3xl font-bold tracking-tight text-foreground">
+          React Native 使用指南
+        </h1>
+        <CopyPageLinkButton />
+      </div>
       <p className="text-muted-foreground">
         在 React Native / Expo 项目中引入 Umi UI Native，沿用与 Web 端一致的冰月青蓝设计语言与语义令牌。
       </p>

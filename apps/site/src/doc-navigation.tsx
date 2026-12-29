@@ -17,6 +17,7 @@ import {
   SidebarTrigger,
   useSidebar,
 } from '@umbrae-lab/ui/components/sidebar'
+import { Tabs, TabsList, TabsTrigger } from '@umbrae-lab/ui/components/tabs'
 import { catalog, categories } from '@/catalog'
 import { designPages, nativeDesignPages } from '@/design'
 import { nativeCatalog, nativeCategories } from '@/native-catalog'
@@ -35,7 +36,7 @@ function PlatformSwitcher({ isNative }: { isNative: boolean }) {
   const navigate = useNavigate()
   const { setOpenMobile } = useSidebar()
 
-  const switchPlatform = (target: 'web' | 'native') => {
+  const switchPlatform = (target: string) => {
     setOpenMobile(false)
     if (target === 'native' && !isNative) {
       if (pathname === '/theme' || pathname.startsWith('/design/')) {
@@ -64,43 +65,28 @@ function PlatformSwitcher({ isNative }: { isNative: boolean }) {
   }
 
   return (
-    <div className="px-3 pt-2 pb-1">
-      <div
-        role="tablist"
-        aria-label="选择平台"
-        className="grid grid-cols-2 gap-1 rounded-xl border border-border/60 bg-muted/70 p-1"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={!isNative}
-          onClick={() => switchPlatform('web')}
-          className={
-            'flex h-8 items-center justify-center gap-1.5 rounded-lg text-xs font-medium transition-all ' +
-            (!isNative
-              ? 'bg-background text-foreground shadow-xs'
-              : 'text-muted-foreground hover:text-foreground')
-          }
+    <div className="shrink-0 px-3 pt-0 pb-1.5">
+      <Tabs value={isNative ? 'native' : 'web'} onValueChange={switchPlatform}>
+        <TabsList
+          aria-label="选择平台"
+          className="grid w-full grid-cols-2 rounded-lg p-0.5"
         >
-          <Globe className="size-3.5" />
-          Web
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={isNative}
-          onClick={() => switchPlatform('native')}
-          className={
-            'flex h-8 items-center justify-center gap-1.5 rounded-lg text-xs font-medium transition-all ' +
-            (isNative
-              ? 'bg-background text-foreground shadow-xs'
-              : 'text-muted-foreground hover:text-foreground')
-          }
-        >
-          <Smartphone className="size-3.5" />
-          Native
-        </button>
-      </div>
+          <TabsTrigger
+            value="web"
+            className="h-7 min-h-0 gap-1.5 rounded-md px-2 py-0 text-xs [&_svg:not([class*='size-'])]:size-3.5"
+          >
+            <Globe />
+            Web
+          </TabsTrigger>
+          <TabsTrigger
+            value="native"
+            className="h-7 min-h-0 gap-1.5 rounded-md px-2 py-0 text-xs [&_svg:not([class*='size-'])]:size-3.5"
+          >
+            <Smartphone />
+            Native
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
     </div>
   )
 }
@@ -140,10 +126,9 @@ function DocumentLinks({ items }: { items: readonly DirectoryItem[] }) {
   )
 }
 
-function DocumentDirectory() {
+function DocumentDirectory({ isNative }: { isNative: boolean }) {
   const { pathname } = useLocation()
   const { open } = useSidebar()
-  const isNative = pathname.startsWith('/native')
   const content = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const list = content.current
@@ -164,10 +149,9 @@ function DocumentDirectory() {
   const activeCatalog = isNative ? nativeCatalog : catalog
 
   return (
-    <SidebarContent ref={content} className="doc-directory gap-2 overscroll-y-none pb-6">
-      <PlatformSwitcher isNative={isNative} />
-      <SidebarGroup>
-        <SidebarGroupLabel>开始使用</SidebarGroupLabel>
+    <SidebarContent ref={content} className="doc-directory gap-2 overscroll-y-none pt-0 pb-6">
+      <SidebarGroup className="pt-0.5">
+        <SidebarGroupLabel className="h-7">开始使用</SidebarGroupLabel>
         <DocumentLinks items={isNative ? nativePages : pages} />
       </SidebarGroup>
       <SidebarGroup>
@@ -204,16 +188,20 @@ function DocumentHeader() {
 }
 
 export function DocNavigation({ children, sections }: { children: ReactNode; sections?: Section[] }) {
+  const { pathname } = useLocation()
+  const isNative = pathname.startsWith('/native')
+
   return (
-    <SidebarProvider className="flex-col pt-(--doc-header-height) [--doc-header-height:4rem] md:[--doc-header-height:4.5rem]">
+    <SidebarProvider className="flex-col pt-(--doc-header-height) [--doc-header-height:3.5rem] md:[--doc-header-height:3.75rem]">
       <DocumentHeader />
       <div className="flex min-w-0 flex-1">
         <Sidebar collapsible="offcanvas" className="top-(--doc-header-height) h-auto border-border/60">
           <nav aria-label="文档目录" className="flex min-h-0 flex-1 flex-col">
-            <SidebarHeader className="h-16 shrink-0 justify-center px-5 md:hidden">
+            <SidebarHeader className="h-14 shrink-0 justify-center px-4 pb-1 md:hidden">
               <Brand />
             </SidebarHeader>
-            <DocumentDirectory />
+            <PlatformSwitcher isNative={isNative} />
+            <DocumentDirectory isNative={isNative} />
           </nav>
         </Sidebar>
         <SidebarInset className="min-w-0">

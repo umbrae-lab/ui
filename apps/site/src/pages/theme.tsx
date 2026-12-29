@@ -9,6 +9,7 @@ import { Label } from '@umbrae-lab/ui/components/label'
 import { Switch } from '@umbrae-lab/ui/components/switch'
 import { BrandScale } from './design/colors'
 import { Code } from '@/code'
+import { CopyPageLinkButton } from '@/copy-page-link'
 import { defaults, hues, themeCss, type ThemeProps } from '@/theme'
 
 const tokens = [
@@ -36,9 +37,12 @@ export function Theme({ theme, update }: ThemeProps) {
   const css = themeCss(theme)
   return (
     <article className="@container grid min-w-0 gap-6">
-      <h1 id="intro" className="text-3xl font-bold">
-        主题
-      </h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 id="intro" className="text-3xl font-bold">
+          主题
+        </h1>
+        <CopyPageLinkButton />
+      </div>
       <p className="text-muted-foreground">调整主色和基础圆角，在本站各页面查看效果。刷新页面恢复组件库默认值。</p>
       <div className="grid gap-6 rounded-2xl border p-5 @min-[36rem]:grid-cols-2 @min-[36rem]:p-7">
         <div className="grid content-center gap-5">

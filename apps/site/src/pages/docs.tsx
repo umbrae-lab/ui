@@ -1,11 +1,11 @@
 import { useLayoutEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
-import { Badge } from '@umbrae-lab/ui/components/badge'
 import { Button } from '@umbrae-lab/ui/components/button'
 import { EmptyState } from '@umbrae-lab/ui/components/page-state'
 import { SearchInput } from '@umbrae-lab/ui/components/search-input'
 import { catalog, categories, matches } from '@/catalog'
+import { CopyPageLinkButton } from '@/copy-page-link'
 import { designPages } from '@/design'
 import { DocNavigation } from '@/doc-navigation'
 import { matchesNative, nativeCatalog, nativeCategories } from '@/native-catalog'
@@ -67,9 +67,11 @@ function Overview() {
               to={item.url}
               className="group flex items-center gap-2.5 border-b border-separator px-5 py-4 text-sm hover:bg-primary-soft-hover"
             >
-              <item.Icon className="size-4 text-primary" />
-              <h2 className="font-semibold">{item.name}</h2>
-              <span className="truncate text-xs text-muted-foreground">{item.title}</span>
+              <item.Icon className="size-4 shrink-0 text-primary" />
+              <div className="flex min-w-0 items-baseline gap-2">
+                <h2 className="shrink-0 font-semibold">{item.name}</h2>
+                <span className="truncate text-xs text-muted-foreground">{item.title}</span>
+              </div>
               <ArrowUpRight className="ml-auto size-4 shrink-0 text-muted-foreground group-hover:text-primary" />
             </Link>
             <div className="flex min-h-56 flex-1 items-center justify-center bg-muted/20 p-5 text-sm">
@@ -107,13 +109,10 @@ function NativeOverview() {
   return (
     <div className="@container">
       <div className="flex flex-wrap items-center justify-between gap-5">
-        <div className="flex items-center gap-3">
-          <h1 className="text-3xl font-bold">
-            Native 组件{' '}
-            <span className="text-lg font-medium text-muted-foreground">{filtered.length}</span>
-          </h1>
-          <Badge variant="soft">React Native</Badge>
-        </div>
+        <h1 className="text-3xl font-bold">
+          Native 组件{' '}
+          <span className="text-lg font-medium text-muted-foreground">{filtered.length}</span>
+        </h1>
         <div className="w-full sm:w-72">
           <SearchInput
             aria-label="搜索 Native 组件"
@@ -147,9 +146,11 @@ function NativeOverview() {
               to={item.url}
               className="group flex items-center gap-2.5 border-b border-separator px-5 py-4 text-sm hover:bg-primary-soft-hover"
             >
-              <item.Icon className="size-4 text-primary" />
-              <h2 className="font-semibold">{item.name}</h2>
-              <span className="truncate text-xs text-muted-foreground">{item.title}</span>
+              <item.Icon className="size-4 shrink-0 text-primary" />
+              <div className="flex min-w-0 items-baseline gap-2">
+                <h2 className="shrink-0 font-semibold">{item.name}</h2>
+                <span className="truncate text-xs text-muted-foreground">{item.title}</span>
+              </div>
               <ArrowUpRight className="ml-auto size-4 shrink-0 text-muted-foreground group-hover:text-primary" />
             </Link>
             <div className="flex min-h-56 flex-1 items-center justify-center bg-muted/20">
@@ -184,10 +185,13 @@ function Detail({ item }: { item: Item }) {
   const next = catalog[index + 1]
   return (
     <article className="min-w-0">
-      <h1 id="intro" className="flex flex-wrap items-center gap-x-3 text-3xl font-bold tracking-tight">
-        {item.name}
-        <span className="text-lg font-medium text-muted-foreground">{item.title}</span>
-      </h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 id="intro" className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-3xl font-bold tracking-tight">
+          <span>{item.name}</span>
+          <span className="text-lg font-medium text-muted-foreground">{item.title}</span>
+        </h1>
+        <CopyPageLinkButton />
+      </div>
       <p className="mt-3 text-muted-foreground">{item.description}</p>
       <div id="example" className="mt-8">
         <ComponentExample id={item.id} />
@@ -224,12 +228,12 @@ function NativeDetail({ item }: { item: NativeItem }) {
   const next = nativeCatalog[index + 1]
   return (
     <article className="min-w-0">
-      <div className="flex flex-wrap items-center gap-3">
-        <h1 id="intro" className="flex flex-wrap items-center gap-x-3 text-3xl font-bold tracking-tight">
-          {item.name}
+      <div className="flex items-center justify-between gap-4">
+        <h1 id="intro" className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-3xl font-bold tracking-tight">
+          <span>{item.name}</span>
           <span className="text-lg font-medium text-muted-foreground">{item.title}</span>
         </h1>
-        <Badge variant="soft">Native</Badge>
+        <CopyPageLinkButton />
       </div>
       <p className="mt-3 text-muted-foreground">{item.description}</p>
       <div id="example" className="mt-8">
