@@ -18,7 +18,7 @@ export function DesignArticle({ page, prefix = '' }: { page: DesignPage; prefix?
   const { sections } = chapters[page.id]
   return (
     <article className="@container min-w-0 wrap-anywhere">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex items-center gap-2">
         <h1 id="intro" className="text-3xl font-bold tracking-tight">
           {page.name}
         </h1>

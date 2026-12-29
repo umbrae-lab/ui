@@ -49,7 +49,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'button',
       '按钮',
       MousePointerClick,
-      '具备 Reanimated 弹簧按压反馈的移动端按钮，支持多种语义变体与加载态。',
+      '具备 Reanimated 弹簧按压反馈的移动端按钮，支持多种语义变体与加载态',
       {
         variant: 'default、soft、secondary、outline、ghost、destructive、destructive-soft、link',
         size: 'sm、default、lg、icon、icon-sm、icon-lg',
@@ -62,7 +62,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'close-button',
       '关闭按钮',
       X,
-      '用于对话框、底部抽屉与通知卡片的圆形关闭按钮。',
+      '用于对话框、底部抽屉与通知卡片的圆形关闭按钮',
       {
         variant: 'ghost、secondary 或 outline，默认 ghost。',
         size: 'sm、default 或 lg。',
@@ -73,7 +73,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'link-button',
       '链接按钮',
       Link2,
-      '带按压缩放反馈的文字链接，传入 href 时自动调用 Linking.openURL。',
+      '带按压缩放反馈的文字链接，传入 href 时自动调用 Linking.openURL',
       {
         href: '可选外部链接地址，点击后通过系统浏览器打开。',
         external: '显示外链箭头图标。',
@@ -85,7 +85,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'badge',
       '徽标与标签',
       BadgeCheck,
-      '对齐 Umi UI Badge 与 HeroUI Native Chip，支持语义状态色、前后插槽与关闭按钮。',
+      '对齐 Umi UI Badge 与 HeroUI Native Chip，支持语义状态色、前后插槽与关闭按钮',
       {
         variant: 'default、soft、secondary、outline、success、warning、destructive',
         size: 'sm、default 或 lg。',
@@ -97,7 +97,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'avatar',
       '头像',
       CircleUser,
-      '支持图片加载失败自动回退首字；UserAvatar 简化常见头像展示。',
+      '支持图片加载失败自动回退首字；UserAvatar 简化常见头像展示',
       {
         size: 'xs、sm、default、lg 或 xl。',
         radius: 'full、lg 或 md。',
@@ -109,7 +109,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'separator',
       '分隔线',
       Minus,
-      '在列表项与区块之间提供细微的视觉分隔。',
+      '在列表项与区块之间提供细微的视觉分隔',
       {
         orientation: 'horizontal 或 vertical，默认 horizontal。',
         thickness: '线条粗细（像素），默认 1。',
@@ -119,7 +119,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'text',
       '排版文本',
       Type,
-      '统一的 React Native 文本排版变体，保持与 Umi UI 一致的字阶与行高。',
+      '统一的 React Native 文本排版变体，保持与 Umi UI 一致的字阶与行高',
       {
         variant: 'h1、h2、h3、h4、body、lead、muted、caption、code',
         numberOfLines: '限制最大显示行数，超出省略。',
@@ -131,7 +131,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'input',
       '输入框',
       TextCursorInput,
-      '单行文本输入，聚焦时切换冰月青蓝高亮描边，支持前后插槽。',
+      '单行文本输入，聚焦时切换冰月青蓝高亮描边，支持前后插槽',
       {
         variant: 'default（描边白底）或 secondary（柔和填充底）。',
         size: 'sm、default 或 lg。',
@@ -143,7 +143,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'text-area',
       '多行文本',
       TextSelect,
-      '多行文本输入控件，支持最小行数、错误态与可选字数统计。',
+      '多行文本输入控件，支持最小行数、错误态与可选字数统计',
       {
         rows: '默认可见行数，默认 4。',
         maxLength: '允许输入的最大字符数。',
@@ -155,7 +155,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'label',
       '标签',
       CaseSensitive,
-      '表单控件名称标签，支持必填星号、错误态与禁用态样式。',
+      '表单控件名称标签，支持必填星号、错误态与禁用态样式',
       {
         required: '显示必填标记 *。',
         invalid: '使用错误语义色高亮标签。',
@@ -166,7 +166,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'field',
       '表单字段',
       FormInput,
-      '组合 Label、InputGroup、Description 与 FieldError，对齐 HeroUI Native TextField。',
+      '组合 Label、InputGroup、Description 与 FieldError，对齐 HeroUI Native TextField',
       {
         label: '快捷传入字段标题，也可使用子组件自由组合。',
         description: '字段下方的辅助说明。',
@@ -178,7 +178,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'search-field',
       '搜索框',
       Search,
-      '带搜索图标与一键清空按钮的移动端搜索输入控件。',
+      '带搜索图标与一键清空按钮的移动端搜索输入控件',
       {
         value: '受控搜索关键词。',
         onChangeText: '输入变化回调。',
@@ -190,7 +190,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'input-otp',
       '验证码输入',
       RectangleEllipsis,
-      '隐藏 TextInput 驱动的分格验证码输入，支持 Reanimated 闪烁光标与整段粘贴。',
+      '隐藏 TextInput 驱动的分格验证码输入，支持 Reanimated 闪烁光标与整段粘贴',
       {
         maxLength: '验证码位数，默认 6。',
         value: '受控验证码字符串。',
@@ -202,7 +202,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'checkbox',
       '复选框',
       CheckSquare,
-      '带 Reanimated 弹簧缩放动效的勾选框，支持选中与半选状态。',
+      '带 Reanimated 弹簧缩放动效的勾选框，支持选中与半选状态',
       {
         checked: 'true、false 或 indeterminate。',
         defaultChecked: '非受控初始状态。',
@@ -214,7 +214,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'switch',
       '开关',
       ToggleRight,
-      '基于 Reanimated 弹簧位移与轨道颜色插值的即时开关。',
+      '基于 Reanimated 弹簧位移与轨道颜色插值的即时开关',
       {
         checked: '受控布尔值。',
         defaultChecked: '非受控初始值。',
@@ -226,7 +226,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'radio-group',
       '单选组',
       CircleDot,
-      '互斥单选项列表，选中内圆带弹簧缩放动效，支持纵向与横向排布。',
+      '互斥单选项列表，选中内圆带弹簧缩放动效，支持纵向与横向排布',
       {
         value: '当前选中项的值。',
         onValueChange: '切换选中项回调。',
@@ -238,7 +238,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'control-field',
       '控件行',
       List,
-      '移动端设置页常用的整行容器，左侧标题与说明，右侧放置 Switch / Checkbox / Radio。',
+      '移动端设置页常用的整行容器，左侧标题与说明，右侧放置 Switch / Checkbox / Radio',
       {
         control: '右侧表单控件节点。',
         onPress: '点击整行时触发，适合联动切换右侧开关。',
@@ -249,7 +249,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'slider',
       '滑块',
       SlidersHorizontal,
-      '基于 Gesture Handler 拖动手势与 Reanimated 驱动的连续数值滑块。',
+      '基于 Gesture Handler 拖动手势与 Reanimated 驱动的连续数值滑块',
       {
         value: '受控数值。',
         'min / max / step': '最小值、最大值与步长，默认 0 / 100 / 1。',
@@ -261,7 +261,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'select',
       '选择器',
       SquareChevronDown,
-      '支持 Popover 自动避障定位或 BottomSheet 底部抽屉两种展开形态。',
+      '支持 Popover 自动避障定位或 BottomSheet 底部抽屉两种展开形态',
       {
         value: '受控选中值。',
         onValueChange: '选择新项时的回调。',
@@ -275,7 +275,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'surface',
       '表面容器',
       Layers,
-      '用于构建清晰层次感的语义表面容器，与 Umi UI 卡片和底色令牌一一对应。',
+      '用于构建清晰层次感的语义表面容器，与 Umi UI 卡片和底色令牌一一对应',
       {
         variant: 'default、secondary、tertiary 或 transparent。',
         bordered: '是否显示边框。',
@@ -287,7 +287,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'card',
       '卡片',
       CreditCard,
-      '将标题、说明、内容与底部操作组织在圆角表面内。',
+      '将标题、说明、内容与底部操作组织在圆角表面内',
       {
         variant: 'default、secondary、outline 或 elevated。',
         children: '组合 CardHeader、CardTitle、CardDescription、CardBody 与 CardFooter。',
@@ -297,7 +297,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'list-group',
       '分组列表',
       List,
-      '移动端设置项与详情项的分组容器，内置分隔线、按压高光与右侧箭头。',
+      '移动端设置项与详情项的分组容器，内置分隔线、按压高光与右侧箭头',
       {
         showDividers: '是否在相邻列表项间绘制分隔线，默认 true。',
         'ListGroupItem.showChevron': '右侧显示进入箭头图标。',
@@ -308,7 +308,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'accordion',
       '手风琴',
       ListTree,
-      '分段折叠展示信息，展开箭头使用 Reanimated 弹簧旋转 180°。',
+      '分段折叠展示信息，展开箭头使用 Reanimated 弹簧旋转 180°',
       {
         type: 'single（单选展开）或 multiple（多项展开）。',
         collapsible: '单选模式下是否允许全部收起，默认 true。',
@@ -319,7 +319,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'tabs',
       '选项卡',
       Columns2,
-      '通过 onLayout 测量标签位置，配合 Reanimated 弹簧滑动指示器平滑切换视图。',
+      '通过 onLayout 测量标签位置，配合 Reanimated 弹簧滑动指示器平滑切换视图',
       {
         variant: 'primary（胶囊填充）或 secondary（底部指示线）。',
         value: '受控当前标签值。',
@@ -331,7 +331,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'tag-group',
       '标签组',
       Tags,
-      '支持单选、多选与可移除标签的移动端标签集合，适合游戏分类与筛选。',
+      '支持单选、多选与可移除标签的移动端标签集合，适合游戏分类与筛选',
       {
         selectionMode: 'none、single 或 multiple。',
         selectedKeys: '受控选中键数组。',
@@ -343,7 +343,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'scroll-shadow',
       '滚动阴影',
       ScrollText,
-      '监听滚动偏移与内容尺寸，在可滚动边缘自动显示渐隐遮罩提示。',
+      '监听滚动偏移与内容尺寸，在可滚动边缘自动显示渐隐遮罩提示',
       {
         orientation: 'vertical 或 horizontal，默认 vertical。',
         hideScrollBar: '是否隐藏原生滚动条，默认 true。',
@@ -356,7 +356,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'pressable-feedback',
       '按压反馈',
       Sparkles,
-      '驱动按钮、列表与卡片交互的 Reanimated 弹簧缩放与高光遮罩原语。',
+      '驱动按钮、列表与卡片交互的 Reanimated 弹簧缩放与高光遮罩原语',
       {
         feedback: 'scale、highlight、scale-highlight 或 none。',
         scaleTo: '按下时的目标缩放比例，默认 0.97。',
@@ -368,7 +368,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'alert',
       '提示框',
       CircleAlert,
-      '页面内嵌的状态通知横幅，自动匹配语义色与图标。',
+      '页面内嵌的状态通知横幅，自动匹配语义色与图标',
       {
         variant: 'default、info、success、warning 或 destructive。',
         icon: '自定义左侧图标，传 null 隐藏默认图标。',
@@ -379,7 +379,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'spinner',
       '加载指示器',
       Loader,
-      '基于 Reanimated 驱动的连续旋转 SVG 加载环。',
+      '基于 Reanimated 驱动的连续旋转 SVG 加载环',
       {
         size: 'sm、default、lg 或像素数值。',
         color: 'primary、foreground、muted、destructive、success、warning 或自定义色值。',
@@ -390,7 +390,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'skeleton',
       '骨架屏',
       Loader,
-      '数据加载期间保持布局稳定，支持 Reanimated 脉冲 / 扫光与 SkeletonGroup 批量切换。',
+      '数据加载期间保持布局稳定，支持 Reanimated 脉冲 / 扫光与 SkeletonGroup 批量切换',
       {
         isLoading: '为 false 时直接渲染 children。',
         animation: 'pulse、shimmer 或 none。',
@@ -401,7 +401,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'dialog',
       '对话框',
       AppWindow,
-      '通过 Portal 挂载的居中模态窗口，支持 Reanimated 缩放淡入与返回键关闭。',
+      '通过 Portal 挂载的居中模态窗口，支持 Reanimated 缩放淡入与返回键关闭',
       {
         open: '受控显示状态。',
         onOpenChange: '打开或关闭时触发。',
@@ -413,7 +413,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'bottom-sheet',
       '底部抽屉',
       PanelBottom,
-      '从屏幕底部弹簧滑入的移动抽屉，支持 Gesture Handler 下拉手势关闭与安全区适配。',
+      '从屏幕底部弹簧滑入的移动抽屉，支持 Gesture Handler 下拉手势关闭与安全区适配',
       {
         open: '受控显示状态。',
         onOpenChange: '状态变更回调。',
@@ -425,7 +425,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'popover',
       '浮动面板',
       PanelsTopLeft,
-      '通过 measureInWindow 与 useRelativePosition 自动避障定位的轻量浮层。',
+      '通过 measureInWindow 与 useRelativePosition 自动避障定位的轻量浮层',
       {
         'PopoverContent.placement': 'top、bottom、left 或 right，默认 bottom。',
         'PopoverContent.align': 'start、center 或 end，默认 center。',
@@ -437,7 +437,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'menu',
       '上下文菜单',
       Menu,
-      '基于 Portal 与相对定位的弹出操作菜单，支持分组标题、选中态与危险操作项。',
+      '基于 Portal 与相对定位的弹出操作菜单，支持分组标题、选中态与危险操作项',
       {
         'MenuContent.placement': 'top、bottom、left 或 right。',
         'MenuContent.align': 'start、center 或 end。',
@@ -449,7 +449,7 @@ const nativeGroups: Record<string, NativeEntry[]> = {
       'toast',
       '消息通知',
       BellRing,
-      '对齐 Web 端的堆叠卡片与图标环形倒计时通知，支持点击展开暂停、左右滑动关闭与 promise 异步状态流转。',
+      '对齐 Web 端的堆叠卡片与图标环形倒计时通知，支持点击展开暂停、左右滑动关闭与 promise 异步状态流转',
       {
         placement: 'top 或 bottom，默认 bottom。',
         isExpanded: '是否始终展开堆叠，默认 false；折叠态点击卡片可展开并暂停倒计时。',

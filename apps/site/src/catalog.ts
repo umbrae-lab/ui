@@ -63,7 +63,7 @@ const groups: Record<string, Entry[]> = {
       'button',
       '按钮',
       MousePointerClick,
-      '触发操作或将链接呈现为按钮。',
+      '触发操作或将链接呈现为按钮',
       {
         variant: 'default、secondary、outline、ghost、link、destructive',
         size: 'default、sm、lg、icon、icon-sm、icon-lg',
@@ -75,7 +75,7 @@ const groups: Record<string, Entry[]> = {
       'badge',
       '徽标',
       BadgeCheck,
-      '以短标签标注类别或状态。',
+      '以短标签标注类别或状态',
       {
         variant: 'default、soft、secondary、outline、success、warning、destructive',
         asChild: '将样式应用到子元素，例如链接。',
@@ -85,7 +85,7 @@ const groups: Record<string, Entry[]> = {
       'avatar',
       '头像',
       CircleUser,
-      '获取账号资料时使用 AvatarSkeleton。UserAvatar 在头像图片缺失或加载失败时显示姓名首字。',
+      '获取账号资料时使用 AvatarSkeleton。UserAvatar 在头像图片缺失或加载失败时显示姓名首字',
       {
         name: 'UserAvatar 必填。图片缺失时显示姓名首字。',
         src: '头像地址。',
@@ -96,7 +96,7 @@ const groups: Record<string, Entry[]> = {
       'separator',
       '分隔线',
       Minus,
-      '在内容区域之间添加分隔线。',
+      '在内容区域之间添加分隔线',
       {
         orientation: 'horizontal 或 vertical。垂直分隔线需要容器高度。',
         decorative: '默认为 true，仅作装饰。',
@@ -106,7 +106,7 @@ const groups: Record<string, Entry[]> = {
       'copy-button',
       '复制按钮',
       Copy,
-      '复制文本并短暂显示成功标记。剪贴板需要 HTTPS 或 localhost 环境。',
+      '复制文本并短暂显示成功标记。剪贴板需要 HTTPS 或 localhost 环境',
       {
         value: '复制到剪贴板的文本。',
         label: '悬浮提示和辅助技术使用的名称。',
@@ -117,7 +117,7 @@ const groups: Record<string, Entry[]> = {
       'kbd',
       '快捷键',
       Keyboard,
-      '使用 Kbd 标注按键，用 KbdGroup 展示组合键。',
+      '使用 Kbd 标注按键，用 KbdGroup 展示组合键',
       {
         children: '按键名称、符号或图标。快捷键事件由应用处理。',
       },
@@ -128,7 +128,7 @@ const groups: Record<string, Entry[]> = {
       'input',
       '输入框',
       TextCursorInput,
-      '接收单行文本，支持原生输入框属性。',
+      '接收单行文本，支持原生输入框属性',
       {
         type: '原生输入类型，例如 email。',
         'aria-invalid': '设为 true 显示错误边框。',
@@ -139,7 +139,7 @@ const groups: Record<string, Entry[]> = {
       'textarea',
       '多行文本',
       TextSelect,
-      '输入多行内容，支持原生 textarea 属性。',
+      '输入多行内容，支持原生 textarea 属性',
       {
         rows: '初始行数。',
         maxLength: '允许输入的最大长度。',
@@ -150,7 +150,7 @@ const groups: Record<string, Entry[]> = {
       'field',
       '表单字段',
       FormInput,
-      '在输入控件上方放置标签与辅助操作，在下方展示错误信息。',
+      '在输入控件上方放置标签与辅助操作，在下方展示错误信息',
       {
         id: '与子控件的 id 保持一致。',
         label: '字段名称。',
@@ -162,7 +162,7 @@ const groups: Record<string, Entry[]> = {
       'turnstile',
       '人机验证',
       BadgeCheck,
-      '使用 Cloudflare Turnstile 验证表单操作。服务端须校验令牌、操作和来源域名。',
+      '使用 Cloudflare Turnstile 验证表单操作。服务端须校验令牌、操作和来源域名',
       {
         siteKey: '公开的站点密钥。示例使用 Cloudflare 测试密钥。',
         action: '操作名称，须与服务端要求一致。',
@@ -175,7 +175,7 @@ const groups: Record<string, Entry[]> = {
       'password-input',
       '密码输入框',
       Eye,
-      '允许用户切换密码的显示方式。',
+      '允许用户切换密码的显示方式',
       {
         autoComplete: '登录使用 current-password，注册使用 new-password。',
         disabled: '同步禁用输入框与显隐按钮。',
@@ -185,7 +185,7 @@ const groups: Record<string, Entry[]> = {
       'search-input',
       '搜索框',
       Search,
-      '受控搜索框，清空后焦点返回输入区域。',
+      '受控搜索框，清空后焦点返回输入区域',
       {
         value: '当前搜索词。',
         onChange: '接收输入事件并更新搜索词。',
@@ -197,7 +197,7 @@ const groups: Record<string, Entry[]> = {
       'input-otp',
       '验证码输入框',
       RectangleEllipsis,
-      '每格显示一位验证码，支持键盘编辑和整段粘贴。使用 InputOTPSeparator 分隔多组数字。',
+      '每格显示一位验证码，支持键盘编辑和整段粘贴。使用 InputOTPSeparator 分隔多组数字',
       {
         maxLength: '验证码长度，应与 InputOTPSlot 的总数相同。每格的 index 从 0 开始。',
         variant: 'primary 使用轻阴影，secondary 使用柔和底色，省略阴影。',
@@ -212,7 +212,7 @@ const groups: Record<string, Entry[]> = {
       'file-picker',
       '文件选择器',
       FileInput,
-      '选择单个本地文件。示例仅展示文件名。',
+      '选择单个本地文件。示例仅展示文件名',
       {
         file: '当前选择的 File。',
         onFileChange: '接收 File 或 undefined。',
@@ -224,7 +224,7 @@ const groups: Record<string, Entry[]> = {
       'select',
       '选择器',
       SquareChevronDown,
-      '从列表中选择一项。菜单优先向下展开，空间不足时自动调整方向。长列表可在菜单内滚动。',
+      '从列表中选择一项。菜单优先向下展开，空间不足时自动调整方向。长列表可在菜单内滚动',
       {
         defaultValue: '初始选中值。',
         value: '受控模式下的选中值。',
@@ -240,7 +240,7 @@ const groups: Record<string, Entry[]> = {
       'checkbox',
       '复选框',
       CheckSquare,
-      '勾号表示选中，横线表示部分选中。按空格键切换选中状态。',
+      '勾号表示选中，横线表示部分选中。按空格键切换选中状态',
       {
         checked: '布尔值或 indeterminate。',
         defaultChecked: '初始状态。',
@@ -251,7 +251,7 @@ const groups: Record<string, Entry[]> = {
       'switch',
       '开关',
       ToggleRight,
-      '切换立即生效的设置。',
+      '切换立即生效的设置',
       {
         size: 'default 或 sm。',
         checked: '受控的布尔值。',
@@ -263,7 +263,7 @@ const groups: Record<string, Entry[]> = {
       'radio-group',
       '单选组',
       CircleDot,
-      '从一组选项中选择一项，支持方向键切换。',
+      '从一组选项中选择一项，支持方向键切换',
       {
         value: '选中的字符串值。',
         onValueChange: '接收选中的值。',
@@ -274,7 +274,7 @@ const groups: Record<string, Entry[]> = {
       'number-input',
       '数字输入框',
       Hash,
-      '输入数值，或使用右侧按钮和上下方向键按步长调整。按回车键或移开焦点时，超出范围的数值会调整到最近的边界。',
+      '输入数值，或使用右侧按钮和上下方向键按步长调整。按回车键或移开焦点时，超出范围的数值会调整到最近的边界',
       {
         value: '数字或 undefined。',
         onValueChange: '清空时返回 undefined。',
@@ -288,7 +288,7 @@ const groups: Record<string, Entry[]> = {
       'combobox',
       '可搜索选择器',
       ChevronsUpDown,
-      '用于查找租户或用户。输入关键词筛选，按方向键移动，回车选择。',
+      '用于查找租户或用户。输入关键词筛选，按方向键移动，回车选择',
       {
         options: '包含 value、label 和可选 disabled 的列表。',
         value: '受控值，支持数字和字符串。',
@@ -301,7 +301,7 @@ const groups: Record<string, Entry[]> = {
       'tag-input',
       '标签输入框',
       Tags,
-      '录入多个标签，可粘贴整组内容。按回车、逗号或空格确认，重复标签自动合并。',
+      '录入多个标签，可粘贴整组内容。按回车、逗号或空格确认，重复标签自动合并',
       {
         value: '字符串数组。',
         onValueChange: '接收更新后的标签数组。',
@@ -312,7 +312,7 @@ const groups: Record<string, Entry[]> = {
       'dropzone',
       '拖放文件',
       CloudUpload,
-      '拖入或选择一个本地文件，支持校验和移除。上传与服务端校验由业务页面负责。',
+      '拖入或选择一个本地文件，支持校验和移除。上传与服务端校验由业务页面负责',
       {
         file: '当前文件。',
         onFileChange: '接收 File 或 undefined。',
@@ -326,7 +326,7 @@ const groups: Record<string, Entry[]> = {
       'brand-logo',
       '站点标识',
       AppWindow,
-      '将图标和站点名称组合在一起。侧栏折叠时只显示图标。',
+      '将图标和站点名称组合在一起。侧栏折叠时只显示图标',
       {
         name: '站点名称，同时用作图标的无障碍名称。',
         mark: '图标，支持图片或 SVG 元素。',
@@ -338,7 +338,7 @@ const groups: Record<string, Entry[]> = {
       'site-footer',
       '站点页脚',
       PanelBottom,
-      '左侧显示当前年份与版权归属，右侧可添加邮件和 GitHub 链接。悬停或使用键盘将焦点移至图标时显示提示。',
+      '左侧显示当前年份与版权归属，右侧可添加邮件和 GitHub 链接。悬停或使用键盘将焦点移至图标时显示提示',
       {
         className: '按页面布局设置宽度、间距和分隔线。',
         owner: '版权归属名称。',
@@ -351,7 +351,7 @@ const groups: Record<string, Entry[]> = {
       'dashboard-layout',
       '工作区布局',
       LayoutDashboard,
-      '组合可折叠侧栏、顶栏和独立滚动的内容区。小屏导航使用抽屉。',
+      '组合可折叠侧栏、顶栏和独立滚动的内容区。小屏导航使用抽屉',
       {
         brand: '导航顶部的品牌区域。',
         navigation: '使用 SidebarGroup 与 SidebarMenu 组合导航。',
@@ -364,7 +364,7 @@ const groups: Record<string, Entry[]> = {
       'table',
       '基础表格',
       Table2,
-      '用语义化表头、表体和单元格展示记录。宽表可在容器内横向滚动。',
+      '用语义化表头、表体和单元格展示记录。宽表可在容器内横向滚动',
       {
         children: '组合 TableHeader、TableBody、TableRow、TableHead 和 TableCell。',
         containerClassName: '滚动容器样式。',
@@ -374,7 +374,7 @@ const groups: Record<string, Entry[]> = {
       'data-table',
       '数据表格',
       TableProperties,
-      '按列配置渲染记录，支持排序、分页、固定表头与展开行。点击表头可在升序、降序和原始顺序间切换。',
+      '按列配置渲染记录，支持排序、分页、固定表头与展开行。点击表头可在升序、降序和原始顺序间切换',
       {
         rows: '当前数据集。',
         rowKey: '返回唯一且持久的行标识。',
@@ -393,7 +393,7 @@ const groups: Record<string, Entry[]> = {
       'table-panel',
       '列表面板',
       ListFilter,
-      '在表格上方组合标题、总数、搜索框与操作。筛选条件由应用保存。',
+      '在表格上方组合标题、总数、搜索框与操作。筛选条件由应用保存',
       {
         title: '列表标题。',
         count: '记录总数。',
@@ -406,7 +406,7 @@ const groups: Record<string, Entry[]> = {
       'pagination',
       '分页',
       ChevronsLeftRight,
-      '页数较多时保留首尾页和当前页附近的页码，用省略号标记间隔。可切换摘要、简化模式与尺寸。',
+      '页数较多时保留首尾页和当前页附近的页码，用省略号标记间隔。可切换摘要、简化模式与尺寸',
       {
         page: '页码从 1 开始。',
         pageSize: '每页条数。',
@@ -423,7 +423,7 @@ const groups: Record<string, Entry[]> = {
       'scroll-area',
       '滚动区域',
       ArrowUpDown,
-      '在限定尺寸内滚动内容。滑块悬浮于内容边缘，列表长度变化时可用宽度保持一致。',
+      '在限定尺寸内滚动内容。滑块悬浮于内容边缘，列表长度变化时可用宽度保持一致',
       {
         className: '设置外层尺寸，例如 max-h-64 或 h-full。弹性布局中可使用 flex-1。',
         orientation: 'vertical 为纵向，horizontal 为横向，both 为双向。默认纵向。',
@@ -437,7 +437,7 @@ const groups: Record<string, Entry[]> = {
       'scroll-shadow',
       '滚动阴影',
       ScrollText,
-      '内容超出可见高度时，上下边缘的渐变会提示滚动方向。点击“查看更多”可展开全部内容。',
+      '内容超出可见高度时，上下边缘的渐变会提示滚动方向。点击“查看更多”可展开全部内容',
       {
         maxHeight: '收起时的最大高度，默认为 192 像素。',
         expandable: '启用展开按钮。内容完整显示时自动隐藏按钮。',
@@ -448,7 +448,7 @@ const groups: Record<string, Entry[]> = {
       'code-block',
       '代码块',
       CodeXml,
-      '使用 Shiki 按需高亮代码。支持复制、换行、长代码展开和逐行展示变更。',
+      '使用 Shiki 按需高亮代码。支持复制、换行、长代码展开和逐行展示变更',
       {
         code: '需要展示的文本。长代码支持滚动预览，点击“查看代码”可展开全文。',
         title: '标题或文件名。',
@@ -464,7 +464,7 @@ const groups: Record<string, Entry[]> = {
       'descriptions',
       '详情列表',
       ListChecks,
-      '以标签和值展示记录详情，可用于抽屉、展开行和设置页。',
+      '以标签和值展示记录详情，可用于抽屉、展开行和设置页',
       {
         items: '每项包含 label、value 和可选 fullWidth。',
         columns: '最大列数为 1、2 或 3，容器较窄时自动减少。',
@@ -475,7 +475,7 @@ const groups: Record<string, Entry[]> = {
       'statistic',
       '统计卡片',
       TrendingUp,
-      '展示单个指标的数值、单位与补充说明。',
+      '展示单个指标的数值、单位与补充说明',
       {
         label: '指标名称。',
         value: '由调用方格式化的数值。',
@@ -488,7 +488,7 @@ const groups: Record<string, Entry[]> = {
       'chart',
       '趋势与占比',
       ChartPie,
-      'LineChart 展示单组非负时序数据，DonutChart 展示各项占比。',
+      'LineChart 展示单组非负时序数据，DonutChart 展示各项占比',
       {
         label: '指标名称。',
         data: '按展示顺序提供 label 和非负 value。环形图支持自定义分项 color。',
@@ -501,7 +501,7 @@ const groups: Record<string, Entry[]> = {
       'sidebar',
       '侧边栏',
       PanelLeft,
-      '文档目录收起时完全隐藏，页眉保留品牌标识和展开按钮。示例采用图标模式，收起时文字淡出，图标仍可点击。',
+      '文档目录收起时完全隐藏，页眉保留品牌标识和展开按钮。示例采用图标模式，收起时文字淡出，图标仍可点击',
       {
         'SidebarProvider.defaultOpen': '桌面端初始状态，默认展开。',
         'SidebarProvider.open': '与 onOpenChange 配合控制桌面端状态。',
@@ -516,7 +516,7 @@ const groups: Record<string, Entry[]> = {
       'breadcrumb',
       '面包屑',
       ChevronRight,
-      '显示当前页面在导航层级中的位置。',
+      '显示当前页面在导航层级中的位置',
       {
         children: '使用 BreadcrumbList 组织条目与分隔符，末项使用 BreadcrumbPage。',
         'BreadcrumbLink.asChild': '将链接样式应用到路由组件。',
@@ -526,7 +526,7 @@ const groups: Record<string, Entry[]> = {
       'accordion',
       '手风琴',
       ListTree,
-      '通过一组可展开的标题分段展示内容。',
+      '通过一组可展开的标题分段展示内容',
       {
         type: 'single 每次展开一项，multiple 允许同时展开多项。',
         collapsible: '单选模式下允许关闭当前项。',
@@ -538,7 +538,7 @@ const groups: Record<string, Entry[]> = {
       'card',
       '卡片',
       CreditCard,
-      '将相关标题、说明与内容放入同一区域。',
+      '将相关标题、说明与内容放入同一区域',
       {
         children: '可组合 CardHeader、CardTitle、CardDescription、CardAction、CardContent 和 CardFooter。',
         className: '扩展卡片容器的样式。',
@@ -548,7 +548,7 @@ const groups: Record<string, Entry[]> = {
       'tabs',
       '选项卡',
       Columns2,
-      '通过方向键切换标签，指示器随选中项滑动。标签栏溢出时，两端的箭头和渐隐效果提示可滚动的方向。',
+      '通过方向键切换标签，指示器随选中项滑动。标签栏溢出时，两端的箭头和渐隐效果提示可滚动的方向',
       {
         orientation: '默认为 horizontal。使用 vertical 时，标签栏位于内容侧边，可通过 TabsList 的 max-h-* 限制高度。',
         variant: 'primary 使用填充背景，secondary 使用底部或侧边指示线。',
@@ -563,7 +563,7 @@ const groups: Record<string, Entry[]> = {
       'disclosure',
       '折叠面板',
       ListCollapse,
-      '展开或收起一段详细内容。',
+      '展开或收起一段详细内容',
       {
         summary: '始终可见的摘要。',
         defaultOpen: '初始展开状态。',
@@ -575,7 +575,7 @@ const groups: Record<string, Entry[]> = {
       'dropdown-menu',
       '下拉菜单',
       Ellipsis,
-      '通过触发器展示一组操作或选项。',
+      '通过触发器展示一组操作或选项',
       {
         open: '菜单的受控显示状态。',
         onOpenChange: '接收显示状态。',
@@ -589,7 +589,7 @@ const groups: Record<string, Entry[]> = {
       'popover',
       '浮动面板',
       PanelsTopLeft,
-      '在触发器附近展示补充信息或轻量表单。',
+      '在触发器附近展示补充信息或轻量表单',
       {
         open: '受控显示状态。',
         onOpenChange: '接收打开与关闭事件。',
@@ -600,7 +600,7 @@ const groups: Record<string, Entry[]> = {
       'popconfirm',
       '操作确认',
       MessageCircleQuestion,
-      '在列表操作旁显示确认提示。异步操作失败时通过 ToastProvider 显示错误。',
+      '在列表操作旁显示确认提示。异步操作失败时通过 ToastProvider 显示错误',
       {
         children: '可接收事件和引用的触发元素。',
         title: '操作说明。',
@@ -613,7 +613,7 @@ const groups: Record<string, Entry[]> = {
       'toast',
       '消息通知',
       BellRing,
-      '在应用根部挂载 ToastProvider，通过 useToast 显示通知。悬停或移入焦点时展开堆叠并暂停倒计时。',
+      '在应用根部挂载 ToastProvider，通过 useToast 显示通知。悬停或移入焦点时展开堆叠并暂停倒计时',
       {
         placement: '默认使用 bottom，固定在底部居中。支持 top、bottom，可追加 start 或 end。',
         isExpanded: '始终展开通知，倒计时照常运行。',
@@ -629,7 +629,7 @@ const groups: Record<string, Entry[]> = {
       'sheet',
       '侧滑面板',
       PanelRight,
-      '从屏幕边缘滑入面板，展示设置或辅助内容。',
+      '从屏幕边缘滑入面板，展示设置或辅助内容',
       {
         open: '受控显示状态，配合 onOpenChange 使用。',
         'SheetContent.side': 'top、right、bottom、left，默认从右侧打开。',
@@ -640,7 +640,7 @@ const groups: Record<string, Entry[]> = {
       'progress',
       '进度条',
       ChartNoAxesColumn,
-      '展示任务完成的比例。',
+      '展示任务完成的比例',
       {
         value: '当前进度，取值范围为 0 到 max。',
         max: '进度上限，默认为 100。',
@@ -651,7 +651,7 @@ const groups: Record<string, Entry[]> = {
       'alert',
       '提示框',
       CircleAlert,
-      '在页面中呈现需要关注的信息。',
+      '在页面中呈现需要关注的信息',
       {
         variant: 'default、success、warning、destructive',
         children: '组合图标、AlertTitle 和 AlertDescription。',
@@ -661,7 +661,7 @@ const groups: Record<string, Entry[]> = {
       'form-alert',
       '表单提示',
       MessageSquareWarning,
-      '根据表单结果自动匹配提示图标。',
+      '根据表单结果自动匹配提示图标',
       {
         variant: 'default、success、warning、destructive',
         title: '提示标题。',
@@ -672,7 +672,7 @@ const groups: Record<string, Entry[]> = {
       'dialog',
       '对话框',
       AppWindow,
-      '打开模态内容并管理键盘焦点。',
+      '打开模态内容并管理键盘焦点',
       {
         open: '受控显示状态。',
         onOpenChange: '接收显示状态。',
@@ -684,7 +684,7 @@ const groups: Record<string, Entry[]> = {
       'confirm-dialog',
       '确认对话框',
       TriangleAlert,
-      '异步操作成功后关闭，失败时保留对话框并通过 ToastProvider 显示错误。',
+      '异步操作成功后关闭，失败时保留对话框并通过 ToastProvider 显示错误',
       {
         open: '控制显示状态。',
         onOpenChange: '接收显示状态。',
@@ -698,7 +698,7 @@ const groups: Record<string, Entry[]> = {
       'tooltip',
       '工具提示',
       CircleHelp,
-      '在悬停或键盘聚焦时提供简短说明。',
+      '在悬停或键盘聚焦时提供简短说明',
       {
         delayDuration: '显示前的等待时间，单位为毫秒。',
         'TooltipContent.side': 'top、right、bottom、left',
@@ -708,7 +708,7 @@ const groups: Record<string, Entry[]> = {
       'skeleton',
       '加载占位',
       Loader,
-      '使用 Skeleton 保留内容空间，或使用 Spinner 表示等待。',
+      '使用 Skeleton 保留内容空间，或使用 Spinner 表示等待',
       {
         loading: '默认为 true。传入 false 时显示子内容。',
         animation: 'shimmer 为扫光，pulse 为明暗渐变，none 为静态。系统开启减少动态效果时保持静止。',
@@ -719,7 +719,7 @@ const groups: Record<string, Entry[]> = {
       'page-state',
       '页面状态',
       PanelTop,
-      '用 LoadingState、EmptyState 或 StatusBlock 展示页面状态。',
+      '用 LoadingState、EmptyState 或 StatusBlock 展示页面状态',
       {
         kind: 'StatusBlock 支持 loading、success、error、info。',
         title: '状态标题。',

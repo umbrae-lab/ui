@@ -185,7 +185,7 @@ function Detail({ item }: { item: Item }) {
   const next = catalog[index + 1]
   return (
     <article className="min-w-0">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center gap-2">
         <h1 id="intro" className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-3xl font-bold tracking-tight">
           <span>{item.name}</span>
           <span className="text-lg font-medium text-muted-foreground">{item.title}</span>
@@ -228,7 +228,7 @@ function NativeDetail({ item }: { item: NativeItem }) {
   const next = nativeCatalog[index + 1]
   return (
     <article className="min-w-0">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center gap-2">
         <h1 id="intro" className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-3xl font-bold tracking-tight">
           <span>{item.name}</span>
           <span className="text-lg font-medium text-muted-foreground">{item.title}</span>
