@@ -1,6 +1,7 @@
 import { createContext, type ReactNode, useContext, useMemo } from 'react'
 import { Text, type TextProps, View, type ViewProps } from 'react-native'
 import { cn } from '../lib/cn'
+import { FocusRing } from '../primitives/focus-ring'
 import { useUmiTheme } from '../provider/umi-native-provider'
 import { Label } from './label'
 
@@ -183,10 +184,12 @@ export function InputGroup({
         ? 'transparent'
         : colors.input
 
+  const radiusClassName = size === 'sm' ? 'rounded-lg' : 'rounded-xl'
+
   return (
     <View
       className={cn(
-        'flex-row items-center border',
+        'relative flex-row items-center border',
         variant === 'secondary' ? 'bg-surface-secondary' : 'bg-surface',
         inputGroupSizeClasses[size],
         disabled && 'opacity-50',
@@ -195,12 +198,13 @@ export function InputGroup({
       style={[
         {
           borderColor,
-          borderWidth: focused || invalid ? 1.5 : 1,
+          borderWidth: 1,
         },
         style,
       ]}
       {...props}
     >
+      <FocusRing active={focused || invalid} color={borderColor} radiusClassName={radiusClassName} />
       {prefix ? <View className="shrink-0 items-center justify-center">{prefix}</View> : null}
       <View className="flex-1 flex-row items-center">{children}</View>
       {suffix ? <View className="shrink-0 items-center justify-center">{suffix}</View> : null}

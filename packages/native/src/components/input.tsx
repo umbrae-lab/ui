@@ -9,6 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { cn } from '../lib/cn'
+import { FocusRing } from '../primitives/focus-ring'
 import { useUmiTheme } from '../provider/umi-native-provider'
 
 export const inputVariants = cva('flex-row items-center border', {
@@ -93,9 +94,13 @@ export function Input({
     onBlur?.(event)
   }
 
+  const highlightActive = focused || invalid
+  const radiusClassName = resolvedSize === 'sm' ? 'rounded-lg' : 'rounded-xl'
+
   return (
     <View
       className={cn(
+        'relative',
         inputVariants({ variant: resolvedVariant, size: resolvedSize }),
         disabled && 'opacity-50',
         containerClassName,
@@ -103,11 +108,12 @@ export function Input({
       style={[
         {
           borderColor,
-          borderWidth: focused || invalid ? 1.5 : 1,
+          borderWidth: 1,
         },
         containerStyle,
       ]}
     >
+      <FocusRing active={highlightActive} color={borderColor} radiusClassName={radiusClassName} />
       {startContent ? (
         <View className="shrink-0 items-center justify-center">{startContent}</View>
       ) : null}

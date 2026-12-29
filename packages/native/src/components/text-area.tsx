@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 import { cn } from '../lib/cn'
 import { useControllableState } from '../lib/use-controllable-state'
+import { FocusRing } from '../primitives/focus-ring'
 import { useUmiTheme } from '../provider/umi-native-provider'
 
 export interface TextAreaProps extends TextInputProps {
@@ -88,15 +89,16 @@ export function TextArea({
     >
       <View
         className={cn(
-          'rounded-xl border px-3.5 py-2.5',
+          'relative rounded-xl border px-3.5 py-2.5',
           variant === 'secondary' ? 'bg-surface-secondary' : 'bg-surface',
         )}
         style={{
           borderColor,
-          borderWidth: focused || invalid ? 1.5 : 1,
+          borderWidth: 1,
           minHeight,
         }}
       >
+        <FocusRing active={focused || invalid} color={borderColor} radiusClassName="rounded-xl" />
         <TextInput
           multiline
           numberOfLines={rows}

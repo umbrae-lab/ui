@@ -29,6 +29,7 @@ import Animated, {
 } from 'react-native-reanimated'
 import { cn } from '../lib/cn'
 import { useControllableState } from '../lib/use-controllable-state'
+import { FocusRing } from '../primitives/focus-ring'
 import { useAnimationEnabled, useUmiTheme } from '../provider/umi-native-provider'
 
 interface InputOTPContextValue {
@@ -258,7 +259,7 @@ export function InputOTPSlot({
       accessibilityRole="text"
       accessibilityLabel={`Digit ${index + 1}`}
       className={cn(
-        'h-12 w-11 items-center justify-center rounded-xl border',
+        'relative h-12 w-11 items-center justify-center rounded-xl border',
         variant === 'secondary' ? 'bg-surface-secondary' : 'bg-surface',
         isActive && 'border-ring',
         className,
@@ -266,12 +267,13 @@ export function InputOTPSlot({
       style={[
         {
           borderColor,
-          borderWidth: isActive || invalid ? 1.5 : 1,
+          borderWidth: 1,
         },
         style,
       ]}
       {...props}
     >
+      <FocusRing active={isActive || invalid} color={borderColor} radiusClassName="rounded-xl" />
       {hasChar ? (
         <Text
           className="text-lg font-semibold text-foreground"

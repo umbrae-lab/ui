@@ -11,6 +11,7 @@ import {
 } from 'react-native'
 import { cn } from '../lib/cn'
 import { useControllableState } from '../lib/use-controllable-state'
+import { FocusRing } from '../primitives/focus-ring'
 import { CloseIcon, SearchIcon } from '../primitives/icons'
 import { useUmiTheme } from '../provider/umi-native-provider'
 
@@ -103,10 +104,12 @@ export function SearchField({
     inputRef.current?.focus()
   }
 
+  const radiusClassName = variant === 'pill' ? 'rounded-full' : 'rounded-xl'
+
   return (
     <View
       className={cn(
-        'flex-row items-center border',
+        'relative flex-row items-center border',
         variant === 'pill' ? 'rounded-full bg-surface-secondary' : 'rounded-xl bg-surface',
         searchSizeClasses[size],
         disabled && 'opacity-50',
@@ -115,11 +118,12 @@ export function SearchField({
       style={[
         {
           borderColor,
-          borderWidth: focused ? 1.5 : 1,
+          borderWidth: 1,
         },
         containerStyle,
       ]}
     >
+      <FocusRing active={focused} color={borderColor} radiusClassName={radiusClassName} />
       <View className="shrink-0 items-center justify-center">
         <SearchIcon
           size={searchIconSizes[size]}
