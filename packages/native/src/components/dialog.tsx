@@ -157,7 +157,8 @@ export function DialogContent({
   children,
   ...props
 }: DialogContentProps) {
-  const { open, setOpen, dismissible: rootDismissible } = useDialogContext('DialogContent')
+  const dialogContext = useDialogContext('DialogContent')
+  const { open, setOpen, dismissible: rootDismissible } = dialogContext
   const { colors, isDark } = useUmiTheme()
   const animationsEnabled = useAnimationEnabled(disableAnimation)
   const insets = useSafeAreaInsets()
@@ -219,78 +220,80 @@ export function DialogContent({
 
   return (
     <Portal>
-      <View
-        pointerEvents={open ? 'auto' : 'none'}
-        style={[
-          StyleSheet.absoluteFillObject,
-          styles.overlay,
-          {
-            paddingTop: Math.max(insets.top + 16, 24),
-            paddingBottom: Math.max(insets.bottom + 16, 24),
-            paddingLeft: Math.max(insets.left + 16, 20),
-            paddingRight: Math.max(insets.right + 16, 20),
-          },
-        ]}
-        className={cn('items-center justify-center', overlayClassName)}
-      >
-        <Animated.View
+      <DialogContext.Provider value={dialogContext}>
+        <View
+          pointerEvents={open ? 'auto' : 'none'}
           style={[
             StyleSheet.absoluteFillObject,
-            { backgroundColor: colors.backdrop },
-            backdropStyle,
-          ]}
-        >
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={closeAccessibilityLabel}
-            style={StyleSheet.absoluteFillObject}
-            onPress={() => {
-              if (isDismissible) {
-                setOpen(false)
-              }
-            }}
-          />
-        </Animated.View>
-
-        <Animated.View
-          accessible
-          accessibilityRole="summary"
-          className={cn(
-            'relative w-full max-w-md rounded-2xl border border-border bg-card p-6',
-            className,
-          )}
-          style={[
+            styles.overlay,
             {
-              backgroundColor: colors.card,
-              borderColor: colors.border,
-              shadowColor: '#000000',
-              shadowOffset: { width: 0, height: 12 },
-              shadowOpacity: isDark ? 0.45 : 0.16,
-              shadowRadius: 24,
-              elevation: 12,
+              paddingTop: Math.max(insets.top + 16, 24),
+              paddingBottom: Math.max(insets.bottom + 16, 24),
+              paddingLeft: Math.max(insets.left + 16, 20),
+              paddingRight: Math.max(insets.right + 16, 20),
             },
-            cardAnimatedStyle,
-            style,
           ]}
-          {...props}
+          className={cn('items-center justify-center', overlayClassName)}
         >
-          {showCloseButton ? (
-            <View style={styles.closeButtonWrapper}>
-              <PressableFeedback
-                feedback="scale-highlight"
-                highlightColor={colors.foreground}
-                accessibilityRole="button"
-                accessibilityLabel={closeAccessibilityLabel}
-                onPress={() => setOpen(false)}
-                className="h-8 w-8 items-center justify-center rounded-full"
-              >
-                <CloseIcon size={16} color={colors.mutedForeground} />
-              </PressableFeedback>
-            </View>
-          ) : null}
-          {children}
-        </Animated.View>
-      </View>
+          <Animated.View
+            style={[
+              StyleSheet.absoluteFillObject,
+              { backgroundColor: colors.backdrop },
+              backdropStyle,
+            ]}
+          >
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={closeAccessibilityLabel}
+              style={StyleSheet.absoluteFillObject}
+              onPress={() => {
+                if (isDismissible) {
+                  setOpen(false)
+                }
+              }}
+            />
+          </Animated.View>
+
+          <Animated.View
+            accessible
+            accessibilityRole="summary"
+            className={cn(
+              'relative z-10 w-full max-w-md rounded-2xl border border-border bg-card p-6',
+              className,
+            )}
+            style={[
+              {
+                backgroundColor: colors.card,
+                borderColor: colors.border,
+                shadowColor: '#000000',
+                shadowOffset: { width: 0, height: 12 },
+                shadowOpacity: isDark ? 0.45 : 0.16,
+                shadowRadius: 24,
+                elevation: 12,
+              },
+              cardAnimatedStyle,
+              style,
+            ]}
+            {...props}
+          >
+            {showCloseButton ? (
+              <View style={styles.closeButtonWrapper}>
+                <PressableFeedback
+                  feedback="scale-highlight"
+                  highlightColor={colors.foreground}
+                  accessibilityRole="button"
+                  accessibilityLabel={closeAccessibilityLabel}
+                  onPress={() => setOpen(false)}
+                  className="h-8 w-8 items-center justify-center rounded-full"
+                >
+                  <CloseIcon size={16} color={colors.mutedForeground} />
+                </PressableFeedback>
+              </View>
+            ) : null}
+            {children}
+          </Animated.View>
+        </View>
+      </DialogContext.Provider>
     </Portal>
   )
 }

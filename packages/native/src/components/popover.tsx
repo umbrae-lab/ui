@@ -206,7 +206,8 @@ export function PopoverContent({
   children,
   ...props
 }: PopoverContentProps) {
-  const { open, setOpen, triggerPosition } = usePopoverContext('PopoverContent')
+  const popoverContext = usePopoverContext('PopoverContent')
+  const { open, setOpen, triggerPosition } = popoverContext
   const { colors, isDark } = useUmiTheme()
   const animationsEnabled = useAnimationEnabled(disableAnimation)
   const insets = useSafeAreaInsets()
@@ -320,45 +321,48 @@ export function PopoverContent({
 
   return (
     <Portal>
-      <View
-        pointerEvents={open ? 'box-none' : 'none'}
-        style={[StyleSheet.absoluteFillObject, styles.overlay]}
-      >
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="关闭浮层"
-          style={StyleSheet.absoluteFillObject}
-          onPress={() => {
-            if (dismissible) {
-              setOpen(false)
-            }
-          }}
-        />
-        <Animated.View
-          onLayout={handleLayout}
-          className={cn(
-            'min-w-48 max-w-xs rounded-2xl border border-border bg-popover p-4',
-            className,
-          )}
-          style={[
-            {
-              backgroundColor: colors.popover,
-              borderColor: colors.border,
-              shadowColor: '#000000',
-              shadowOffset: { width: 0, height: 8 },
-              shadowOpacity: isDark ? 0.42 : 0.14,
-              shadowRadius: 18,
-              elevation: 10,
-            },
-            animatedStyle,
-            positionStyle,
-            style,
-          ]}
-          {...props}
+      <PopoverContext.Provider value={popoverContext}>
+        <View
+          pointerEvents={open ? 'box-none' : 'none'}
+          style={[StyleSheet.absoluteFillObject, styles.overlay]}
         >
-          {children}
-        </Animated.View>
-      </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="关闭浮层"
+            style={StyleSheet.absoluteFillObject}
+            onPress={() => {
+              if (dismissible) {
+                setOpen(false)
+              }
+            }}
+          />
+          <Animated.View
+            onLayout={handleLayout}
+            className={cn(
+              'min-w-48 max-w-xs rounded-2xl border border-border bg-popover p-4',
+              className,
+            )}
+            style={[
+              {
+                backgroundColor: colors.popover,
+                borderColor: colors.border,
+                shadowColor: '#000000',
+                shadowOffset: { width: 0, height: 8 },
+                shadowOpacity: isDark ? 0.42 : 0.14,
+                shadowRadius: 18,
+                elevation: 10,
+                zIndex: 10,
+              },
+              animatedStyle,
+              positionStyle,
+              style,
+            ]}
+            {...props}
+          >
+            {children}
+          </Animated.View>
+        </View>
+      </PopoverContext.Provider>
     </Portal>
   )
 }

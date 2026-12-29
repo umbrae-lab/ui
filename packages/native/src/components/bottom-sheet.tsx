@@ -176,11 +176,8 @@ export function BottomSheetContent({
   children,
   ...props
 }: BottomSheetContentProps) {
-  const {
-    open,
-    setOpen,
-    dismissible: rootDismissible,
-  } = useBottomSheetContext('BottomSheetContent')
+  const bottomSheetContext = useBottomSheetContext('BottomSheetContent')
+  const { open, setOpen, dismissible: rootDismissible } = bottomSheetContext
   const { colors, isDark } = useUmiTheme()
   const animationsEnabled = useAnimationEnabled(disableAnimation)
   const insets = useSafeAreaInsets()
@@ -288,71 +285,73 @@ export function BottomSheetContent({
 
   return (
     <Portal>
-      <View
-        pointerEvents={open ? 'auto' : 'none'}
-        style={[
-          StyleSheet.absoluteFillObject,
-          styles.overlay,
-          { paddingTop: Math.max(insets.top + 24, 32) },
-        ]}
-        className={cn('justify-end', overlayClassName)}
-      >
-        <Animated.View
+      <BottomSheetContext.Provider value={bottomSheetContext}>
+        <View
+          pointerEvents={open ? 'auto' : 'none'}
           style={[
             StyleSheet.absoluteFillObject,
-            { backgroundColor: colors.backdrop },
-            backdropStyle,
+            styles.overlay,
+            { paddingTop: Math.max(insets.top + 24, 32) },
           ]}
+          className={cn('justify-end', overlayClassName)}
         >
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={closeAccessibilityLabel}
-            style={StyleSheet.absoluteFillObject}
-            onPress={() => {
-              if (isDismissible) {
-                setOpen(false)
-              }
-            }}
-          />
-        </Animated.View>
-
-        <GestureDetector gesture={panGesture}>
           <Animated.View
-            accessible
-            accessibilityRole="summary"
-            onLayout={handleLayout}
-            className={cn('w-full rounded-t-3xl border-t border-border bg-card px-5', className)}
             style={[
-              {
-                maxHeight,
-                paddingBottom: Math.max(insets.bottom + 12, 20),
-                backgroundColor: colors.card,
-                borderTopColor: colors.border,
-                shadowColor: '#000000',
-                shadowOffset: { width: 0, height: -8 },
-                shadowOpacity: isDark ? 0.45 : 0.14,
-                shadowRadius: 20,
-                elevation: 16,
-              },
-              sheetAnimatedStyle,
-              style,
+              StyleSheet.absoluteFillObject,
+              { backgroundColor: colors.backdrop },
+              backdropStyle,
             ]}
-            {...props}
           >
-            {showHandle ? (
-              <View className="items-center pb-3 pt-3">
-                <View
-                  className="h-1.5 w-10 rounded-full bg-border"
-                  style={{ backgroundColor: colors.border }}
-                />
-              </View>
-            ) : (
-              <View className="h-4" />
-            )}
-            {children}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={closeAccessibilityLabel}
+              style={StyleSheet.absoluteFillObject}
+              onPress={() => {
+                if (isDismissible) {
+                  setOpen(false)
+                }
+              }}
+            />
           </Animated.View>
-        </GestureDetector>
-      </View>
+
+          <GestureDetector gesture={panGesture}>
+            <Animated.View
+              accessible
+              accessibilityRole="summary"
+              onLayout={handleLayout}
+              className={cn('w-full rounded-t-3xl border-t border-border bg-card px-5', className)}
+              style={[
+                {
+                  maxHeight,
+                  paddingBottom: Math.max(insets.bottom + 12, 20),
+                  backgroundColor: colors.card,
+                  borderTopColor: colors.border,
+                  shadowColor: '#000000',
+                  shadowOffset: { width: 0, height: -8 },
+                  shadowOpacity: isDark ? 0.45 : 0.14,
+                  shadowRadius: 20,
+                  elevation: 16,
+                },
+                sheetAnimatedStyle,
+                style,
+              ]}
+              {...props}
+            >
+              {showHandle ? (
+                <View className="items-center pb-3 pt-3">
+                  <View
+                    className="h-1.5 w-10 rounded-full bg-border"
+                    style={{ backgroundColor: colors.border }}
+                  />
+                </View>
+              ) : (
+                <View className="h-4" />
+              )}
+              {children}
+            </Animated.View>
+          </GestureDetector>
+        </View>
+      </BottomSheetContext.Provider>
     </Portal>
   )
 }

@@ -176,7 +176,8 @@ export function MenuContent({
   children,
   ...props
 }: MenuContentProps) {
-  const { open, setOpen, triggerPosition } = useMenuContext('MenuContent')
+  const menuContext = useMenuContext('MenuContent')
+  const { open, setOpen, triggerPosition } = menuContext
   const { colors, isDark } = useUmiTheme()
   const animationsEnabled = useAnimationEnabled(disableAnimation)
   const insets = useSafeAreaInsets()
@@ -290,46 +291,49 @@ export function MenuContent({
 
   return (
     <Portal>
-      <View
-        pointerEvents={open ? 'box-none' : 'none'}
-        style={[StyleSheet.absoluteFillObject, styles.overlay]}
-      >
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="关闭菜单"
-          style={StyleSheet.absoluteFillObject}
-          onPress={() => {
-            if (dismissible) {
-              setOpen(false)
-            }
-          }}
-        />
-        <Animated.View
-          accessibilityRole="menu"
-          onLayout={handleLayout}
-          className={cn(
-            'min-w-48 max-w-xs rounded-2xl border border-border bg-popover p-1.5',
-            className,
-          )}
-          style={[
-            {
-              backgroundColor: colors.popover,
-              borderColor: colors.border,
-              shadowColor: '#000000',
-              shadowOffset: { width: 0, height: 8 },
-              shadowOpacity: isDark ? 0.42 : 0.14,
-              shadowRadius: 18,
-              elevation: 10,
-            },
-            animatedStyle,
-            positionStyle,
-            style,
-          ]}
-          {...props}
+      <MenuContext.Provider value={menuContext}>
+        <View
+          pointerEvents={open ? 'box-none' : 'none'}
+          style={[StyleSheet.absoluteFillObject, styles.overlay]}
         >
-          {children}
-        </Animated.View>
-      </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="关闭菜单"
+            style={StyleSheet.absoluteFillObject}
+            onPress={() => {
+              if (dismissible) {
+                setOpen(false)
+              }
+            }}
+          />
+          <Animated.View
+            accessibilityRole="menu"
+            onLayout={handleLayout}
+            className={cn(
+              'min-w-48 max-w-xs rounded-2xl border border-border bg-popover p-1.5',
+              className,
+            )}
+            style={[
+              {
+                backgroundColor: colors.popover,
+                borderColor: colors.border,
+                shadowColor: '#000000',
+                shadowOffset: { width: 0, height: 8 },
+                shadowOpacity: isDark ? 0.42 : 0.14,
+                shadowRadius: 18,
+                elevation: 10,
+                zIndex: 10,
+              },
+              animatedStyle,
+              positionStyle,
+              style,
+            ]}
+            {...props}
+          >
+            {children}
+          </Animated.View>
+        </View>
+      </MenuContext.Provider>
     </Portal>
   )
 }

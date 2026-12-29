@@ -36,6 +36,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { cn } from '../lib/cn'
 import { useControllableState } from '../lib/use-controllable-state'
+import { FocusRing } from '../primitives/focus-ring'
 import { CheckIcon, ChevronDownIcon } from '../primitives/icons'
 import { Portal } from '../primitives/portal'
 import {
@@ -310,7 +311,7 @@ export function SelectTrigger({
   }
 
   return (
-    <View ref={triggerRef} collapsable={false}>
+    <View ref={triggerRef} collapsable={false} className="relative">
       <PressableFeedback
         testID={testID}
         disabled={isDisabled}
@@ -321,7 +322,7 @@ export function SelectTrigger({
         accessibilityLabel={accessibilityLabel}
         accessibilityState={{ expanded: open, disabled: isDisabled }}
         className={cn(
-          'w-full flex-row items-center justify-between border',
+          'relative w-full flex-row items-center justify-between border',
           variant === 'secondary' ? 'bg-surface-secondary' : 'bg-surface',
           triggerSizeClasses[size],
           isDisabled && 'opacity-50',
@@ -330,7 +331,7 @@ export function SelectTrigger({
         style={[
           {
             borderColor,
-            borderWidth: open || isInvalid ? 1.5 : 1,
+            borderWidth: 1,
           },
           style,
         ]}
@@ -340,6 +341,11 @@ export function SelectTrigger({
           <ChevronDownIcon size={16} color={open ? colors.primary : colors.mutedForeground} />
         </Animated.View>
       </PressableFeedback>
+      <FocusRing
+        active={open || isInvalid}
+        color={borderColor}
+        radiusClassName={size === 'sm' ? 'rounded-lg' : 'rounded-xl'}
+      />
     </View>
   )
 }
@@ -404,7 +410,8 @@ export function SelectContent({
   className,
   style,
 }: SelectContentProps) {
-  const { open, presentation, triggerPosition, closeSelect } = useSelectContext()
+  const selectContext = useSelectContext()
+  const { open, presentation, triggerPosition, closeSelect } = selectContext
   const { colors } = useUmiTheme()
   const animationsEnabled = useAnimationEnabled()
   const insets = useSafeAreaInsets()
@@ -482,60 +489,62 @@ export function SelectContent({
 
     return (
       <Portal>
-        <View style={StyleSheet.absoluteFillObject} className="justify-end">
-          <Animated.View
-            style={[
-              StyleSheet.absoluteFillObject,
-              { backgroundColor: colors.backdrop },
-              animatedBackdropStyle,
-            ]}
-          >
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Close options"
-              style={StyleSheet.absoluteFillObject}
-              onPress={closeSelect}
-            />
-          </Animated.View>
-
-          <Animated.View
-            accessibilityRole="menu"
-            className={cn(
-              'w-full rounded-t-3xl border-t border-border bg-popover px-3 pt-2.5',
-              className,
-            )}
-            style={[
-              styles.sheetShadow,
-              {
-                backgroundColor: colors.popover,
-                borderTopColor: colors.border,
-                paddingBottom: Math.max(insets.bottom, 16),
-              },
-              animatedSheetStyle,
-              style,
-            ]}
-          >
-            <View
-              className="mb-3 h-1 w-10 self-center rounded-full bg-border"
-              style={{ backgroundColor: colors.border }}
-            />
-            {sheetTitle ? (
-              <Text
-                className="mb-2 px-2 text-base font-semibold text-popover-foreground"
-                style={{ color: colors.popoverForeground }}
-              >
-                {sheetTitle}
-              </Text>
-            ) : null}
-            <ScrollView
-              bounces={false}
-              keyboardShouldPersistTaps="handled"
-              style={{ maxHeight: sheetMaxHeight }}
+        <SelectContext.Provider value={selectContext}>
+          <View style={StyleSheet.absoluteFillObject} className="justify-end">
+            <Animated.View
+              style={[
+                StyleSheet.absoluteFillObject,
+                { backgroundColor: colors.backdrop },
+                animatedBackdropStyle,
+              ]}
             >
-              {children}
-            </ScrollView>
-          </Animated.View>
-        </View>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Close options"
+                style={StyleSheet.absoluteFillObject}
+                onPress={closeSelect}
+              />
+            </Animated.View>
+
+            <Animated.View
+              accessibilityRole="menu"
+              className={cn(
+                'relative z-10 w-full rounded-t-3xl border-t border-border bg-popover px-3 pt-2.5',
+                className,
+              )}
+              style={[
+                styles.sheetShadow,
+                {
+                  backgroundColor: colors.popover,
+                  borderTopColor: colors.border,
+                  paddingBottom: Math.max(insets.bottom, 16),
+                },
+                animatedSheetStyle,
+                style,
+              ]}
+            >
+              <View
+                className="mb-3 h-1 w-10 self-center rounded-full bg-border"
+                style={{ backgroundColor: colors.border }}
+              />
+              {sheetTitle ? (
+                <Text
+                  className="mb-2 px-2 text-base font-semibold text-popover-foreground"
+                  style={{ color: colors.popoverForeground }}
+                >
+                  {sheetTitle}
+                </Text>
+              ) : null}
+              <ScrollView
+                bounces={false}
+                keyboardShouldPersistTaps="handled"
+                style={{ maxHeight: sheetMaxHeight }}
+              >
+                {children}
+              </ScrollView>
+            </Animated.View>
+          </View>
+        </SelectContext.Provider>
       </Portal>
     )
   }
@@ -546,40 +555,43 @@ export function SelectContent({
 
   return (
     <Portal>
-      <View style={StyleSheet.absoluteFillObject} pointerEvents="box-none">
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Close options"
-          style={StyleSheet.absoluteFillObject}
-          onPress={closeSelect}
-        />
+      <SelectContext.Provider value={selectContext}>
+        <View style={StyleSheet.absoluteFillObject} pointerEvents="box-none">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Close options"
+            style={StyleSheet.absoluteFillObject}
+            onPress={closeSelect}
+          />
 
-        <Animated.View
-          accessibilityRole="menu"
-          onLayout={handlePopoverLayout}
-          className={cn('rounded-2xl border border-border bg-popover p-1.5', className)}
-          style={[
-            styles.popoverShadow,
-            positionedStyle,
-            {
-              backgroundColor: colors.popover,
-              borderColor: colors.border,
-              minWidth: Math.min(popoverMinWidth, popoverMaxWidth),
-              maxWidth: popoverMaxWidth,
-            },
-            contentLayout ? animatedPopoverStyle : undefined,
-            style,
-          ]}
-        >
-          <ScrollView
-            bounces={false}
-            keyboardShouldPersistTaps="handled"
-            style={{ maxHeight: popoverMaxHeight }}
+          <Animated.View
+            accessibilityRole="menu"
+            onLayout={handlePopoverLayout}
+            className={cn('rounded-2xl border border-border bg-popover p-1.5', className)}
+            style={[
+              styles.popoverShadow,
+              positionedStyle,
+              {
+                backgroundColor: colors.popover,
+                borderColor: colors.border,
+                minWidth: Math.min(popoverMinWidth, popoverMaxWidth),
+                maxWidth: popoverMaxWidth,
+                zIndex: 10,
+              },
+              contentLayout ? animatedPopoverStyle : undefined,
+              style,
+            ]}
           >
-            {children}
-          </ScrollView>
-        </Animated.View>
-      </View>
+            <ScrollView
+              bounces={false}
+              keyboardShouldPersistTaps="handled"
+              style={{ maxHeight: popoverMaxHeight }}
+            >
+              {children}
+            </ScrollView>
+          </Animated.View>
+        </View>
+      </SelectContext.Provider>
     </Portal>
   )
 }
