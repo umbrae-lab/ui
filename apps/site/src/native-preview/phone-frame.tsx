@@ -1,6 +1,48 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import {
+  Component,
+  useCallback,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ErrorInfo,
+  type ReactNode,
+} from 'react'
 import { UmiNativeProvider } from '@umbrae-lab/ui-native/provider'
 import { NativeViewportContext } from './viewport-context'
+
+class PreviewErrorBoundary extends Component<
+  { children: ReactNode },
+  { error: Error | null }
+> {
+  state: { error: Error | null } = { error: null }
+
+  static getDerivedStateFromError(error: Error) {
+    return { error }
+  }
+
+  componentDidCatch(_error: Error, _info: ErrorInfo) {
+    // Error is rendered inline in the preview frame instead of crashing the docs page.
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="flex flex-col items-center gap-2 p-4 text-center text-xs text-destructive">
+          <p className="font-medium">预览渲染异常：{this.state.error.message}</p>
+          <button
+            type="button"
+            onClick={() => this.setState({ error: null })}
+            className="rounded-lg border border-border px-2.5 py-1 text-foreground hover:bg-muted"
+          >
+            重试预览
+          </button>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
 
 export interface NativePreviewCanvasProps {
   children: ReactNode
@@ -55,17 +97,19 @@ export function NativePreviewCanvas({
               : 'relative flex min-h-[400px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl bg-background p-6 text-sm'
         }
       >
-        <UmiNativeProvider>
-          <div
-            className={
-              phoneFrame
-                ? 'flex min-h-0 flex-1 flex-col items-center justify-center p-5'
-                : 'flex w-full flex-1 flex-col items-center justify-center'
-            }
-          >
-            {children}
-          </div>
-        </UmiNativeProvider>
+        <PreviewErrorBoundary>
+          <UmiNativeProvider>
+            <div
+              className={
+                phoneFrame
+                  ? 'flex min-h-0 flex-1 flex-col items-center justify-center p-5'
+                  : 'flex w-full flex-1 flex-col items-center justify-center'
+              }
+            >
+              {children}
+            </div>
+          </UmiNativeProvider>
+        </PreviewErrorBoundary>
       </div>
     </NativeViewportContext.Provider>
   )

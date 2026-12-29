@@ -40,6 +40,17 @@
   }
 }
 
+/* React Native pointerEvents="box-none" 语义：容器本身穿透点击，直接子元素可响应交互。 */
+.umi-box-none {
+  pointer-events: none;
+}
+.umi-box-none > * {
+  pointer-events: auto;
+}
+[data-pointer-events='none'] {
+  pointer-events: none !important;
+}
+
 /* 后台示例由 DashboardLayout 的主内容区负责滚动。 */
 html:has(.admin-preview) {
   scrollbar-gutter: auto;

@@ -133,7 +133,8 @@ export function toCssStyle(style: unknown): CSSProperties {
       continue
     }
     if (key === 'pointerEvents') {
-      css.pointerEvents = value === 'box-none' ? 'none' : value === 'box-only' ? 'auto' : value
+      if (value === 'none') css.pointerEvents = 'none'
+      else if (value === 'auto' || value === 'box-only') css.pointerEvents = 'auto'
       continue
     }
     if (
@@ -305,9 +306,12 @@ export function View({
   }, [hasOnLayout])
 
   const css = toCssStyle(style)
-  if (pointerEvents === 'none' || pointerEvents === 'box-none') {
+  if (pointerEvents === 'none') {
     css.pointerEvents = 'none'
+  } else if (pointerEvents === 'auto' || pointerEvents === 'box-only') {
+    css.pointerEvents = 'auto'
   }
+  const pointerClass = pointerEvents === 'box-none' ? 'umi-box-none ' : ''
 
   const basePosition = className && /\b(absolute|fixed|sticky)\b/.test(className) ? '' : 'relative '
   const baseDir = className && /\bflex-(row|col)(-reverse)?\b/.test(className) ? '' : 'flex-col '
@@ -317,6 +321,7 @@ export function View({
       ref={elRef}
       id={nativeID}
       data-testid={testID}
+      data-pointer-events={pointerEvents}
       aria-label={accessibilityLabel}
       aria-disabled={accessibilityState?.disabled}
       aria-selected={accessibilityState?.selected}
@@ -326,7 +331,9 @@ export function View({
       aria-live={accessibilityLiveRegion === 'none' ? undefined : accessibilityLiveRegion}
       role={accessibilityRole === 'none' ? undefined : accessibilityRole}
       className={
-        className ? `${basePosition}flex ${baseDir}${className}` : 'relative flex flex-col'
+        className
+          ? `${pointerClass}${basePosition}flex ${baseDir}${className}`
+          : `${pointerClass}relative flex flex-col`
       }
       style={css}
     >
@@ -464,6 +471,8 @@ export function Pressable({
   const resolvedStyle = typeof style === 'function' ? style({ pressed }) : style
   const css = toCssStyle(resolvedStyle)
   if (pointerEvents === 'none') css.pointerEvents = 'none'
+  else if (pointerEvents === 'auto' || pointerEvents === 'box-only') css.pointerEvents = 'auto'
+  const pointerClass = pointerEvents === 'box-none' ? 'umi-box-none ' : ''
   const isDisabled = Boolean(disabled || accessibilityState?.disabled)
 
   const basePosition = className && /\b(absolute|fixed|sticky)\b/.test(className) ? '' : 'relative '
@@ -473,6 +482,7 @@ export function Pressable({
     <div
       ref={elRef}
       data-testid={testID}
+      data-pointer-events={pointerEvents}
       role={accessibilityRole === 'none' ? undefined : (accessibilityRole ?? 'button')}
       tabIndex={isDisabled ? -1 : 0}
       aria-label={accessibilityLabel}
@@ -483,8 +493,8 @@ export function Pressable({
       aria-busy={accessibilityState?.busy}
       className={
         className
-          ? `${basePosition}flex ${baseDir}select-none ${isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'} ${className}`
-          : `relative flex flex-col select-none ${isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'}`
+          ? `${pointerClass}${basePosition}flex ${baseDir}select-none ${isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'} ${className}`
+          : `${pointerClass}relative flex flex-col select-none ${isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'}`
       }
       style={css}
       onPointerDown={(e) => {

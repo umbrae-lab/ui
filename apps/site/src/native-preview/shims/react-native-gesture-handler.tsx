@@ -16,6 +16,9 @@ type PanHandler = (event: PanGestureEvent) => void
 
 export class PanGestureBuilder {
   isEnabled = true
+  minDist = 0
+  offsetXThreshold: number | [number, number] | null = null
+  offsetYThreshold: number | [number, number] | null = null
   beginHandler?: PanHandler
   startHandler?: PanHandler
   updateHandler?: PanHandler
@@ -26,13 +29,16 @@ export class PanGestureBuilder {
     this.isEnabled = value
     return this
   }
-  minDistance(_value: number) {
+  minDistance(value: number) {
+    this.minDist = value
     return this
   }
-  activeOffsetX(_value: number | [number, number]) {
+  activeOffsetX(value: number | [number, number]) {
+    this.offsetXThreshold = value
     return this
   }
-  activeOffsetY(_value: number | [number, number]) {
+  activeOffsetY(value: number | [number, number]) {
+    this.offsetYThreshold = value
     return this
   }
   onBegin(handler: PanHandler) {
@@ -66,6 +72,28 @@ export const Gesture = {
   },
 }
 
+function exceedsThreshold(dx: number, dy: number, gesture: PanGestureBuilder): boolean {
+  if (gesture.offsetYThreshold !== null) {
+    if (Array.isArray(gesture.offsetYThreshold)) {
+      const [neg, pos] = gesture.offsetYThreshold
+      return dy <= neg || dy >= pos
+    }
+    return gesture.offsetYThreshold >= 0
+      ? dy >= gesture.offsetYThreshold
+      : dy <= gesture.offsetYThreshold
+  }
+  if (gesture.offsetXThreshold !== null) {
+    if (Array.isArray(gesture.offsetXThreshold)) {
+      const [neg, pos] = gesture.offsetXThreshold
+      return dx <= neg || dx >= pos
+    }
+    return gesture.offsetXThreshold >= 0
+      ? dx >= gesture.offsetXThreshold
+      : dx <= gesture.offsetXThreshold
+  }
+  return Math.hypot(dx, dy) >= gesture.minDist
+}
+
 export function GestureDetector({
   gesture,
   children,
@@ -73,8 +101,11 @@ export function GestureDetector({
   gesture: PanGestureBuilder
   children?: ReactNode
 }) {
+  const hostRef = useRef<HTMLDivElement>(null)
   const dragRef = useRef<{
-    active: boolean
+    tracking: boolean
+    activated: boolean
+    pointerId: number
     startX: number
     startY: number
     lastX: number
@@ -103,42 +134,78 @@ export function GestureDetector({
 
   return (
     <div
-      className="contents touch-none"
+      ref={hostRef}
+      className="relative z-10 flex w-full flex-col touch-none"
       onPointerDown={(e) => {
         if (!gesture.isEnabled) return
-        e.currentTarget.setPointerCapture?.(e.pointerId)
+        const immediate =
+          gesture.minDist === 0 &&
+          gesture.offsetXThreshold === null &&
+          gesture.offsetYThreshold === null
         dragRef.current = {
-          active: true,
+          tracking: true,
+          activated: immediate,
+          pointerId: e.pointerId,
           startX: e.clientX,
           startY: e.clientY,
           lastX: e.clientX,
           lastY: e.clientY,
           lastTime: performance.now(),
         }
-        const ev = buildEvent(e)
-        gesture.beginHandler?.(ev)
-        gesture.startHandler?.(ev)
+        if (immediate) {
+          try {
+            hostRef.current?.setPointerCapture(e.pointerId)
+          } catch {
+            // ignore pointer capture errors in synthetic events
+          }
+          const ev = buildEvent(e)
+          gesture.beginHandler?.(ev)
+          gesture.startHandler?.(ev)
+        }
       }}
       onPointerMove={(e) => {
-        if (!gesture.isEnabled || !dragRef.current?.active) return
+        const drag = dragRef.current
+        if (!gesture.isEnabled || !drag?.tracking) return
+        const dx = e.clientX - drag.startX
+        const dy = e.clientY - drag.startY
+        if (!drag.activated) {
+          if (!exceedsThreshold(dx, dy, gesture)) return
+          drag.activated = true
+          try {
+            hostRef.current?.setPointerCapture(e.pointerId)
+          } catch {
+            // ignore
+          }
+          const startEv = buildEvent(e)
+          gesture.beginHandler?.(startEv)
+          gesture.startHandler?.(startEv)
+        }
         const ev = buildEvent(e)
-        dragRef.current.lastX = e.clientX
-        dragRef.current.lastY = e.clientY
-        dragRef.current.lastTime = performance.now()
+        drag.lastX = e.clientX
+        drag.lastY = e.clientY
+        drag.lastTime = performance.now()
         gesture.updateHandler?.(ev)
       }}
       onPointerUp={(e) => {
-        if (!dragRef.current?.active) return
+        const drag = dragRef.current
+        if (!drag?.tracking) return
+        const wasActivated = drag.activated
         const ev = buildEvent(e)
-        dragRef.current.active = false
-        gesture.endHandler?.(ev)
-        gesture.finalizeHandler?.(ev)
+        dragRef.current = null
+        if (wasActivated) {
+          gesture.endHandler?.(ev)
+          gesture.finalizeHandler?.(ev)
+        }
       }}
       onPointerCancel={(e) => {
-        if (!dragRef.current?.active) return
+        const drag = dragRef.current
+        if (!drag?.tracking) return
+        const wasActivated = drag.activated
         const ev = buildEvent(e)
-        dragRef.current.active = false
-        gesture.finalizeHandler?.(ev)
+        dragRef.current = null
+        if (wasActivated) {
+          gesture.finalizeHandler?.(ev)
+        }
       }}
     >
       {children}
